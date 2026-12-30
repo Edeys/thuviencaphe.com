@@ -1,0 +1,119 @@
+{
+  "/images/harvest.webp": {
+    "width": 1536,
+    "height": 1024,
+    "defaultSrc": "/images/responsive/harvest-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/harvest-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/harvest-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/harvest-1280w.webp"
+      }
+    ]
+  },
+  "/images/hill.webp": {
+    "width": 745,
+    "height": 497,
+    "defaultSrc": "/images/responsive/hill-745w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/hill-480w.webp"
+      },
+      {
+        "width": 745,
+        "src": "/images/responsive/hill-745w.webp"
+      }
+    ]
+  },
+  "/images/plate.webp": {
+    "width": 1122,
+    "height": 1402,
+    "defaultSrc": "/images/responsive/plate-1122w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/plate-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/plate-960w.webp"
+      },
+      {
+        "width": 1122,
+        "src": "/images/responsive/plate-1122w.webp"
+      }
+    ]
+  },
+  "/images/roast.webp": {
+    "width": 745,
+    "height": 497,
+    "defaultSrc": "/images/responsive/roast-745w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/roast-480w.webp"
+      },
+      {
+        "width": 745,
+        "src": "/images/responsive/roast-745w.webp"
+      }
+    ]
+  },
+  "/images/scenes.webp": {
+    "width": 1536,
+    "height": 1024,
+    "defaultSrc": "/images/responsive/scenes-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/scenes-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/scenes-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/scenes-1280w.webp"
+      }
+    ]
+  },
+  "/images/taste.webp": {
+    "width": 745,
+    "height": 497,
+    "defaultSrc": "/images/responsive/taste-745w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/taste-480w.webp"
+      },
+      {
+        "width": 745,
+        "src": "/images/responsive/taste-745w.webp"
+      }
+    ]
+  },
+  "/images/water.webp": {
+    "width": 745,
+    "height": 497,
+    "defaultSrc": "/images/responsive/water-745w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/water-480w.webp"
+      },
+      {
+        "width": 745,
+        "src": "/images/responsive/water-745w.webp"
+      }
+    ]
+  }
+}

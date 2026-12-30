@@ -26,4 +26,4 @@ Ba mẫu cũ hiển thị sáu danh mục của website gốc. Các bài trong c
     node prototype/build-prototype.mjs
     node prototype/verify.mjs
 
-Hai lệnh chỉ đọc website cũ. Lệnh kiểm tra dùng Playwright đã có trong website cũ và Chrome tại đường dẫn mặc định; có thể đặt BROWSER_PATH nếu Chrome nằm ở nơi khác. Prototype là bản thử riêng, chưa được tích hợp vào website Astro hoặc triển khai công khai.
+Hai lệnh chỉ đọc website cũ. Lệnh kiểm tra dùng Playwright đã có trong website cũ và Chrome tại đường dẫn mặc định; có thể đặt BROWSER_PATH nếu Chrome nằm ở nơi khác. Prototype là bản thử riêng, chưa được tích hợp vào website Astro. Bản Atlas hiện được đăng thử tại [thuviencaphe.com](https://thuviencaphe.com/) (chặn máy tìm kiếm bằng `noindex, nofollow`, chuyển HTTP và `www` về `https://thuviencaphe.com`). Chạy `python scripts/deploy.py` từ thư mục gốc để cập nhật bản đang đăng (cần `scripts/deploy-config.json`, xem file mẫu).

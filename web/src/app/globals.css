@@ -1,0 +1,410 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f7f5f0;
+  --surface-2: #eeeae2;
+  --card: #ffffff;
+  --fg: #1f1b18;
+  --muted: #665e57;
+  --line: #dfdad0;
+  --accent: #a8421b;
+  --accent-hover: #8b3413;
+  --accent-active: #72290e;
+  --accent-bg: #fdf0ea;
+  --cta: #b5481e;
+  --cta-hover: #963915;
+  --cta-fg: #ffffff;
+  --forest: #16382b;
+  --forest-2: #0f271e;
+  --forest-ink: #16382b;
+  --on-forest: #ffffff;
+  --on-forest-muted: #c8dbd2;
+  --verified: #1f6e4a;
+  --verified-bg: #e7f4ed;
+  --warning: #8a5c00;
+  --warning-bg: #fff8e1;
+  --warning-border: #ffe082;
+  --shadow-card: 0 4px 6px #2a20180a;
+  --shadow-md: 0 4px 10px #2a201818;
+  --shadow-lg: 0 10px 24px #2a201824;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2.5rem;
+  --lh-tight: 1.25;
+  --lh-snug: 1.4;
+  --lh-body: 1.6;
+  --track-display: -0.02em;
+  --track-heading: -0.2px;
+  --font-display: var(--font-lexend), "Lexend", system-ui, sans-serif;
+  --font-heading: var(--font-lexend), "Lexend", system-ui, sans-serif;
+  --font-sans: var(--font-roboto), "Roboto", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-roboto), "Roboto", ui-monospace, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121110;
+  --surface: #1b1917;
+  --surface-2: #24211e;
+  --card: #1b1917;
+  --fg: #f2eee8;
+  --muted: #a9a196;
+  --line: #342f2a;
+  --accent: #e2855b;
+  --accent-hover: #f0a17c;
+  --accent-active: #f6ba9d;
+  --accent-bg: #2d1e17;
+  --cta: #c25326;
+  --cta-hover: #d46233;
+  --cta-fg: #ffffff;
+  --forest: #143227;
+  --forest-2: #0d221a;
+  --forest-ink: #74cf9f;
+  --on-forest: #ffffff;
+  --on-forest-muted: #b6cfc4;
+  --verified: #74cf9f;
+  --verified-bg: #152d22;
+  --warning: #f2cb7a;
+  --warning-bg: #362d1d;
+  --warning-border: #806840;
+  --shadow-card: 0 4px 10px #00000033;
+  --shadow-md: 0 4px 12px #0000004d;
+  --shadow-lg: 0 8px 24px #0008;
+}
+
+@theme inline {
+  --font-display: var(--font-lexend), "Lexend", system-ui, sans-serif;
+  --font-heading: var(--font-lexend), "Lexend", system-ui, sans-serif;
+  --font-sans: var(--font-roboto), "Roboto", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-roboto), "Roboto", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 15.5px;
+  line-height: 1.75;
+  text-rendering: optimizelegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--accent-bg);
+  color: var(--fg);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p,
+li,
+blockquote,
+figcaption {
+  text-wrap: pretty;
+}
+
+/* Exact dautudatnongnghiep.com typography utilities */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-display);
+  color: var(--fg);
+}
+
+@media (min-width: 768px) {
+  .t-display {
+    font-size: var(--text-2xl);
+  }
+}
+
+.t-hero {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.t-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  letter-spacing: var(--track-heading);
+  color: var(--fg);
+  line-height: 1.56;
+}
+
+.t-h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-md);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--track-heading);
+  color: var(--fg);
+}
+
+.t-body {
+  font-size: var(--text-base);
+  line-height: var(--lh-body);
+  color: var(--fg);
+  font-weight: 400;
+}
+
+.t-body-sm {
+  font-size: var(--text-sm);
+  color: var(--fg);
+  font-weight: 400;
+  line-height: 1.33;
+}
+
+.t-caption,
+.t-meta {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.t-label {
+  font-size: var(--text-xs);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  line-height: 1.33;
+}
+
+.t-eyebrow {
+  font-family: var(--font-heading);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.site-nav-link {
+  color: var(--fg);
+}
+
+.site-nav-link:hover,
+.site-nav-link[data-active="true"] {
+  color: var(--accent);
+}
+
+.chip-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  line-height: 1.35;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.chip-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.card-flat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-flat:hover {
+  box-shadow: 0 12px 28px #2a20181f;
+}
+
+.brand-banner {
+  background: linear-gradient(135deg, var(--forest) 0%, var(--forest-2) 100%);
+  color: var(--on-forest);
+}
+
+/* Exact dautudatnongnghiep.com .prose-body rules */
+.prose-body {
+  color: var(--fg);
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+.prose-body a,
+.content-link {
+  color: var(--accent);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+
+.prose-body a:visited {
+  color: var(--accent);
+}
+
+.prose-body a:hover,
+.content-link:hover {
+  color: var(--accent-hover);
+}
+
+.prose-body aside a,
+.prose-body [data-no-prose] a {
+  text-decoration: none;
+}
+
+.prose-body strong {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.prose-body p + p {
+  margin-top: 1em;
+}
+
+.prose-body h2 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin-top: 1.75em;
+  margin-bottom: 0.65em;
+  scroll-margin-top: 84px;
+}
+
+@media (min-width: 768px) {
+  .prose-body h2 {
+    font-size: 26px;
+    line-height: 1.3;
+    letter-spacing: -0.52px;
+  }
+}
+
+.prose-body h3 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--fg);
+  margin-top: 1.5em;
+  margin-bottom: 0.45em;
+  scroll-margin-top: 84px;
+}
+
+@media (min-width: 768px) {
+  .prose-body h3 {
+    font-size: 18px;
+  }
+}
+
+.prose-body ul {
+  padding-left: 1.4em;
+  list-style: disc outside;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.prose-body ol {
+  padding-left: 1.4em;
+  list-style: decimal outside;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.prose-body blockquote {
+  margin: 1.5rem 0;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: var(--fg);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.prose-body blockquote p {
+  margin: 0;
+}
+
+.prose-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--fg);
+}
+
+.prose-body .table-wrap {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.prose-body table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 520px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.prose-body th,
+.prose-body td {
+  border: 1px solid var(--line);
+  text-align: left;
+  padding: 8px 10px;
+  vertical-align: top;
+}
+
+.prose-body th {
+  background: var(--surface);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
