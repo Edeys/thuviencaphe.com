@@ -1,0 +1,7 @@
+{
+  "ftp_host": "103.116.38.9",
+  "ftp_user": "<cpanel-ftp-user>",
+  "ftp_pass": "<cpanel-ftp-password>",
+  "ftp_root": "/public_html/thuviencaphe",
+  "site_url": "https://thuviencaphe.com"
+}

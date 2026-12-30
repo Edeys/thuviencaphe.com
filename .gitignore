@@ -7,8 +7,14 @@
 *.zip
 .env
 .env.*
+scripts/deploy-config.json
 node_modules/
 dist/
 .astro/
+web/.next/
+web/out/
+web/tsconfig.tsbuildinfo
+__pycache__/
+*.pyc
 private/
 sources/raw/

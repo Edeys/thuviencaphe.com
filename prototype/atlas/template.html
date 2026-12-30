@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Thư Viện Cà Phê · Bản thử</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <div id="demo">
+    <div id="book">
+      <header id="masthead"></header>
+      <main id="page" tabindex="-1"></main>
+      <footer class="wrap imprint">
+        <span>Thư Viện Cà Phê</span>
+        <span>Bản đọc thử · Hình minh họa tạo bằng AI · Hồ sơ nhân vật giả định</span>
+        <button data-compare hidden>So bố cục</button>
+      </footer>
+    </div>
+    <div id="switcher" aria-label="Đổi bố cục trang đầu" role="group" hidden>
+      <button data-shift="-1" aria-label="Bố cục trước">←</button>
+      <button data-variant="A">Tạp chí</button>
+      <button data-variant="B">Mục lục</button>
+      <button data-variant="C">Chuyên đề</button>
+      <button data-shift="1" aria-label="Bố cục tiếp theo">→</button>
+      <button data-compare aria-label="Đóng thanh so sánh">×</button>
+    </div>
+    <div id="message" class="sr" aria-live="polite"></div>
+  </div>
+  <script type="text/plain" id="pitch">/* PITCH */</script>
+  <script type="application/json" id="content">/* CONTENT */</script>
+  <script>/* APP */</script>
+</body>
+</html>

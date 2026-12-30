@@ -1,0 +1,110 @@
+# QUY TRÌNH XUẤT BẢN, SEO & KIỂM ĐỊNH (`THUVIENCAPHE.COM`)
+
+> Quy trình thao tác chuẩn (SOP) dành cho biên tập viên và AI agent khi thêm nội dung mới, đồng bộ dữ liệu AI Search và triển khai Go-Live.
+
+---
+
+## 1. Quy trình thêm 1 bài viết mới (6 bước)
+
+1. **Chọn đúng chặng (`01`–`06`) và kiểm tra slug không trùng** trong `web/src/data/pillars.ts` và `web/src/content/articles/`.
+   - `01` → `cay-va-vung-trong`
+   - `02` → `so-che-va-len-men`
+   - `03` → `hat-va-fine-robusta`
+   - `04` → `khoa-hoc-rang`
+   - `05` → `pha-che-va-chiet-xuat`
+   - `06` → `cam-quan-va-thi-truong`
+2. **Chuẩn bị ảnh bìa `.webp`** tại `web/public/images/<ten-anh>.webp` (ưu tiên tỉ lệ `16:9` hoặc `16:10`, dung lượng gọn).
+3. **Tạo file MDX** tại `web/src/content/articles/<slug>.mdx` theo mẫu frontmatter bắt buộc dưới đây.
+4. **Quy tắc viết thân bài MDX:**
+   - **Bảng dữ liệu:** **KHÔNG** dùng bảng Markdown pipe (`| :--- |`). Luôn dùng HTML/JSX:
+     ```jsx
+     <div className="table-wrap">
+       <table>
+         <thead>
+           <tr><th>Tiêu chí</th><th>Giá trị</th></tr>
+         </thead>
+         <tbody>
+           <tr><td>Mẫu</td><td>Dữ liệu</td></tr>
+         </tbody>
+       </table>
+     </div>
+     ```
+   - **Thuật ngữ tại chỗ:** `<Term id="maillard" />` — kiểm tra `id` tồn tại thật trong `web/src/data/glossary.ts`.
+   - **Sơ đồ 0-JS (nếu có):** `<CoffeeAnatomyDiagram />` hoặc `<RoastStagesDiagram />`.
+   - **Cấu trúc H2/H3:** Đặt tiêu đề H2 rõ nghĩa để `EditorialSidebarTOC` và `CompactMobileTOC` tự sinh neo `id` tự động.
+   - **Chống AI Slop:** Mọi con số cứng phải có nguồn đối chiếu; không khẳng định mốc nhiệt độ/giờ lên men chung cho mọi máy/giống; ghi rõ `reviewer` trung thực (ví dụ `"Chờ rà soát thực địa"` nếu chưa có Q/R Grader duyệt).
+5. **Đồng bộ `web/public/llms.txt`:** Thêm 1 dòng `- <Tiêu đề>: https://thuviencaphe.com/bai-viet/<slug>/` vào mục `## Bài viết nền tảng`. (`sitemap.xml` sẽ tự cập nhật khi build.)
+6. **Chạy cổng kiểm định tự động:**
+   ```powershell
+   cd F:\Thuviencaphe.com\web; npm run check
+   ```
+   Nếu bài viết mới có thêm sơ đồ hoặc bảng rộng, chụp ảnh kiểm tra luôn:
+   ```powershell
+   node scripts/verify-site.mjs --strict-browser --shots "<thu-muc-scratch>"
+   ```
+
+### Mẫu Frontmatter MDX chuẩn
+
+```yaml
+---
+title: "Tiêu đề chính xác, tự nhiên theo truy vấn Việt Nam"
+kicker: "CHUYÊN KHẢO"
+category: "Tên chuyên mục ngắn"
+pillarSlug: "so-che-va-len-men"
+stage: "02"
+excerpt: "Tóm tắt 1–2 câu hấp dẫn dùng cho thẻ bài viết và meta description (120–160 ký tự)."
+quickAnswer: "Đoạn trả lời trực diện 45–60 từ giải quyết ngay câu hỏi chính của người đọc và tối ưu trích dẫn AI Overviews."
+date: "2026-12-30"
+updatedAt: "2026-12-30"
+readTime: "8 phút đọc"
+coverImage: "/images/harvest.webp"
+coverAlt: "Mô tả cụ thể ảnh bằng tiếng Việt để phục vụ SEO ảnh và trình đọc màn hình"
+author: "Ban biên tập Thư Viện Cà Phê"
+reviewer: "Chờ rà soát chuyên gia thực địa"
+featured: false
+takeaways:
+  - "Ý chính 1 ngắn gọn, có số liệu hoặc cơ chế cốt lõi."
+  - "Ý chính 2 rút ra ứng dụng thực tế tại Việt Nam."
+  - "Ý chính 3 nêu rõ giới hạn áp dụng hoặc sai lầm cần tránh."
+faq:
+  - q: "Câu hỏi thường gặp sát ý định tìm kiếm?"
+    a: "Câu trả lời súc tích, chính xác, không vòng vo."
+  - q: "Câu hỏi thực tế thứ hai?"
+    a: "Câu trả lời rõ ràng kèm điều kiện áp dụng."
+references:
+  - title: "Tên tiêu chuẩn / báo cáo / sách"
+    source: "Tổ chức hoặc tác giả, năm"
+    url: "https://..."
+---
+```
+
+---
+
+## 2. Quy trình thêm thuật ngữ mới vào Từ điển
+
+1. Mở `web/src/data/glossary.ts` và thêm object mới với `id` kebab-case không dấu.
+2. `category` phải thuộc 1 trong 5 nhóm lọc hiện có: `"Giải phẫu"`, `"Sơ chế"`, `"Hóa học & Rang"`, `"Chiết xuất"`, `"Tiêu chuẩn"`.
+3. `articleSlug` (nếu có) phải khớp đúng tên file `.mdx` (không đuôi `.mdx`).
+4. `DefinedTermSet` JSON-LD, trang `/tu-dien/` và đếm số mục sẽ tự động đồng bộ từ `GLOSSARY_TERMS.length`.
+5. Chạy `npm run check`.
+
+---
+
+## 3. Quy trình kiểm định chất lượng trước khi bàn giao
+
+Cổng `web/scripts/verify-site.mjs` kiểm tra tự động 3 lớp:
+
+1. **Lớp 1 — Luật mã nguồn & Nội dung:** Không có `three`/WebGL/`labs`/`mau-2`; cấu hình `output: "export"` + `trailingSlash: true`; giữ đủ token màu và font `Lexend`/`Roboto`; đủ frontmatter MDX, `pillarSlug`/`stage` khớp nhau, không có pipe table thô, mọi `<Term id>` hợp lệ, `llms.txt` đồng bộ đủ bài & chặng.
+2. **Lớp 2 — Static Export (`web/out/`):** Đủ mọi trang HTML tĩnh, `sitemap.xml`, `robots.txt`, `llms.txt`, `icon.svg`, không còn `out/mau-2/`, `robots.txt` khớp biến `SITE_INDEXABLE`.
+3. **Lớp 3 — Chromium Headless thực tế (Desktop `1440×900`, Mobile `390×844`, Dark Mode):** HTTP `200` trên mọi route, `0` console/page error, `1` `<h1>`/trang, canonical đúng domain, đủ 7 loại JSON-LD, `0` `<canvas>`, `0` tràn ngang, **không có `.brand-banner` ở đầu bất kỳ trang nào**, font `Lexend` + `Roboto` đã load, thông số cỡ chữ khớp đúng chuẩn `dautudatnongnghiep.com`, tìm kiếm `?q=Maillard` hoạt động, Dark Mode `#121110` hoạt động.
+
+---
+
+## 4. Checklist Go-Live (CHỈ làm khi người dùng yêu cầu công khai)
+
+1. Rà soát lại toàn bộ bài viết có nhãn `reviewer: "Chờ rà soát..."` và cập nhật trạng thái thực tế.
+2. Kiểm tra chính xác `SITE_URL = "https://thuviencaphe.com"` trong `web/src/lib/site.ts`.
+3. Build production với biến môi trường `NEXT_PUBLIC_SITE_INDEXABLE=true` (trong `web/src/lib/site.ts`, công tắc `SITE_INDEXABLE` đọc trực tiếp biến này — bước này đồng thời gỡ `noindex` ở metadata và chuyển `robots.txt` sang chế độ cho phép Googlebot, Bingbot, Applebot, OAI-SearchBot, Claude-SearchBot, PerplexityBot).
+4. Chạy `cd F:\Thuviencaphe.com\web; $env:NEXT_PUBLIC_SITE_INDEXABLE="true"; npm run build; npm run verify; npm run seo:check:prod` và xác nhận `out/robots.txt` có `Sitemap: https://thuviencaphe.com/sitemap.xml` và không còn `Disallow: /`.
+5. Triển khai thư mục `web/out/` ở chế độ production (`python scripts/deploy.py --mode production`) khi người dùng phê duyệt.
+6. Khai báo `https://thuviencaphe.com/sitemap.xml` trên Google Search Console và Bing Webmaster Tools.

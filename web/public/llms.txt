@@ -1,0 +1,27 @@
+# Thư Viện Cà Phê
+
+> Chuyên trang tri thức cà phê tiếng Việt xuyên suốt chuỗi giá trị 6 chặng từ cây trồng đến tách cà phê — ưu tiên giải nghĩa chuẩn xác, số liệu thực tế Việt Nam và tài liệu đối chiếu.
+
+## Chuỗi giá trị (6 chuyên mục)
+- Chặng 01 — Cây & Vùng trồng: https://thuviencaphe.com/chuyen-muc/cay-va-vung-trong/
+- Chặng 02 — Sơ chế & Lên men: https://thuviencaphe.com/chuyen-muc/so-che-va-len-men/
+- Chặng 03 — Hạt & Fine Robusta: https://thuviencaphe.com/chuyen-muc/hat-va-fine-robusta/
+- Chặng 04 — Khoa học Rang: https://thuviencaphe.com/chuyen-muc/khoa-hoc-rang/
+- Chặng 05 — Pha chế & Chiết xuất: https://thuviencaphe.com/chuyen-muc/pha-che-va-chiet-xuat/
+- Chặng 06 — Cảm quan & Thị trường: https://thuviencaphe.com/chuyen-muc/cam-quan-va-thi-truong/
+
+## Bài viết nền tảng
+- Giống cà phê Robusta & Vùng trồng Tây Nguyên: https://thuviencaphe.com/bai-viet/giong-ca-phe-robusta-va-vung-trong-tay-nguyen/
+- Giải phẫu quả cà phê & cơ chế 3 phương pháp sơ chế (Natural, Honey, Washed): https://thuviencaphe.com/bai-viet/giai-phau-qua-ca-phe-va-co-che-so-che/
+- Cà phê mộc là gì? Cách phân biệt hạt rang mộc và tẩm bằng khoa học: https://thuviencaphe.com/bai-viet/ca-phe-moc-va-cach-phan-biet/
+- Fine Robusta là gì? Tiêu chuẩn CQI, hóa học và tiềm năng Việt Nam: https://thuviencaphe.com/bai-viet/fine-robusta-la-gi/
+- Hóa học rang cà phê: Từ nhân xanh đến Maillard, Caramel hóa & First Crack: https://thuviencaphe.com/bai-viet/hoa-hoc-rang-ca-phe-maillard-va-first-crack/
+- Cách pha cà phê phin & Cold Brew chuẩn tỷ lệ (kèm khoa học nước pha): https://thuviencaphe.com/bai-viet/cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le/
+- Cupping cà phê & Bản đồ 8 nhóm hương vị gắn với hợp chất thơm: https://thuviencaphe.com/bai-viet/cupping-va-ban-do-huong-vi-ca-phe/
+
+## Tài nguyên khác
+- Từ điển 16 thuật ngữ cà phê: https://thuviencaphe.com/tu-dien/
+- Nguyên tắc biên tập & đối chiếu nguồn (E-E-A-T): https://thuviencaphe.com/tac-gia/
+- Chính sách quyền riêng tư, đính chính & liên hệ: https://thuviencaphe.com/chinh-sach/
+- RSS Feed bài viết: https://thuviencaphe.com/rss.xml
+- Sitemap XML: https://thuviencaphe.com/sitemap.xml
