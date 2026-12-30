@@ -4,6 +4,7 @@ Kho kiến thức cà phê tiếng Việt theo chuỗi từ nông trại đến 
 
 ## Bắt đầu
 
+- [Tủ sách biên tập](docs/research-v0.1/TU-SACH-CA-PHE.md) và [bảng tra Excel](docs/research-v0.1/TU-SACH-CA-PHE.xlsx) gồm 30 đầu sách, sổ tay và bộ tra cứu theo 10 danh mục, kèm 10 nghiên cứu gốc và phiếu kiểm chứng từng nhận định.
 - [Bản đồ tri thức](docs/research-v0.1/BAN-DO-TRI-THUC.md): 10 trụ cột, 80 nhóm, 581 đề mục dự kiến.
 - [Taxonomy JSON](docs/research-v0.1/taxonomy-v0.1.json): cây danh mục dùng cho CMS, giữ ID ổn định.
 - [Đề án kiến trúc và quản trị](docs/research-v0.1/DE-AN-KIEN-TRUC-VA-QUAN-TRI.md).
