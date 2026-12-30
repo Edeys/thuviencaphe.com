@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
 import { PILLARS } from "@/data/pillars";
 import { SITE_INDEXABLE } from "@/lib/site";
 
@@ -20,29 +21,7 @@ export default function SiteFooter() {
               className="inline-flex items-center gap-2.5 font-display text-[16px] font-bold"
               style={{ color: "var(--fg)" }}
             >
-              <span
-                className="flex size-7 items-center justify-center rounded-lg"
-                style={{ background: "var(--cta)" }}
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 24 24" className="size-4" fill="none">
-                  <ellipse
-                    cx="12"
-                    cy="12"
-                    rx="5.5"
-                    ry="7.5"
-                    transform="rotate(-18 12 12)"
-                    stroke="#fff"
-                    strokeWidth="2"
-                  />
-                  <path
-                    d="M10.1 5.2C11.9 8.5 12.2 10.6 12 12C11.8 13.4 12.1 15.5 13.9 18.8"
-                    stroke="#fff"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+              <BrandLogo className="size-7 shrink-0" />
               Thư Viện Cà Phê
             </Link>
             <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-[var(--muted)]">

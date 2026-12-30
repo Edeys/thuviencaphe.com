@@ -53,9 +53,16 @@ async function generateDefaultOgImage() {
       <rect x="660" y="0" width="240" height="630" fill="url(#fadeEdge)"/>
 
       <!-- Brand badge -->
-      <rect x="68" y="68" width="54" height="54" rx="12" fill="#b5481e"/>
-      <ellipse cx="95" cy="95" rx="11.5" ry="15.5" transform="rotate(-18 95 95)" fill="none" stroke="#ffffff" stroke-width="3.2"/>
-      <path d="M91 81 C94.8 88 95.5 92.2 95 95 C94.5 97.8 95.2 102 99 109" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+      <g transform="translate(68 68) scale(1.6875)">
+        <rect width="32" height="32" rx="7.5" fill="#b5481e"/>
+        <g transform="translate(16 11.7) rotate(-14)">
+          <ellipse cx="0" cy="0" rx="4.4" ry="5.6" fill="#ffffff"/>
+          <path d="M-0.4 -5.0 C0.85 -2.0 -0.85 2.0 0.4 5.0" fill="none" stroke="#b5481e" stroke-width="1.45" stroke-linecap="round"/>
+        </g>
+        <path d="M15.1 24.0 C12.4 22.4 8.6 22.0 5.7 22.7 L5.7 16.2 C8.7 15.6 12.5 16.7 15.1 19.2 Z" fill="#ffffff"/>
+        <path d="M16.9 24.0 C19.6 22.4 23.4 22.0 26.3 22.7 L26.3 16.2 C23.3 15.6 19.5 16.7 16.9 19.2 Z" fill="#ffffff"/>
+        <path d="M5.5 25.0 C9.0 24.3 12.8 24.8 16 26.3 C19.2 24.8 23.0 24.3 26.5 25.0" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.45" stroke-linecap="round"/>
+      </g>
 
       <text x="140" y="103" fill="#c8dbd2" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="3">
         THƯ VIỆN CÀ PHÊ

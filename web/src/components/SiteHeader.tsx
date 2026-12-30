@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 
 const NAV_ITEMS = [
   { href: "/#chuoi-gia-tri", label: "Chuỗi giá trị", match: "" },
@@ -57,29 +58,7 @@ export default function SiteHeader() {
           href="/"
           className="flex min-w-0 shrink-0 items-center gap-2.5"
         >
-          <span
-            className="flex size-8 shrink-0 items-center justify-center rounded-lg"
-            style={{ background: "var(--cta)" }}
-            aria-hidden="true"
-          >
-            <svg viewBox="0 0 24 24" className="size-5" fill="none">
-              <ellipse
-                cx="12"
-                cy="12"
-                rx="5.5"
-                ry="7.5"
-                transform="rotate(-18 12 12)"
-                stroke="#fff"
-                strokeWidth="1.9"
-              />
-              <path
-                d="M10.1 5.2C11.9 8.5 12.2 10.6 12 12C11.8 13.4 12.1 15.5 13.9 18.8"
-                stroke="#fff"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-              />
-            </svg>
-          </span>
+          <BrandLogo className="size-8 shrink-0" />
           <span
             className="truncate font-display text-[15px] font-bold sm:text-[16px]"
             style={{ color: "var(--fg)" }}
