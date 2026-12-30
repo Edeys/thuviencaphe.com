@@ -1,0 +1,1140 @@
+{
+  "version": "0.1.0",
+  "status": "proposed",
+  "language": "vi",
+  "created": "2026-12-30",
+  "rule": "Domain owns each canonical concept; species, geography, reading level and method are facets, not duplicate branches. L3 labels are topic seeds, not published articles or established facts.",
+  "domains": [
+    {
+      "id": "D01",
+      "title": "Cây cà phê, giống và bản đồ nguồn gốc",
+      "slug": "cay-ca-phe",
+      "children": [
+        {
+          "id": "D01.01",
+          "title": "Lịch sử và phân loại",
+          "topic_seeds": [
+            "Nguồn gốc Coffea",
+            "Phân loại thực vật",
+            "Arabica và Canephora",
+            "Liberica và loài ít phổ biến",
+            "Lịch sử lan truyền",
+            "Cà phê Việt Nam"
+          ]
+        },
+        {
+          "id": "D01.02",
+          "title": "Giải phẫu thực vật",
+          "topic_seeds": [
+            "Rễ",
+            "Thân cành lá",
+            "Hoa",
+            "Quả và lớp vỏ",
+            "Hạt và nội nhũ",
+            "Hạt peaberry"
+          ]
+        },
+        {
+          "id": "D01.03",
+          "title": "Sinh lý cây",
+          "topic_seeds": [
+            "Quang hợp",
+            "Hô hấp và phân bổ carbon",
+            "Động học sinh trưởng",
+            "Ra hoa và đậu quả",
+            "Chín quả",
+            "Stress sinh lý"
+          ]
+        },
+        {
+          "id": "D01.04",
+          "title": "Di truyền và cải tiến giống",
+          "topic_seeds": [
+            "Đa dạng di truyền",
+            "Lai tạo",
+            "Dòng vô tính",
+            "Nhân giống hữu tính",
+            "Nhân giống vô tính",
+            "Nguồn gen và thích nghi"
+          ]
+        },
+        {
+          "id": "D01.05",
+          "title": "Hồ sơ giống",
+          "topic_seeds": [
+            "Typica",
+            "Bourbon",
+            "Caturra",
+            "Catuai",
+            "Catimor",
+            "Gesha",
+            "Canephora Conilon",
+            "Robusta TR Việt Nam",
+            "Giống lai"
+          ]
+        },
+        {
+          "id": "D01.06",
+          "title": "Terroir và sinh thái",
+          "topic_seeds": [
+            "Khí hậu",
+            "Độ cao",
+            "Nhiệt độ",
+            "Mưa và mùa",
+            "Đất địa chất",
+            "Bóng râm",
+            "Tương tác giống-môi trường"
+          ]
+        },
+        {
+          "id": "D01.07",
+          "title": "Atlas vùng trồng",
+          "topic_seeds": [
+            "Tây Nguyên",
+            "Tây Bắc",
+            "Brazil",
+            "Colombia",
+            "Ethiopia",
+            "Kenya",
+            "Trung Mỹ",
+            "Indonesia",
+            "Uganda",
+            "Ấn Độ",
+            "Các vùng khác"
+          ]
+        },
+        {
+          "id": "D01.08",
+          "title": "Danh mục hồ sơ vùng",
+          "topic_seeds": [
+            "Sản lượng theo năm",
+            "Giống chính",
+            "Mùa vụ",
+            "Phương pháp phổ biến",
+            "Đặc tính chất lượng",
+            "Chỉ dẫn địa lý và giới hạn dữ liệu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Nông học và canh tác",
+      "slug": "canh-tac",
+      "children": [
+        {
+          "id": "D02.01",
+          "title": "Vườn ươm và kiến lập vườn",
+          "topic_seeds": [
+            "Hạt giống/chồi giống",
+            "Giá thể",
+            "Ghép",
+            "Vườn ươm",
+            "Mật độ",
+            "Tái canh"
+          ]
+        },
+        {
+          "id": "D02.02",
+          "title": "Khoa học đất",
+          "topic_seeds": [
+            "Kết cấu đất",
+            "Chất hữu cơ",
+            "Độ pH đất",
+            "Khả năng exchange",
+            "Độ phì",
+            "Lấy mẫu đất",
+            "Xói mòn"
+          ]
+        },
+        {
+          "id": "D02.03",
+          "title": "Dinh dưỡng",
+          "topic_seeds": [
+            "Đạm",
+            "Lân",
+            "Kali",
+            "Canxi magiê",
+            "Vi lượng",
+            "Phân hữu cơ",
+            "Chuẩn đoán thiếu dinh dưỡng",
+            "Bón theo giai đoạn"
+          ]
+        },
+        {
+          "id": "D02.04",
+          "title": "Tưới và quản lý nước",
+          "topic_seeds": [
+            "Nhu cầu nước",
+            "Độ ẩm đất",
+            "Tưới nhỏ giọt",
+            "Tưới béc",
+            "Kích thích ra hoa",
+            "Chất lượng nước",
+            "Hiệu quả sử dụng nước"
+          ]
+        },
+        {
+          "id": "D02.05",
+          "title": "Quản lý tán và năng suất",
+          "topic_seeds": [
+            "Tạo hình",
+            "Tỉa cành",
+            "Cưa đốn",
+            "Điều tiết tải quả",
+            "Thụ phấn",
+            "Năng suất và chất lượng"
+          ]
+        },
+        {
+          "id": "D02.06",
+          "title": "Cây che bóng và nông lâm kết hợp",
+          "topic_seeds": [
+            "Bóng râm",
+            "Trồng xen",
+            "Đa dạng sinh học",
+            "Vi khí hậu",
+            "Cân bằng cạnh tranh",
+            "Carbon"
+          ]
+        },
+        {
+          "id": "D02.07",
+          "title": "Sâu bệnh và quản lý tích hợp",
+          "topic_seeds": [
+            "Gỉ sắt",
+            "Mọt đục quả",
+            "Tuyến trùng",
+            "Bệnh rễ",
+            "Quản lý dịch hại IPM",
+            "Giám sát",
+            "An toàn biện pháp"
+          ]
+        },
+        {
+          "id": "D02.08",
+          "title": "Thời tiết và thích ứng",
+          "topic_seeds": [
+            "Nóng hạn",
+            "Mưa cực đoan",
+            "Gió",
+            "Khí hậu thay đổi",
+            "Giống thích nghi",
+            "Dự báo mùa vụ"
+          ]
+        },
+        {
+          "id": "D02.09",
+          "title": "Quản lý farm",
+          "topic_seeds": [
+            "Lịch chăm sóc",
+            "Nhật ký đầu vào",
+            "Đo năng suất",
+            "Chi phí cây trồng",
+            "Thu hái và lao động",
+            "An toàn lao động",
+            "Thí nghiệm đồng ruộng"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Thu hoạch và nguyên liệu đầu vào",
+      "slug": "thu-hoach",
+      "children": [
+        {
+          "id": "D03.01",
+          "title": "Quá trình chín và chất lượng quả",
+          "topic_seeds": [
+            "Chín sinh lý",
+            "Màu sắc",
+            "Đường trong quả",
+            "Brix và giới hạn",
+            "Quả xanh",
+            "Quả quá chín",
+            "Quả khô cây"
+          ]
+        },
+        {
+          "id": "D03.02",
+          "title": "Thu hái",
+          "topic_seeds": [
+            "Hái chọn",
+            "Tuốt quả",
+            "Thu hoạch cơ giới",
+            "Lịch mùa vụ",
+            "Tổ chức nhân công",
+            "Tỷ lệ chín"
+          ]
+        },
+        {
+          "id": "D03.03",
+          "title": "Phân loại quả",
+          "topic_seeds": [
+            "Tỷ trọng và tuyển nổi",
+            "Tách rác",
+            "Phân loại tay/máy",
+            "Độ đồng đều",
+            "Khuyết tật quả"
+          ]
+        },
+        {
+          "id": "D03.04",
+          "title": "Tiếp nhận và vận chuyển",
+          "topic_seeds": [
+            "Thời gian từ hái đến xử lý",
+            "Nhiệt khối",
+            "Bao chứa",
+            "Chống nhiễm bẩn",
+            "Cân và ghi lô"
+          ]
+        },
+        {
+          "id": "D03.05",
+          "title": "Đo kiểm nguyên liệu",
+          "topic_seeds": [
+            "Lấy mẫu đại diện",
+            "Brix",
+            "Nhiệt",
+            "Chỉ số quả chín",
+            "Tỷ lệ lỗi",
+            "Độ ẩm quả",
+            "Đánh giá khả năng chế biến"
+          ]
+        },
+        {
+          "id": "D03.06",
+          "title": "Chuẩn bị sơ chế",
+          "topic_seeds": [
+            "Rửa và ráo",
+            "Thiết bị xát vỏ",
+            "Chất nhầy",
+            "Vệ sinh",
+            "Quản lý nước dùng",
+            "Chọn phương pháp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Sơ chế và khoa học lên men",
+      "slug": "so-che-len-men",
+      "children": [
+        {
+          "id": "D04.01",
+          "title": "Các phương pháp nền",
+          "topic_seeds": [
+            "Natural",
+            "Washed",
+            "Honey/pulped natural",
+            "Wet-hulled",
+            "Semi-washed",
+            "Phân biệt phương pháp với kỹ thuật điều chỉnh"
+          ]
+        },
+        {
+          "id": "D04.02",
+          "title": "Vi sinh vật cà phê",
+          "topic_seeds": [
+            "Hệ vi sinh tự nhiên",
+            "Nấm men",
+            "Vi khuẩn lactic",
+            "Vi khuẩn acetic",
+            "Nấm sợi",
+            "Tương tác và diễn thế",
+            "Men starter",
+            "Sự định cư"
+          ]
+        },
+        {
+          "id": "D04.03",
+          "title": "Hóa sinh và tiền chất hương",
+          "topic_seeds": [
+            "Đường và pectin",
+            "Chuyển hóa carbohydrate",
+            "Cồn",
+            "Axit hữu cơ",
+            "Ester",
+            "Chuyển hóa acid amin",
+            "Hô hấp/nảy mầm",
+            "Ảnh hưởng đến nhân"
+          ]
+        },
+        {
+          "id": "D04.04",
+          "title": "Môi trường lên men",
+          "topic_seeds": [
+            "Oxy",
+            "CO2",
+            "Nhiệt",
+            "Thời gian",
+            "pH",
+            "Độ Brix",
+            "Hoạt độ nước",
+            "Tỷ lệ nước-quả"
+          ]
+        },
+        {
+          "id": "D04.05",
+          "title": "Kỹ thuật có kiểm soát",
+          "topic_seeds": [
+            "Lên men ít oxy",
+            "Self-induced anaerobiosis",
+            "Carbonic maceration",
+            "Inoculation",
+            "Lên men ngâm",
+            "Lên men khô",
+            "Lên men nhiều giai đoạn",
+            "Thermal shock"
+          ]
+        },
+        {
+          "id": "D04.06",
+          "title": "Kiểm soát và đo lường",
+          "topic_seeds": [
+            "Cảm biến nhiệt",
+            "Phương pháp đo pH",
+            "Lấy mẫu dịch",
+            "Khúc xạ kế",
+            "Nhật ký",
+            "Chỉ báo dừng",
+            "Vệ sinh tank",
+            "Cảnh báo an toàn"
+          ]
+        },
+        {
+          "id": "D04.07",
+          "title": "Starter và tài nguyên vi sinh",
+          "topic_seeds": [
+            "Saccharomyces",
+            "S-33",
+            "Pichia",
+            "Hanseniaspora",
+            "LAB",
+            "Starter thương mại",
+            "Nguồn địa phương",
+            "Đối chứng không men",
+            "Sai số cấy"
+          ]
+        },
+        {
+          "id": "D04.08",
+          "title": "Lỗi và khắc phục",
+          "topic_seeds": [
+            "Mùi giấm",
+            "Thối/mốc",
+            "Dung môi",
+            "Overfermentation",
+            "Bết dính",
+            "Oxy lọt",
+            "Nhiệt tích tụ",
+            "Cách ly lô"
+          ]
+        },
+        {
+          "id": "D04.09",
+          "title": "Nghiên cứu thực nghiệm",
+          "topic_seeds": [
+            "Biến độc lập",
+            "Lô đối chứng",
+            "Ngẫu nhiên",
+            "Lặp độc lập",
+            "Ghi dữ liệu",
+            "Chỉ số kết quả",
+            "Blind cup",
+            "Chi phí/rủi ro"
+          ]
+        },
+        {
+          "id": "D04.10",
+          "title": "Môi trường và minh bạch",
+          "topic_seeds": [
+            "Nước thải",
+            "Bã/vỏ",
+            "Quản lý vệ sinh",
+            "Co-fermentation và infusion",
+            "Mô tả quy trình chính xác",
+            "Truy xuất lô"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Phơi sấy, nhân xanh và bảo quản",
+      "slug": "phoi-say-nhan-xanh",
+      "children": [
+        {
+          "id": "D05.01",
+          "title": "Khoa học làm khô",
+          "topic_seeds": [
+            "Độ ẩm wet basis/dry basis",
+            "Hoạt độ nước",
+            "Đường cong làm khô",
+            "Truyền nhiệt-khối",
+            "Gradient ẩm",
+            "Case hardening",
+            "Hút ẩm lại"
+          ]
+        },
+        {
+          "id": "D05.02",
+          "title": "Phơi nắng",
+          "topic_seeds": [
+            "Sân phơi",
+            "Giàn nâng",
+            "Độ dày",
+            "Đảo",
+            "Mưa và sương",
+            "Che nắng",
+            "Gió",
+            "Cân mẫu theo thời gian"
+          ]
+        },
+        {
+          "id": "D05.03",
+          "title": "Sấy cơ giới và kết hợp",
+          "topic_seeds": [
+            "Máy sấy trống",
+            "Tầng tĩnh",
+            "Solar tunnel",
+            "Nhiệt khối",
+            "Lưu lượng",
+            "Điều chỉnh các giai đoạn",
+            "Chi phí năng lượng"
+          ]
+        },
+        {
+          "id": "D05.04",
+          "title": "Kiểm định điểm kết thúc",
+          "topic_seeds": [
+            "Đo độ ẩm nguyên quả",
+            "Đo parchment",
+            "Đo nhân xanh",
+            "Hiệu chuẩn",
+            "Đo aw",
+            "Lấy mẫu lô",
+            "Ổn định ẩm"
+          ]
+        },
+        {
+          "id": "D05.05",
+          "title": "Dry mill",
+          "topic_seeds": [
+            "Xay vỏ",
+            "Sàng kích thước",
+            "Tỷ trọng",
+            "Tách màu",
+            "Destoner",
+            "Tỷ lệ thu hồi",
+            "Lô và xuất kho"
+          ]
+        },
+        {
+          "id": "D05.06",
+          "title": "Khuyết tật nhân xanh",
+          "topic_seeds": [
+            "Hạt đen",
+            "Hạt chua",
+            "Quả khô",
+            "Hạt vỡ",
+            "Sâu mọt",
+            "Hạt non",
+            "Tạp chất",
+            "Phân cấp"
+          ]
+        },
+        {
+          "id": "D05.07",
+          "title": "Bảo quản và logistics",
+          "topic_seeds": [
+            "Bao đay",
+            "Bao kín",
+            "Kho nhiệt ẩm",
+            "Pallet",
+            "Contamination",
+            "Vận chuyển",
+            "Bảo quản mẫu",
+            "Tuổi xanh"
+          ]
+        },
+        {
+          "id": "D05.08",
+          "title": "An toàn thực phẩm",
+          "topic_seeds": [
+            "Vi sinh và nấm mốc",
+            "OTA",
+            "Tồn dư",
+            "Vật lạ",
+            "Kiểm nghiệm",
+            "Cách ly",
+            "Truy xuất",
+            "Cảnh báo giới hạn"
+          ]
+        },
+        {
+          "id": "D05.09",
+          "title": "Khử caffeine và chế biến nhân",
+          "topic_seeds": [
+            "Dung môi công nghiệp",
+            "Nước",
+            "CO2",
+            "Quy trình và nhãn",
+            "Tác động tới vật lý",
+            "Quản lý rủi ro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Khoa học và kỹ thuật rang",
+      "slug": "rang-ca-phe",
+      "children": [
+        {
+          "id": "D06.01",
+          "title": "Nguyên liệu rang",
+          "topic_seeds": [
+            "Độ ẩm",
+            "aw",
+            "Mật độ",
+            "Kích thước",
+            "Cấu trúc",
+            "Giống và chế biến",
+            "Đánh giá mẫu xanh"
+          ]
+        },
+        {
+          "id": "D06.02",
+          "title": "Vật lý rang",
+          "topic_seeds": [
+            "Dẫn nhiệt",
+            "Đối lưu",
+            "Bức xạ",
+            "Truyền khối",
+            "Hao khối lượng",
+            "Giãn nở",
+            "Áp suất nội tại"
+          ]
+        },
+        {
+          "id": "D06.03",
+          "title": "Hóa học rang",
+          "topic_seeds": [
+            "Maillard",
+            "Strecker",
+            "Caramelization",
+            "CGAs",
+            "Đường",
+            "Caffeine",
+            "Axit",
+            "Hợp chất bay hơi",
+            "Lipid"
+          ]
+        },
+        {
+          "id": "D06.04",
+          "title": "Thiết bị rang",
+          "topic_seeds": [
+            "Drum",
+            "Fluid bed",
+            "Nhiệt gián tiếp",
+            "Cảm biến",
+            "Airflow",
+            "RPM",
+            "Gas/điện",
+            "Vệ sinh bảo trì"
+          ]
+        },
+        {
+          "id": "D06.05",
+          "title": "Hồ sơ rang",
+          "topic_seeds": [
+            "Nhiệt nạp",
+            "Turning point",
+            "Yellowing",
+            "First crack",
+            "RoR",
+            "Development time",
+            "Màu rang",
+            "Drop",
+            "Làm nguội"
+          ]
+        },
+        {
+          "id": "D06.06",
+          "title": "Vận hành lặp lại",
+          "topic_seeds": [
+            "Chuẩn bị máy",
+            "Between batch",
+            "Khối lượng mẻ",
+            "Log",
+            "Mẫu kiểm tra",
+            "Hiệu chỉnh probe",
+            "Cuốn sổ rang"
+          ]
+        },
+        {
+          "id": "D06.07",
+          "title": "Lỗi rang",
+          "topic_seeds": [
+            "Scorching",
+            "Tipping",
+            "Baked",
+            "Underdeveloped",
+            "Roasty/burnt",
+            "Lỗi đo",
+            "Phát hiện cảm quan"
+          ]
+        },
+        {
+          "id": "D06.08",
+          "title": "Rang theo mục tiêu",
+          "topic_seeds": [
+            "Arabica",
+            "Robusta",
+            "Blend",
+            "Pha phin",
+            "Espresso",
+            "Filter",
+            "Sample roasting",
+            "Decaf"
+          ]
+        },
+        {
+          "id": "D06.09",
+          "title": "Sau rang",
+          "topic_seeds": [
+            "Degassing",
+            "Oxy hóa",
+            "Đóng gói",
+            "Van",
+            "Nhiệt độ lưu trữ",
+            "Hạn dùng",
+            "Kiểm soát an toàn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "title": "Xay, nước và khoa học chiết xuất",
+      "slug": "khoa-hoc-chiet-xuat",
+      "children": [
+        {
+          "id": "D07.01",
+          "title": "Vật lý xay",
+          "topic_seeds": [
+            "Cỡ xay",
+            "Phân bố hạt",
+            "Fines",
+            "Cối nón/cối phẳng",
+            "Nhiệt",
+            "Tĩnh điện",
+            "Giữ bột",
+            "Căn chỉnh"
+          ]
+        },
+        {
+          "id": "D07.02",
+          "title": "Nước pha",
+          "topic_seeds": [
+            "Dung môi",
+            "Độ cứng",
+            "Độ kiềm",
+            "pH",
+            "Khoáng",
+            "TDS của nước",
+            "Lọc/RO",
+            "Tạo công thức nước",
+            "Cặn khoáng"
+          ]
+        },
+        {
+          "id": "D07.03",
+          "title": "Cơ chế chiết xuất",
+          "topic_seeds": [
+            "Wetting",
+            "Hòa tan",
+            "Khuếch tán",
+            "Đối lưu",
+            "Độ tan",
+            "Tính thấm",
+            "Gradient nồng độ"
+          ]
+        },
+        {
+          "id": "D07.04",
+          "title": "Các biến chiết xuất",
+          "topic_seeds": [
+            "Tỷ lệ pha",
+            "Nhiệt",
+            "Thời gian",
+            "Cỡ xay",
+            "Áp suất",
+            "Lưu lượng",
+            "Khuấy",
+            "Độ đồng đều"
+          ]
+        },
+        {
+          "id": "D07.05",
+          "title": "Nguyên lý percolation và immersion",
+          "topic_seeds": [
+            "Dòng qua bed",
+            "Ngâm",
+            "Pha kết hợp",
+            "Darcy",
+            "Channeling",
+            "Bộ lọc",
+            "Bed geometry"
+          ]
+        },
+        {
+          "id": "D07.06",
+          "title": "Định lượng và đo lường",
+          "topic_seeds": [
+            "TDS beverage",
+            "Extraction yield",
+            "Đo refractometer",
+            "Brewing Control Chart",
+            "Sai số",
+            "Mô hình đơn giản",
+            "Thí nghiệm"
+          ]
+        },
+        {
+          "id": "D07.07",
+          "title": "Động học hương vị và lỗi",
+          "topic_seeds": [
+            "Chiết xuất dưới/mức",
+            "Cường độ",
+            "Chua đắng chát",
+            "Độ trong",
+            "Độ sánh",
+            "Không gian hương",
+            "Cân bằng cảm quan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "Pha chế và kỹ năng barista",
+      "slug": "pha-che",
+      "children": [
+        {
+          "id": "D08.01",
+          "title": "Barista nền",
+          "topic_seeds": [
+            "Dosing",
+            "Distribution",
+            "Tamp",
+            "Flushing",
+            "Workflow",
+            "Vệ sinh và kiểm tra",
+            "Giao tiếp khách"
+          ]
+        },
+        {
+          "id": "D08.02",
+          "title": "Espresso",
+          "topic_seeds": [
+            "Dial-in",
+            "Recipe",
+            "Preinfusion",
+            "Pressure/flow profile",
+            "Ristretto/lungo",
+            "Turbo",
+            "Vệ sinh",
+            "Bảo trì"
+          ]
+        },
+        {
+          "id": "D08.03",
+          "title": "Pha lọc thủ công",
+          "topic_seeds": [
+            "V60",
+            "Kalita",
+            "Chemex",
+            "Melitta",
+            "Filter giấy/kim loại",
+            "Pour pattern"
+          ]
+        },
+        {
+          "id": "D08.04",
+          "title": "Pha ngâm và kết hợp",
+          "topic_seeds": [
+            "French press",
+            "AeroPress",
+            "Siphon",
+            "Clever",
+            "Cold brew",
+            "Nitro"
+          ]
+        },
+        {
+          "id": "D08.05",
+          "title": "Phin Việt Nam",
+          "topic_seeds": [
+            "Cấu tạo",
+            "Tỷ lệ",
+            "Nắp gài/nén",
+            "Cách rót",
+            "Kiểm soát dòng",
+            "Phin lớn",
+            "Pha đá",
+            "Thử nghiệm"
+          ]
+        },
+        {
+          "id": "D08.06",
+          "title": "Sữa và đồ uống",
+          "topic_seeds": [
+            "Protein/chất béo",
+            "Bọt sữa",
+            "Steam",
+            "Latte art",
+            "Sữa thực vật",
+            "Cà phê sữa",
+            "Trứng",
+            "Muối",
+            "Món lạnh"
+          ]
+        },
+        {
+          "id": "D08.07",
+          "title": "Thiết bị pha",
+          "topic_seeds": [
+            "Máy espresso",
+            "Máy xay",
+            "Máy lọc nước",
+            "Cân",
+            "Ấm",
+            "Phin",
+            "Dụng cụ lọc",
+            "Bảo trì an toàn"
+          ]
+        },
+        {
+          "id": "D08.08",
+          "title": "Chẩn đoán và chuẩn hóa quầy",
+          "topic_seeds": [
+            "Coffee compass",
+            "Recipe card",
+            "QC theo ca",
+            "Kiểm soát hao hụt",
+            "Tốc độ",
+            "An toàn đồ uống",
+            "SOP"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "Cảm quan và đánh giá chất lượng",
+      "slug": "cam-quan",
+      "children": [
+        {
+          "id": "D09.01",
+          "title": "Sinh lý cảm giác",
+          "topic_seeds": [
+            "Khứu giác",
+            "Vị giác",
+            "Retronasal",
+            "Trigeminal",
+            "Texture",
+            "Nhiệt độ",
+            "Adaptation"
+          ]
+        },
+        {
+          "id": "D09.02",
+          "title": "Ngôn ngữ cảm quan",
+          "topic_seeds": [
+            "Hương",
+            "Vị",
+            "Body",
+            "Aftertaste",
+            "Acidity",
+            "Sweetness",
+            "Astringency",
+            "Lexicon",
+            "Bánh xe hương"
+          ]
+        },
+        {
+          "id": "D09.03",
+          "title": "Cupping và chuẩn bị mẫu",
+          "topic_seeds": [
+            "Sample roast",
+            "Xay",
+            "Nước",
+            "Tỷ lệ",
+            "Nhiệt",
+            "Timing",
+            "Blind cupping",
+            "Calibration"
+          ]
+        },
+        {
+          "id": "D09.04",
+          "title": "Hệ thống đánh giá",
+          "topic_seeds": [
+            "CVA descriptive",
+            "CVA affective",
+            "CVA extrinsic",
+            "Physical assessment",
+            "Fine Robusta protocols",
+            "COE",
+            "Quy định phiên bản"
+          ]
+        },
+        {
+          "id": "D09.05",
+          "title": "Phân tích lỗi cốc",
+          "topic_seeds": [
+            "Phenolic",
+            "Musty",
+            "Earthy",
+            "Medicinal",
+            "Ferment",
+            "Quaker",
+            "Roast taint",
+            "Water taint"
+          ]
+        },
+        {
+          "id": "D09.06",
+          "title": "Thí nghiệm cảm quan",
+          "topic_seeds": [
+            "Tam giác",
+            "Pair comparison",
+            "Random hóa",
+            "Panel",
+            "Độ lặp lại",
+            "Thiên kiến",
+            "Thống kê",
+            "Giới hạn"
+          ]
+        },
+        {
+          "id": "D09.07",
+          "title": "Dữ liệu chất lượng và phản hồi",
+          "topic_seeds": [
+            "Sổ cupping",
+            "Lô mẫu",
+            "So sánh đối chứng",
+            "Feedback farm-roaster",
+            "Phân tích xu hướng",
+            "Không đồng nhất thích và chất lượng"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "title": "Kinh tế, chuỗi giá trị, văn hóa và bền vững",
+      "slug": "chuoi-gia-tri",
+      "children": [
+        {
+          "id": "D10.01",
+          "title": "Chuỗi giá trị",
+          "topic_seeds": [
+            "Farm",
+            "Milling",
+            "Exporter",
+            "Importer",
+            "Roaster",
+            "Cafe",
+            "Consumer",
+            "Traceability"
+          ]
+        },
+        {
+          "id": "D10.02",
+          "title": "Thị trường và thương mại",
+          "topic_seeds": [
+            "Cung cầu",
+            "Arabica/Robusta benchmark",
+            "Giá chênh lệch",
+            "Grade",
+            "Hợp đồng",
+            "Incoterms",
+            "Tỷ giá",
+            "Thống kê"
+          ]
+        },
+        {
+          "id": "D10.03",
+          "title": "Chi phí và hiệu quả farm/xưởng",
+          "topic_seeds": [
+            "Giá vốn",
+            "Tỷ lệ thu hồi",
+            "Năng suất",
+            "Chi phí chế biến",
+            "Chi phí rang",
+            "Tồn kho",
+            "Biên lợi nhuận"
+          ]
+        },
+        {
+          "id": "D10.04",
+          "title": "Vận hành quán và kinh doanh",
+          "topic_seeds": [
+            "Thiết bị",
+            "Menu",
+            "COGS",
+            "Nhân sự",
+            "SOP",
+            "Dịch vụ",
+            "Marketing dựa dữ liệu"
+          ]
+        },
+        {
+          "id": "D10.05",
+          "title": "Bền vững và trách nhiệm",
+          "topic_seeds": [
+            "Carbon/LCA",
+            "Nước",
+            "Nông lâm kết hợp",
+            "Kinh tế tuần hoàn",
+            "Lao động",
+            "Thu nhập",
+            "Chứng nhận",
+            "Quy định theo thời điểm"
+          ]
+        },
+        {
+          "id": "D10.06",
+          "title": "Văn hóa và lịch sử uống",
+          "topic_seeds": [
+            "Việt Nam",
+            "Phin trong văn hóa",
+            "Cà phê sữa/trứng/muối",
+            "Italy",
+            "Ethiopia",
+            "Thế giới",
+            "Văn hóa quán"
+          ]
+        },
+        {
+          "id": "D10.07",
+          "title": "Cà phê và người tiêu dùng",
+          "topic_seeds": [
+            "Caffeine",
+            "Thành phần",
+            "Sức khỏe (chỉ dựa nguồn y khoa)",
+            "Thị hiếu",
+            "Đồ uống",
+            "Nhãn và minh bạch"
+          ]
+        }
+      ]
+    }
+  ]
+}

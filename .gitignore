@@ -1,0 +1,14 @@
+# Private source corpus / local data (never publish)
+*.pdf
+*.epub
+*.sqlite
+*.sqlite3
+*.db
+*.zip
+.env
+.env.*
+node_modules/
+dist/
+.astro/
+private/
+sources/raw/
