@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Thư Viện Cà Phê — thử ba cách khám phá</title>
+  <style>
+    :root { font-family: var(--font-sans, "Segoe UI", system-ui, sans-serif); color: var(--foreground, #252c28); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #ba6946; outline-offset: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .screen { color: var(--ink); background: var(--paper); border-radius: 12px; overflow: hidden; min-width: 0; padding-bottom: 78px; }
+    .screen-a { --ink: #24342c; --muted: #667268; --paper: #f6f5ed; --surface: #fffefa; --line: #d9dfd3; --accent: #a14f38; --accent-soft: #eadad0; }
+    .screen-b { --ink: #ece9df; --muted: #b1ada6; --paper: #242521; --surface: #30312b; --line: #4b4a41; --accent: #d7b894; --accent-soft: #4b3e32; }
+    .screen-c { --ink: #24372e; --muted: #68766c; --paper: #f3f4e9; --surface: #fffef8; --line: #d7dfd2; --accent: #336b51; --accent-soft: #dcebdd; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; }
+    .brand-mark { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-size: 19px; line-height: 1; }
+    .brand-name { font-size: 10px; line-height: 1.25; font-weight: 800; letter-spacing: .12em; }
+    .brand-name strong { display: block; font-size: 12px; letter-spacing: .07em; }
+    .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .search-wrap { position: relative; width: min(235px, 100%); }
+    .search-field { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 39px; padding: 0 11px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); background: var(--surface); }
+    .search-field svg { flex: none; }
+    .search-field input { width: 100%; min-width: 0; padding: 8px 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 13px; }
+    .search-field input::placeholder { color: var(--muted); opacity: .9; }
+    .search-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 20; max-height: 270px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 12px 25px #0002; }
+    .search-results[hidden] { display: none; }
+    .search-result { display: block; width: 100%; padding: 10px 12px; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 12px; line-height: 1.4; }
+    .search-result:hover { background: var(--accent-soft); }
+    .search-result small { display: block; margin-top: 3px; color: var(--muted); }
+    .search-empty { padding: 12px; color: var(--muted); font-size: 12px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+    .section-heading h2 { margin: 0; font-family: Cambria, "Times New Roman", serif; font-size: clamp(23px, 3vw, 30px); font-weight: 500; line-height: 1.1; }
+    .section-heading p { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .section-count { flex: none; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+    .pill-link { display: inline-flex; align-items: center; justify-content: center; gap: 22px; min-height: 42px; padding: 0 16px; border: 0; border-radius: 4px; color: #fff; background: var(--ink); font-size: 12px; font-weight: 700; }
+    .pill-link:hover { opacity: .86; }
+    .text-link { padding: 0; border: 0; background: transparent; color: var(--accent); font-weight: 700; text-align: left; }
+    .category-glyph { width: 29px; height: 29px; color: var(--accent); }
+    .category-glyph svg { width: 100%; height: 100%; }
+    .a-header, .c-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 21px 5%; border-bottom: 1px solid var(--line); }
+    .header-right { display: flex; align-items: center; justify-content: flex-end; gap: 18px; min-width: 0; }
+    .header-note { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; }
+    .a-hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(175px, .88fr); min-height: 290px; }
+    .a-hero-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 39px 5% 38px 9%; }
+    .a-hero .eyebrow { color: var(--accent); }
+    .a-hero h1 { max-width: 520px; margin: 16px 0 13px; font-family: Cambria, "Times New Roman", serif; font-size: clamp(37px, 5.6vw, 66px); font-weight: 500; letter-spacing: -.045em; line-height: .99; }
+    .a-hero h1 em { color: var(--accent); font-weight: 400; }
+    .a-hero-copy > p { max-width: 420px; margin: 0 0 23px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .a-hero-art { display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; background: #e3e9dd; }
+    .a-hero-art svg { width: 86%; max-width: 295px; height: auto; }
+    .a-hero-art span { position: absolute; right: 14px; bottom: 13px; color: #677c69; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+    .a-categories { padding: 37px 5% 4px; background: var(--surface); }
+    .a-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 25px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .a-card { display: flex; flex-direction: column; align-items: stretch; min-height: 150px; padding: 18px 17px 16px; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink); background: transparent; text-align: left; }
+    .a-card:hover { background: #f4f6ed; }
+    .a-card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .a-card-number { color: var(--muted); font-size: 10px; font-weight: 700; }
+    .a-card h3 { margin: 13px 0 5px; font-family: Cambria, "Times New Roman", serif; font-size: 18px; font-weight: 600; }
+    .a-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .a-card-bottom { display: flex; justify-content: space-between; margin-top: auto; padding-top: 13px; color: var(--accent); font-size: 11px; font-weight: 700; }
+    .a-start { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 5% 28px; background: var(--surface); }
+    .a-start p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .a-start strong { font-family: Cambria, "Times New Roman", serif; font-size: 18px; }
+    .a-footer, .c-footer { display: flex; justify-content: space-between; gap: 12px; padding: 21px 5%; color: var(--muted); font-size: 10px; }
+    .b-chrome { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 10px 18px; border-bottom: 1px solid var(--line); background: #30312b; }
+    .b-chrome .brand-mark { width: 29px; height: 29px; flex-basis: 29px; color: #d9bc9e; font-size: 16px; }
+    .b-chrome .brand-name { font-size: 9px; }
+    .b-chrome .brand-name strong { font-size: 10px; }
+    .b-layout { display: grid; grid-template-columns: 208px minmax(0, 1fr); min-height: 620px; }
+    .b-sidebar { padding: 22px 10px 20px; border-right: 1px solid var(--line); background: #2a2b26; }
+    .b-side-label { padding: 0 10px 11px; color: #a09c91; font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+    .b-side-button { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; padding: 10px; border: 0; border-radius: 5px; color: #d7d4cb; background: transparent; text-align: left; font-size: 12px; }
+    .b-side-button:hover, .b-side-button.is-active { background: #49443a; color: #f2d5af; }
+    .b-side-button span:last-child { color: #aaa498; font-size: 10px; }
+    .b-side-intro { margin: 22px 9px 0; padding-top: 15px; border-top: 1px solid var(--line); color: #aaa69b; font-size: 11px; line-height: 1.6; }
+    .b-main { min-width: 0; }
+    .b-tabs { display: flex; align-items: center; min-height: 40px; padding: 0 20px; border-bottom: 1px solid var(--line); color: #d8c0a2; background: #2c2d28; font-size: 11px; }
+    .b-content { max-width: 710px; margin: 0 auto; padding: 37px 7% 30px; }
+    .b-content .eyebrow { color: #cbaa88; }
+    .b-content h1 { margin: 13px 0 10px; font-family: Cambria, "Times New Roman", serif; font-size: clamp(33px, 4vw, 46px); font-weight: 500; letter-spacing: -.025em; line-height: 1.1; }
+    .b-lead { max-width: 520px; color: #bab6ac; font-size: 13px; line-height: 1.7; }
+    .b-properties { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 32px; }
+    .b-properties span { padding: 5px 8px; border: 1px solid #514e43; border-radius: 4px; color: #bcb7a9; font-size: 10px; }
+    .b-list-heading { margin: 0 0 12px; color: #d3cab9; font-size: 11px; font-weight: 800; letter-spacing: .11em; }
+    .b-row { display: grid; grid-template-columns: 25px 1fr auto; align-items: center; gap: 10px; width: 100%; padding: 14px 0; border: 0; border-top: 1px solid #46463e; color: #e9e5dc; background: transparent; text-align: left; }
+    .b-row:hover strong { color: #e5be94; }
+    .b-row > span:first-child { color: #ae9d88; font-size: 11px; }
+    .b-row strong { display: block; font-size: 13px; }
+    .b-row small { display: block; margin-top: 4px; color: #aaa79f; font-size: 12px; line-height: 1.45; }
+    .b-row > span:last-child { color: #c1b6a6; font-size: 17px; }
+    .b-status { display: flex; justify-content: space-between; gap: 12px; padding: 10px 18px; border-top: 1px solid var(--line); color: #aaa69c; background: #2b2c27; font-size: 10px; }
+    .c-header { background: #e3ebdf; }
+    .c-header .brand-mark { color: #315b45; }
+    .c-intro { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 16px; padding: 34px 5% 30px; background: #e3ebdf; }
+    .c-intro .eyebrow { color: #456b50; }
+    .c-intro h1 { margin: 11px 0 8px; font-family: Cambria, "Times New Roman", serif; font-size: clamp(34px, 4.7vw, 52px); font-weight: 500; letter-spacing: -.04em; line-height: 1.05; }
+    .c-intro p { max-width: 530px; margin: 0; color: #59705e; font-size: 13px; line-height: 1.6; }
+    .c-intro-index { color: #8ca58f; font-family: Cambria, "Times New Roman", serif; font-size: clamp(38px, 6vw, 70px); line-height: .8; }
+    .c-layout { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 25px; padding: 29px 5% 0; }
+    .c-nav-title { margin: 0 0 11px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+    .c-nav-button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 8px 10px; border: 0; border-radius: 6px; color: var(--ink); background: transparent; text-align: left; font-size: 12px; }
+    .c-nav-button span:first-child { color: #819485; font-size: 10px; }
+    .c-nav-button.is-active, .c-nav-button:hover { background: #dcebdd; color: #245b40; font-weight: 700; }
+    .c-content { min-width: 0; }
+    .c-journey { padding: 25px 26px 9px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+    .c-journey > .eyebrow { color: var(--accent); }
+    .c-journey h2 { margin: 11px 0 7px; font-family: Cambria, "Times New Roman", serif; font-size: 31px; font-weight: 500; letter-spacing: -.025em; }
+    .c-journey > p { margin: 0 0 22px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .c-journey-title { padding: 13px 0; border-top: 1px solid var(--line); color: #526657; font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+    .c-step { display: grid; grid-template-columns: 34px minmax(0,1fr) 16px; gap: 12px; align-items: start; width: 100%; padding: 15px 0; border: 0; border-top: 1px solid #e7ebe3; background: transparent; color: var(--ink); text-align: left; }
+    .c-step:hover strong { color: var(--accent); }
+    .c-step-number { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #cbdacc; border-radius: 50%; color: #54765b; font-size: 10px; }
+    .c-step strong { display: block; font-size: 13px; line-height: 1.4; }
+    .c-step small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .c-step > span:last-child { color: #66816a; font-size: 18px; }
+    .detail { max-width: 740px; margin: 0 auto; padding: 36px 5% 25px; }
+    .detail-back { padding: 0; border: 0; background: transparent; color: var(--accent); font-size: 11px; font-weight: 700; }
+    .detail .eyebrow { margin-top: 25px; color: var(--accent); }
+    .detail h1 { margin: 12px 0 12px; font-family: Cambria, "Times New Roman", serif; font-size: clamp(31px, 4.5vw, 46px); font-weight: 500; letter-spacing: -.03em; line-height: 1.12; }
+    .detail-lead { max-width: 570px; margin: 0 0 23px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .detail-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 28px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .detail-list { border-top: 1px solid var(--line); }
+    .detail-row { display: grid; grid-template-columns: 30px minmax(0,1fr) 20px; gap: 12px; width: 100%; padding: 17px 0; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); background: transparent; text-align: left; }
+    .detail-row:hover strong { color: var(--accent); }
+    .detail-row > span:first-child { color: var(--accent); font-size: 11px; }
+    .detail-row strong { display: block; font-size: 14px; line-height: 1.4; }
+    .detail-row small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .detail-row > span:last-child { color: var(--accent); font-size: 17px; }
+    .article-body { max-width: 650px; font-size: 16px; line-height: 1.85; }
+    .article-body h2 { margin: 26px 0 8px; font-family: Cambria, "Times New Roman", serif; font-size: 23px; font-weight: 500; line-height: 1.3; }
+    .article-body h3 { margin: 21px 0 8px; font-size: 16px; }
+    .article-body p { margin: 0 0 15px; }
+    .source-box { margin-top: 24px; padding: 16px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); background: var(--surface); font-size: 11px; line-height: 1.6; }
+    .source-box strong { display: block; margin-bottom: 5px; color: var(--ink); }
+    .source-box a { color: var(--accent); }
+    .next-link { display: flex; justify-content: space-between; gap: 10px; width: 100%; margin-top: 20px; padding: 15px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--surface); text-align: left; }
+    .next-link small { display: block; margin-bottom: 4px; color: var(--muted); }
+    .prototype-switch { position: fixed; z-index: 50; left: 50%; bottom: 12px; display: flex; align-items: center; gap: 6px; width: max-content; max-width: calc(100% - 24px); padding: 7px; border: 1px solid #4e514a; border-radius: 999px; color: #fbfaf4; background: #212921; box-shadow: 0 7px 25px #0004; transform: translateX(-50%); }
+    .switch-label { padding: 0 7px 0 10px; color: #c3cbbf; font-size: 10px; font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
+    .prototype-switch button { display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #e6ebe1; background: transparent; font-size: 12px; font-weight: 700; }
+    .prototype-switch button:hover { background: #4a584b; }
+    .prototype-switch button[aria-pressed="true"] { color: #253128; background: #e7eee1; }
+    .switch-name { min-width: 85px; overflow: hidden; color: #f3f4ed; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .switch-separator { width: 1px; height: 20px; margin: 0 2px; background: #607060; }
+    @media (max-width: 780px) {
+      .header-note { display: none; }
+      .a-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .c-layout { grid-template-columns: 155px minmax(0,1fr); gap: 18px; }
+    }
+    @media (max-width: 540px) {
+      .screen { border-radius: 8px; }
+      .a-header, .c-header { padding: 16px 5%; }
+      .brand-mark { width: 31px; height: 31px; flex-basis: 31px; font-size: 16px; }
+      .brand-name { font-size: 9px; }
+      .brand-name strong { font-size: 10px; }
+      .search-wrap { width: 155px; }
+      .a-hero { grid-template-columns: minmax(0,1fr) 31%; min-height: 235px; }
+      .a-hero-copy { padding: 31px 5% 30px 8%; }
+      .a-hero h1 { font-size: clamp(31px, 9vw, 40px); }
+      .a-hero-copy > p { font-size: 12px; }
+      .a-hero-art svg { width: 125%; max-width: none; flex: none; }
+      .a-hero-art span { right: 7px; font-size: 8px; }
+      .a-categories { padding-top: 29px; }
+      .a-card { min-height: 145px; padding: 14px 12px; }
+      .a-card h3 { font-size: 16px; }
+      .a-card p { font-size: 11px; }
+      .a-start { align-items: flex-start; }
+      .a-start p { font-size: 11px; }
+      .b-chrome { padding: 10px 12px; }
+      .b-layout { display: block; min-height: 0; }
+      .b-sidebar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 8px 10px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .b-side-label, .b-side-intro { display: none; }
+      .b-side-button { width: 100%; min-width: 0; padding: 9px 6px; font-size: 11px; line-height: 1.3; }
+      .b-side-button span:last-child { display: none; }
+      .b-content { padding: 31px 6% 30px; }
+      .c-intro { padding-top: 28px; }
+      .c-intro-index { font-size: 38px; }
+      .c-layout { display: block; padding-top: 19px; }
+      .c-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin-bottom: 15px; }
+      .c-nav-title { display: none; }
+      .c-nav-button { width: 100%; min-width: 0; padding: 8px 5px; font-size: 11px; line-height: 1.3; }
+      .c-journey { padding: 21px 18px 8px; }
+      .c-journey h2 { font-size: 28px; }
+      .detail { padding-top: 27px; }
+      .switch-label { padding-left: 6px; font-size: 9px; }
+      .switch-name { min-width: 0; max-width: 82px; font-size: 10px; }
+      .prototype-switch { gap: 3px; }
+      .prototype-switch button { width: 30px; height: 30px; flex-basis: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div class="prototype-switch" role="group" aria-label="Chuyển phương án giao diện">
+    <span class="switch-label">BẢN THỬ</span>
+    <button type="button" data-action="previous-variant" aria-label="Phương án trước">←</button>
+    <button type="button" data-variant="A" aria-label="Phương án A: Thư viện mở">A</button>
+    <button type="button" data-variant="B" aria-label="Phương án B: Bàn đọc">B</button>
+    <button type="button" data-variant="C" aria-label="Phương án C: Lộ trình">C</button>
+    <button type="button" data-action="next-variant" aria-label="Phương án tiếp theo">→</button>
+    <span class="switch-separator"></span>
+    <span id="switch-name" class="switch-name"></span>
+  </div>
+  <div id="state-announcement" class="sr-only" role="status" aria-live="polite"></div>
+  <script type="application/json" id="library-data">{"categories":[{"id":"canh-tac","title":"Canh tác","description":"Hiểu cây, giống và môi trường trước khi bước vào vườn.","articleCount":3,"series":[{"id":"canh-tac-nhap-mon","title":"Nền tảng từ cây và đất","description":"Đọc lần lượt để nối các khái niệm. Bạn cũng có thể chọn bài cần tra cứu.","articleIds":["canh-tac-quang-hop","canh-tac-re-la-hoa","canh-tac-dat-va-dinh-duong"]}]},{"id":"so-che","title":"Sơ chế","description":"Theo hành trình từ quả chín đến hạt cà phê được bảo quản.","articleCount":3,"series":[{"id":"so-che-nhap-mon","title":"Từ thu hoạch đến lên men","description":"Đọc lần lượt để nối các khái niệm. Bạn cũng có thể chọn bài cần tra cứu.","articleIds":["so-che-thu-hoach","so-che-qua-trinh-len-men","so-che-nhiet-do-thoi-gian"]}]},{"id":"rang","title":"Rang cà phê","description":"Bắt đầu từ hạt xanh, hiểu nhiệt và quan sát một mẻ rang.","articleCount":3,"series":[{"id":"rang-nhap-mon","title":"Bắt đầu học rang","description":"Đọc lần lượt để nối các khái niệm. Bạn cũng có thể chọn bài cần tra cứu.","articleIds":["rang-hat-xanh","rang-truyen-nhiet","rang-do-nhiet-do"]}]},{"id":"pha-che","title":"Nước & pha chế","description":"Hiểu nước trước khi điều chỉnh công thức trong tách.","articleCount":3,"series":[{"id":"pha-che-nhap-mon","title":"Đọc hiểu nước pha","description":"Đọc lần lượt để nối các khái niệm. Bạn cũng có thể chọn bài cần tra cứu.","articleIds":["pha-che-do-cung","pha-che-do-kiem","pha-che-tds-cua-nuoc"]}]},{"id":"cam-quan","title":"Cảm quan","description":"Quan sát, chuẩn bị mẫu và mô tả chất lượng có đối chiếu.","articleCount":3,"series":[{"id":"cam-quan-nhap-mon","title":"Bắt đầu đánh giá chất lượng","description":"Đọc lần lượt để nối các khái niệm. Bạn cũng có thể chọn bài cần tra cứu.","articleIds":["cam-quan-nhan-dien-loi","cam-quan-ty-le-cupping","cam-quan-vi-va-huong"]}]},{"id":"mua-ban","title":"Mua bán","description":"Đọc chất lượng và bối cảnh của một lô hàng trước khi mua.","articleCount":3,"series":[{"id":"mua-ban-nhap-mon","title":"Hiểu một lô cà phê","description":"Đọc lần lượt để nối các khái niệm. Bạn cũng có thể chọn bài cần tra cứu.","articleIds":["mua-ban-phan-hang","mua-ban-boi-canh-xuat-khau","mua-ban-mua-cho-muc-tieu-rang"]}]}],"articles":[{"id":"canh-tac-quang-hop","categoryId":"canh-tac","title":"Cây cà phê tạo ra nguyên liệu như thế nào?","description":"Bắt đầu từ mối liên hệ giữa lá, ánh sáng và sinh trưởng.","body":"## Bắt đầu từ cây sống\n\nHạt cà phê là kết quả của hoạt động sinh học của cây, trước khi trở thành nguyên liệu cho sơ chế hoặc rang. Lá thu nhận ánh sáng để tạo đường qua quang hợp. Hô hấp tế bào sử dụng các hợp chất hữu cơ để cung cấp năng lượng cho hoạt động sống.\n\nHai quá trình này liên quan với nhau nhưng không đồng nghĩa. Khi tìm hiểu năng suất và chất lượng, cần nhìn cả khả năng tạo vật chất lẫn nhu cầu sử dụng của cây.\n\n## Đặt câu hỏi khi quan sát vườn\n\nQuan sát tán lá, tình trạng sinh trưởng và điều kiện ánh sáng giúp hình thành câu hỏi trước khi tìm biện pháp can thiệp. Một dấu hiệu riêng lẻ chưa đủ để xác định nguyên nhân.\n\nGhi lại điều kiện vườn và thời điểm quan sát. Ở bài tiếp theo, ta nối bức tranh này với vai trò của rễ, lá và hoa.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/t-1-01-photosynthesis-and-cellular-respiration/","course":"Terrior"}]},{"id":"canh-tac-re-la-hoa","categoryId":"canh-tac","title":"Rễ, lá và hoa làm những việc khác nhau","description":"Nhìn cây như một hệ thống, thay vì từng bộ phận riêng lẻ.","body":"## Mỗi bộ phận có một vai trò\n\nRễ kết nối cây với nước và dinh dưỡng trong đất. Lá tham gia trao đổi khí và quang hợp. Hoa mở đầu cho giai đoạn sinh sản, sau đó mới tới sự phát triển của quả.\n\nKhi nhìn thấy một biểu hiện trên lá, nguyên nhân có thể liên quan đến nhiều phần của cây và môi trường. Vì vậy việc học sinh lý giúp đặt câu hỏi tốt hơn, chứ không cung cấp một chẩn đoán chỉ từ ảnh lá.\n\n## Nối quan sát với bối cảnh\n\nGhi nhận giai đoạn sinh trưởng, phân bố triệu chứng và lịch chăm sóc trước khi kết luận. Một cây đang phát triển quả có bối cảnh khác với cây ở giai đoạn sinh trưởng dinh dưỡng.\n\nBài tiếp theo mở rộng góc nhìn xuống đất, nơi cây trao đổi nước và khoáng chất với môi trường.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/t-2-01-coffee-plant-physiology-roots-leaves-and-flowers/","course":"Terrior"}]},{"id":"canh-tac-dat-va-dinh-duong","categoryId":"canh-tac","title":"Đọc đất trước khi nghĩ đến phân bón","description":"Phân biệt thông tin cần đo với điều có thể suy đoán bằng mắt.","body":"## Đất không chỉ giữ cây đứng vững\n\nĐất là môi trường rễ phát triển và tiếp cận nước, không khí cùng các chất dinh dưỡng. Tính chất hóa học của đất ảnh hưởng đến cách các chất tồn tại và khả năng cây tiếp cận chúng.\n\nMột con số pH hữu ích nhưng không mô tả toàn bộ đất. Cần đọc nó cùng cách lấy mẫu, phương pháp phân tích và các chỉ tiêu khác của kết quả xét nghiệm.\n\n## Chuẩn bị một hồ sơ vườn\n\nLưu vị trí lấy mẫu, thời điểm, lịch bón và các điều kiện khác nhau giữa các khu vực. Không chuyển một kết quả ở nơi khác thành liều bón cho vườn của mình.\n\nChặng nhập môn kết thúc ở thói quen quan sát và kiểm tra bối cảnh. Khuyến nghị canh tác cụ thể cần thêm dữ liệu địa phương và chuyên môn phù hợp.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/t-2-06-soil-chemistry/","course":"Terrior"}]},{"id":"so-che-thu-hoach","categoryId":"so-che","title":"Sơ chế bắt đầu từ lúc thu hoạch","description":"Chất lượng nguyên liệu là điểm xuất phát của mọi phương pháp.","body":"## Trước khi chọn phương pháp\n\nQuả đưa vào khu sơ chế không tự động có cùng độ chín hoặc tình trạng. Khâu thu hoạch quyết định nguyên liệu mà những bước sau phải xử lý.\n\nTên phương pháp như chế biến ướt hay chế biến khô không thay thế được việc mô tả chất lượng đầu vào. Cần biết lô quả đến từ đâu, được thu lúc nào và đã trải qua những gì trước khi xử lý.\n\n## Ghi nhận để so sánh\n\nGiữ mã lô, thời gian tiếp nhận và quan sát về nguyên liệu. Khi so sánh hai cách sơ chế, các khác biệt đầu vào có thể làm kết luận thiếu chắc chắn.\n\nTừ nguyên liệu, bài tiếp theo đi vào một quá trình thường được nhắc đến trong sơ chế: lên men.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/pc-1-01-the-harvest/","course":"Processing"}]},{"id":"so-che-qua-trinh-len-men","categoryId":"so-che","title":"Hiểu quá trình lên men trước khi chọn công thức","description":"Tách cơ chế sinh học khỏi tên gọi của một phương pháp.","body":"## Lên men là một quá trình\n\nTrong sơ chế cà phê, hoạt động của vi sinh vật và các biến đổi của nguyên liệu diễn ra trong những điều kiện cụ thể. Gọi tên một phương pháp chưa cho biết đầy đủ điều kiện bên trong lô.\n\nNguyên liệu, cách chứa, sự hiện diện của oxy và diễn biến nhiệt độ là những phần cần mô tả khi trao đổi về một quy trình.\n\n## Từ tên gọi tới hồ sơ lô\n\nThay vì chỉ ghi tên phương pháp, hãy lưu các bước đã thực hiện và những đại lượng đã đo. Phân biệt điều quan sát được với điều đang suy luận về hoạt động vi sinh.\n\nBài tiếp theo tập trung vào nhiệt độ và thời gian, hai yếu tố cần đọc cùng nhau thay vì tách thành một con số công thức.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/pc-3-02-the-fermentation-process/","course":"Processing"}]},{"id":"so-che-nhiet-do-thoi-gian","categoryId":"so-che","title":"Vì sao thời gian lên men cần đi cùng nhiệt độ?","description":"Một số giờ giống nhau chưa đồng nghĩa với quá trình giống nhau.","body":"## Một mốc giờ chưa mô tả đủ quá trình\n\nThời gian được ghi dễ dàng, nhưng không đại diện cho mọi biến đổi diễn ra trong lô. Điều kiện nhiệt độ và đặc điểm nguyên liệu cùng ảnh hưởng đến diễn biến lên men.\n\nVì vậy, khi đọc một thử nghiệm hoặc công thức, cần hỏi nhiệt độ được đo ở đâu, theo dõi ra sao và nguyên liệu có tương đương với lô đang xử lý hay không.\n\n## Đọc diễn biến thay vì chỉ đọc điểm cuối\n\nLưu thời điểm đo và vị trí đo nhất quán. Nếu chỉ có một nhiệt độ cuối cùng, hồ sơ không cho biết các giai đoạn trước đó.\n\nChuỗi nhập môn này không đưa ra số giờ dừng chung cho mọi lô. Nó giúp người đọc biết những thông tin nào cần có trước khi lựa chọn và kiểm chứng quy trình.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/pc-3-03-temperature-and-time/","course":"Processing"}]},{"id":"rang-hat-xanh","categoryId":"rang","title":"Hiểu hạt xanh trước khi học rang","description":"Nhận diện nguyên liệu và đặt mục tiêu cho mẻ rang.","body":"## Mẻ rang bắt đầu trước khi bật máy\n\nHạt xanh là nguyên liệu đầu vào, mang theo thành phần hóa học và lịch sử sản xuất của nó. Mùi hương của hạt xanh khác với cà phê đã rang vì trong quá trình gia nhiệt, các hợp chất trải qua nhiều biến đổi.\n\nKhông thể hiểu kết quả chỉ từ màu cuối cùng. Cần đặt nó bên cạnh nguyên liệu, cách gia nhiệt và cách đánh giá hương vị sau rang.\n\n## Chuẩn bị một điểm đối chiếu\n\nGhi mã lô và những thông tin nguyên liệu đã biết. Tách thông tin được cung cấp bởi nhà bán khỏi kết quả tự đo hoặc quan sát.\n\nBắt đầu bằng một câu hỏi rõ ràng cho mẻ rang, chẳng hạn muốn so sánh tác động của cách gia nhiệt trên cùng một nguyên liệu. Bài tiếp theo giải thích những con đường đưa nhiệt vào hạt.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/rs-2-01-green-bean-composition/","course":"Roasting Sciense"}]},{"id":"rang-truyen-nhiet","categoryId":"rang","title":"Nhiệt đi vào hạt cà phê như thế nào?","description":"Phân biệt dẫn nhiệt, đối lưu và bức xạ trong một hệ rang.","body":"## Ba cơ chế cần phân biệt\n\nDẫn nhiệt liên quan tới trao đổi nhiệt qua tiếp xúc. Đối lưu liên quan tới sự trao đổi nhiệt với dòng khí. Bức xạ là một con đường truyền năng lượng khác trong hệ rang.\n\nTrong thực tế, các cơ chế có thể cùng hiện diện. Tỷ trọng của chúng phụ thuộc thiết kế và điều kiện vận hành, nên không nên áp một tỷ lệ chung cho mọi máy.\n\n## Điều khiển và kết quả không phải một thứ\n\nThay đổi gas hoặc gió là một thao tác điều khiển. Để biết tác động tới hạt, cần theo dõi phản hồi của hệ và đánh giá kết quả.\n\nGiữ điều kiện so sánh có kiểm soát khi thử một thay đổi. Bài tiếp theo nối cơ chế truyền nhiệt với việc đo nhiệt độ, vì biểu đồ chỉ phản ánh những gì cảm biến ghi nhận.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/rs-4-01-convection-conduction-and-radiation/","course":"Roasting Sciense"}]},{"id":"rang-do-nhiet-do","categoryId":"rang","title":"Đọc nhiệt độ như một phép đo","description":"Hiểu điều đầu dò ghi lại trước khi diễn giải đường cong.","body":"## Một đường cong là dữ liệu đo\n\nGiá trị hiển thị trên phần mềm đến từ cảm biến đặt ở một vị trí cụ thể. Đặc tính đầu dò, vị trí lắp và điều kiện tiếp xúc ảnh hưởng đến phản hồi của phép đo.\n\nVì vậy, hai biểu đồ từ hai máy khác nhau không tự động tương đương dù có cùng thang nhiệt độ. Đọc dữ liệu cần đi cùng bối cảnh thiết bị.\n\n## So sánh có điều kiện\n\nLưu thông tin đầu dò và cách ghi dữ liệu khi xây hồ sơ rang. Khi so sánh, ưu tiên những mẻ có điều kiện đủ tương đồng và đối chiếu với đánh giá cà phê sau rang.\n\nBạn đã đi qua nguyên liệu, truyền nhiệt và đo lường. Đây là nền để bắt đầu học cách theo dõi một mẻ rang có mục tiêu, thay vì sao chép đường cong như một công thức tuyệt đối.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/rs-4-07-measuring-temperature/","course":"Roasting Sciense"}]},{"id":"pha-che-do-cung","categoryId":"pha-che","title":"Độ cứng của nước cho biết điều gì?","description":"Bước đầu đọc thành phần nước pha cà phê.","body":"## Nước có nhiều đặc tính khác nhau\n\nĐộ cứng liên quan đến các ion như canxi và magie trong nước. Nó là một chỉ tiêu hữu ích khi đánh giá nước pha, nhưng không mô tả mọi đặc tính hóa học của nước.\n\nKhông nên dùng một kết quả độ cứng để thay cho độ kiềm hoặc pH. Những phép đo này trả lời các câu hỏi khác nhau.\n\n## Đọc cả cách báo cáo\n\nKhi so sánh phiếu kiểm nghiệm hoặc bộ thử, kiểm tra đơn vị và cách quy đổi. Hai con số nhìn giống nhau vẫn có thể không cùng cách biểu diễn.\n\nBài tiếp theo phân biệt độ kiềm với độ cứng, giúp tránh một nhầm lẫn phổ biến khi lựa chọn và điều chỉnh nước.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/twc-1-02-hardness/","course":"The Water Course"}]},{"id":"pha-che-do-kiem","categoryId":"pha-che","title":"Độ kiềm khác gì với pH?","description":"Hiểu khả năng đệm trước khi nói đến cảm giác chua.","body":"## Giá trị pH và khả năng chống thay đổi pH\n\npH mô tả một trạng thái của nước. Độ kiềm liên quan đến khả năng trung hòa axit và chống lại thay đổi pH khi thêm axit.\n\nTrong nước pha, bicarbonate thường có vai trò quan trọng đối với khả năng đệm. Chỉ biết pH ban đầu không đủ để biết nước phản ứng thế nào khi tiếp xúc với các axit trong cà phê.\n\n## Một ví dụ để đặt câu hỏi\n\nNếu hai nguồn nước có pH gần nhau nhưng cho cảm nhận khác nhau trong tách, độ kiềm là một chỉ tiêu đáng kiểm tra, bên cạnh các khác biệt khác.\n\nKhông chuyển một cảm nhận vị giác thành kết luận hóa học khi chưa đo. Bài tiếp theo giải thích vì sao TDS cũng cần được diễn giải có giới hạn.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/twc-1-03-alkalinity/","course":"The Water Course"}]},{"id":"pha-che-tds-cua-nuoc","categoryId":"pha-che","title":"TDS không kể hết câu chuyện của nước","description":"Phân biệt tổng lượng chất hòa tan với thành phần của chúng.","body":"## Tổng lượng và thành phần\n\nTDS diễn đạt tổng lượng chất rắn hòa tan. Nó không tự xác định các chất đó là gì hoặc mỗi chất đóng góp bao nhiêu.\n\nHai mẫu nước có TDS gần nhau có thể khác về độ cứng và độ kiềm. Vì vậy, một mục tiêu TDS đơn lẻ không thay thế được việc đọc thành phần nước.\n\n## Chọn phép đo theo câu hỏi\n\nĐể đánh giá nước pha, hãy tách câu hỏi về thành phần khoáng, khả năng đệm và tổng lượng hòa tan. Ghi phương pháp đo và đơn vị cùng kết quả.\n\nChặng này giúp bạn đọc thông tin nước có cơ sở hơn. Nước cũng cần đáp ứng yêu cầu an toàn sử dụng; chuỗi bài này không thay thế việc kiểm tra nước uống.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/twc-1-05-total-dissolved-solids-tds/","course":"The Water Course"}]},{"id":"cam-quan-nhan-dien-loi","categoryId":"cam-quan","title":"Chất lượng bắt đầu từ việc nhận diện lỗi","description":"Nối quan sát hạt với bước đánh giá trong tách.","body":"## Quan sát và đánh giá\n\nLỗi của hạt có thể được xem xét ở các giai đoạn khác nhau trong chuỗi. Hình thức hạt xanh cung cấp thông tin, trong khi quá trình rang có thể làm một số dấu hiệu khó nhận biết hơn.\n\nĐánh giá chất lượng vì vậy cần sự kết hợp giữa quan sát, hồ sơ lô và thử nếm. Không phải mọi nhận định có thể được chốt chỉ từ một bức ảnh.\n\n## Dùng đúng hệ thống phân loại\n\nKhi ghi lỗi, nêu rõ phương pháp, hệ thống và cỡ mẫu đang dùng. Không ghép các ngưỡng từ những tiêu chuẩn khác nhau rồi coi đó là một phép đánh giá thống nhất.\n\nBài tiếp theo chuyển sang chuẩn bị mẫu thử, nơi tính nhất quán giúp việc so sánh có ý nghĩa hơn.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/cqc-1-01-cqc-1-01-defects-in-green-coffee/","course":"Coffee Quality Control"}]},{"id":"cam-quan-ty-le-cupping","categoryId":"cam-quan","title":"Giữ tỷ lệ mẫu khi so sánh cà phê","description":"Chuẩn bị nhất quán để giảm khác biệt do cách pha.","body":"## Giữ câu hỏi so sánh rõ ràng\n\nNếu mục tiêu là so sánh các mẫu cà phê, những khác biệt không chủ đích trong cách chuẩn bị có thể làm việc diễn giải khó hơn. Tỷ lệ cà phê và nước là một điều kiện cần được ghi nhận.\n\nSử dụng cùng quy trình cho các mẫu trong một buổi đánh giá giúp giảm sự lẫn lộn giữa tác động của nguyên liệu và thao tác chuẩn bị.\n\n## Ghi những gì đã làm\n\nLưu khối lượng, lượng nước, dụng cụ và phương pháp đang theo. Nếu thay đổi quy trình, ghi lại thay vì coi các kết quả là hoàn toàn tương đương.\n\nKhi mẫu được chuẩn bị nhất quán, ta có nền để học cách nhận biết và mô tả cảm giác. Đó là nội dung của bài tiếp theo.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/cqc-2-03-brew-ratio/","course":"Coffee Quality Control"}]},{"id":"cam-quan-vi-va-huong","categoryId":"cam-quan","title":"Vị và hương góp phần vào cảm nhận như thế nào?","description":"Tập mô tả trước khi vội chấm điểm.","body":"## Cảm nhận có nhiều thành phần\n\nTrải nghiệm khi uống cà phê có sự tham gia của vị giác, khứu giác và các cảm giác khác trong miệng. Từ ngữ thường ngày đôi khi gộp chúng thành một ý chung là ngon hay không ngon.\n\nKhi học đánh giá, việc tách các thành phần và mô tả cụ thể giúp trao đổi rõ ràng hơn. Một tên hương được ghi lại là nhận định cảm quan, không tự chứng minh thành phần hóa học của mẫu.\n\n## Xây vốn từ có đối chiếu\n\nGhi nhận điều mình cảm thấy trước, sau đó đối chiếu với người cùng thử và mẫu tham chiếu. Phân biệt mô tả với sở thích cá nhân.\n\nHoàn thành chặng này không đồng nghĩa đã có năng lực chấm điểm chuyên nghiệp. Nó giúp hình thành cách quan sát và trao đổi có hệ thống.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/cqc-3-01-the-physiology-of-taste-and-smell/","course":"Coffee Quality Control"}]},{"id":"mua-ban-phan-hang","categoryId":"mua-ban","title":"Phân hạng cà phê giúp người mua biết gì?","description":"Phân biệt cấp hạng thương mại với mọi khía cạnh chất lượng.","body":"## Đọc cấp hạng trong hệ thống của nó\n\nCác hệ thống phân loại giúp mô tả và giao tiếp về một lô hàng. Mỗi hệ thống có phạm vi, quy tắc lấy mẫu và cách diễn giải riêng.\n\nMột ký hiệu cấp hạng cần được đọc trong đúng bối cảnh. Không nên mặc định cấp hạng thương mại giải thích trọn vẹn hương vị, nguồn gốc hoặc mức phù hợp với mục đích rang.\n\n## Hỏi trước khi đối chiếu giá\n\nĐề nghị người bán làm rõ hệ thống đang dùng, hồ sơ lô và cách đánh giá mẫu. Bài nguồn của chặng này nói về Brazil; không tự áp quy tắc đó cho giao dịch ở Việt Nam.\n\nBài tiếp theo đặt lô hàng vào bối cảnh chuỗi thương mại thay vì chỉ nhìn một mã phân hạng.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/cbgb-7-01-grading-coffee-in-brazil/","course":"The Coffee Buyer's Guide to Brazil"}]},{"id":"mua-ban-boi-canh-xuat-khau","categoryId":"mua-ban","title":"Đặt lô hàng vào bối cảnh thương mại","description":"Hồ sơ và điểm chuyển giao giúp hiểu lời chào bán.","body":"## Một lô hàng đi qua nhiều bên\n\nCà phê từ nơi sản xuất đến người rang có thể trải qua các khâu tập hợp, chuẩn bị và thương mại khác nhau. Mô tả của người bán cần được đọc cùng thông tin về lô và điều kiện giao dịch.\n\nMột tài liệu giới thiệu thị trường giúp hiểu bối cảnh nhưng không thay thế hồ sơ của lô đang mua. Các quy định và điều kiện thương mại có thể thay đổi theo nơi và thời điểm.\n\n## Chuẩn bị câu hỏi của người mua\n\nLàm rõ nguồn gốc thông tin, cách nhận diện lô và các chứng từ liên quan. Tách dữ liệu lịch sử của thị trường khỏi cam kết trong giao dịch hiện tại.\n\nBài cuối chuyển sang góc nhìn người rang khi đánh giá mức phù hợp của nguyên liệu.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/cbgb-7-02-coffee-exports-in-brazil/","course":"The Coffee Buyer's Guide to Brazil"}]},{"id":"mua-ban-mua-cho-muc-tieu-rang","categoryId":"mua-ban","title":"Chọn nguyên liệu theo mục tiêu rang","description":"Nối thông tin lô hàng với nhu cầu sử dụng.","body":"## Mua để sử dụng vào việc gì?\n\nMột lô cà phê cần được đánh giá trong mục đích sử dụng cụ thể. Mẫu thử, tính nhất quán, hồ sơ và yêu cầu của sản phẩm đều là những phần cần cân nhắc.\n\nLời mô tả hương vị không thay thế việc thử mẫu bằng quy trình của mình. Cũng không nên coi kết quả từ một mẫu nhỏ là bảo đảm tuyệt đối cho mọi lần giao hàng.\n\n## Nối mua hàng với phản hồi\n\nLưu mã lô và kết quả đánh giá để người mua và người rang cùng đối chiếu. Khi có khác biệt, thông tin có cấu trúc giúp đặt câu hỏi rõ hơn.\n\nBạn đã đi qua phân hạng, bối cảnh và mục đích sử dụng. Đây là nền để chuẩn bị một quyết định mua có thông tin, không phải dự báo giá hoặc khuyến nghị đầu tư.","minutes":1,"sources":[{"title":"Barista Hustle","url":"https://www.baristahustle.com/lesson/cbgb-7-03-notes-for-roasters/","course":"The Coffee Buyer's Guide to Brazil"}]}]}</script>
+  <script>
+    const data = JSON.parse(document.getElementById('library-data').textContent);
+    const variantNames = { A: 'Thư viện mở', B: 'Bàn đọc', C: 'Lộ trình' };
+    const order = ['A', 'B', 'C'];
+    const requested = new URLSearchParams(location.search).get('variant');
+    const state = { variant: order.includes(requested) ? requested : 'A', category: null, article: null, query: '' };
+    const app = document.getElementById('app');
+    const searchIcon = '<svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    const glyphs = {
+      'canh-tac': '<path d="M16 26V14M16 18C8 18 6 11 7 7c7 0 10 4 9 11Zm0-3c0-7 4-10 10-10 1 6-2 10-10 10ZM10 27h12"/>',
+      'so-che': '<path d="M6 13c0 8 4 13 10 13s10-5 10-13H6Zm3 4c3 3 11 3 14 0M10 8c3 1 5 1 7-1m-3 0 2 3"/>',
+      'rang': '<path d="M8 21c0-6 4-10 8-13 4 3 8 7 8 13a8 8 0 0 1-16 0Zm8-8c-4 3 3 5-1 10"/>',
+      'pha-che': '<path d="M8 12h16l-2 12H10L8 12Zm16 2h3c0 4-1 6-4 6M12 7c0-2 2-2 2-4m4 4c0-2 2-2 2-4M8 27h16"/>',
+      'cam-quan': '<path d="M7 12h18c0 6-3 10-9 10s-9-4-9-10Zm9 10v5m-5 0h10M10 8c2-1 4-1 6 0s4 1 6 0"/>',
+      'mua-ban': '<path d="M6 12h20l-2 15H8L6 12Zm5 0V9a5 5 0 0 1 10 0v3M12 18h8"/>'
+    };
+    const plantArt = '<svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="113" fill="none" stroke="#a5b9a0" stroke-width="1"/><circle cx="150" cy="150" r="90" fill="none" stroke="#bdcdb6" stroke-width="1"/><path d="M91 237c16-48 35-90 77-148 13-18 26-30 40-43" fill="none" stroke="#536f55" stroke-width="4" stroke-linecap="round"/><path d="M144 127c-48-4-58-28-53-57 31 2 54 18 53 57Z" fill="#94ad8a"/><path d="M153 113c0-39 21-57 51-61 3 29-13 50-51 61Z" fill="#668865"/><path d="M120 173c-37-2-54-19-51-46 28 2 49 16 51 46Z" fill="#aec3a4"/><path d="M121 177c8-34 28-47 55-46-1 27-20 44-55 46Z" fill="#769772"/><circle cx="108" cy="205" r="17" fill="#a64f3b"/><circle cx="127" cy="214" r="16" fill="#bf6e50"/><circle cx="139" cy="195" r="16" fill="#8b3e31"/><path d="M105 204c1-9 5-14 8-16m12 25c1-9 5-14 8-16" fill="none" stroke="#d7a18b" stroke-width="1.5"/><circle cx="61" cy="55" r="3" fill="#a64f3b"/><path d="M235 215h28m-14-14v28" stroke="#849b80" stroke-width="1"/></svg>';
+
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function(char) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char];
+      });
+    }
+    function normalized(value) {
+      return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+    }
+    function categoryById(id) { return data.categories.find(function(category) { return category.id === id; }); }
+    function articleById(id) { return data.articles.find(function(article) { return article.id === id; }); }
+    function articlesFor(category) {
+      return category.series.flatMap(function(series) { return series.articleIds.map(articleById).filter(Boolean); });
+    }
+    function categoryGlyph(id) {
+      return '<span class="category-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + (glyphs[id] || '') + '</svg></span>';
+    }
+    function brand() {
+      return '<button class="brand" type="button" data-action="home" aria-label="Về trang đầu"><span class="brand-mark">✳</span><span class="brand-name">THƯ VIỆN<strong>CÀ PHÊ</strong></span></button>';
+    }
+    function search() {
+      return '<div class="search-wrap"><label class="search-field">' + searchIcon + '<span class="sr-only">Tìm bài trong thư viện</span><input data-search type="search" autocomplete="off" placeholder="Tìm bài đọc..." value="' + esc(state.query) + '"></label><div class="search-results" data-search-results hidden></div></div>';
+    }
+    function aHeader() {
+      return '<header class="a-header">' + brand() + '<div class="header-right"><span class="header-note">TỪ NÔNG TRẠI ĐẾN TÁCH CÀ PHÊ</span>' + search() + '</div></header>';
+    }
+    function aHome() {
+      const cards = data.categories.map(function(category, index) {
+        return '<button class="a-card" type="button" data-action="category" data-id="' + esc(category.id) + '"><span class="a-card-top">' + categoryGlyph(category.id) + '<span class="a-card-number">' + String(index + 1).padStart(2, '0') + '</span></span><h3>' + esc(category.title) + '</h3><p>' + esc(category.description) + '</p><span class="a-card-bottom"><span>' + category.articleCount + ' bài đọc</span><span aria-hidden="true">↗</span></span></button>';
+      }).join('');
+      return '<section class="a-hero"><div class="a-hero-copy"><div class="eyebrow">Một thư viện cho người yêu cà phê</div><h1>Cà phê,<br><em>hiểu từ gốc.</em></h1><p>Từ cây cà phê đến tách trên tay, cùng khám phá những điều tạo nên một hành trình trọn vẹn.</p><button class="pill-link" type="button" data-action="explore">Khám phá thư viện <span aria-hidden="true">↗</span></button></div><div class="a-hero-art">' + plantArt + '<span>TỪ GỐC ĐẾN TÁCH</span></div></section><section class="a-categories" id="categories"><div class="section-heading"><div><h2>Bạn muốn hiểu điều gì?</h2><p>Chọn một chủ đề, bắt đầu từ điều bạn quan tâm.</p></div><span class="section-count">06 CHỦ ĐỀ</span></div><div class="a-grid">' + cards + '</div></section><section class="a-start"><div><strong>Mới bắt đầu?</strong><p>Thử tìm hiểu hành trình của quả cà phê sau thu hoạch.</p></div><button class="text-link" type="button" data-action="article" data-id="so-che-thu-hoach">Đọc bài đầu tiên ↗</button></section>';
+    }
+    function aView() {
+      return '<div class="screen screen-a">' + aHeader() + (state.article || state.category ? detail() : aHome()) + '<footer class="a-footer"><span>THƯ VIỆN CÀ PHÊ · TRI THỨC CÓ KẾT NỐI</span><span>' + data.categories.length + ' chủ đề / ' + data.articles.length + ' bài</span></footer></div>';
+    }
+    function bSidebar() {
+      return '<aside class="b-sidebar"><div class="b-side-label">TỦ SÁCH</div>' + data.categories.map(function(category) {
+        return '<button type="button" class="b-side-button ' + (state.category === category.id ? 'is-active' : '') + '" data-action="category" data-id="' + esc(category.id) + '"><span>⌑ &nbsp;' + esc(category.title) + '</span><span>' + category.articleCount + '</span></button>';
+      }).join('') + '<p class="b-side-intro">Một nơi để đọc, ghi nhớ và kết nối những điều đã học.</p></aside>';
+    }
+    function bHome() {
+      return '<div class="b-content"><div class="eyebrow">Ghi chép / Tổng quan</div><h1>Bắt đầu khám phá</h1><p class="b-lead">Một kho tri thức về cà phê. Chọn một thư mục, đọc theo thứ tự hoặc mở ngay điều bạn đang tìm.</p><div class="b-properties"><span>◈ &nbsp; Kho kiến thức</span><span>' + data.categories.length + ' danh mục</span><span>' + data.articles.length + ' bài đang mở để đọc</span></div><h2 class="b-list-heading">BẢN ĐỒ KIẾN THỨC</h2>' + data.categories.map(function(category, index) {
+        return '<button class="b-row" type="button" data-action="category" data-id="' + esc(category.id) + '"><span>' + String(index + 1).padStart(2, '0') + '</span><span><strong>' + esc(category.title) + '</strong><small>' + esc(category.description) + '</small></span><span>↗</span></button>';
+      }).join('') + '</div>';
+    }
+    function bView() {
+      const current = articleById(state.article) || categoryById(state.category);
+      const title = current ? current.title : 'Bắt đầu khám phá';
+      return '<div class="screen screen-b"><header class="b-chrome">' + brand() + search() + '</header><div class="b-layout">' + bSidebar() + '<main class="b-main"><div class="b-tabs">◈ &nbsp; ' + esc(title) + '</div>' + (state.article || state.category ? detail() : bHome()) + '</main></div><footer class="b-status"><span>Tri thức có kết nối</span><span>' + data.categories.length + ' danh mục · ' + data.articles.length + ' bài</span></footer></div>';
+    }
+    function cView() {
+      const category = categoryById(state.category) || categoryById('so-che') || data.categories[0];
+      const categoryIndex = data.categories.indexOf(category);
+      const series = category.series[0];
+      const articles = articlesFor(category);
+      const content = state.article ? detail() : '<div class="c-journey"><div class="eyebrow">Lộ trình gợi ý · ' + articles.length + ' bài đọc</div><h2>' + esc(series ? series.title : category.title) + '</h2><p>' + esc(category.description) + ' Chọn bài để đọc theo nhịp của bạn.</p><div class="c-journey-title">CÁC BÀI TRONG CHỦ ĐỀ</div>' + articles.map(function(article, index) {
+        return '<button type="button" class="c-step" data-action="article" data-id="' + esc(article.id) + '"><span class="c-step-number">' + String(index + 1).padStart(2, '0') + '</span><span><strong>' + esc(article.title) + '</strong><small>' + esc(article.description) + '</small></span><span aria-hidden="true">↗</span></button>';
+      }).join('') + '</div>';
+      return '<div class="screen screen-c"><header class="c-header">' + brand() + search() + '</header><section class="c-intro"><div><div class="eyebrow">Một hành trình, từng bước một</div><h1>Học cà phê theo cách của bạn.</h1><p>Chọn một chủ đề, bắt đầu từ bài đầu tiên và nối các ý lại với nhau.</p></div><span class="c-intro-index">' + String(categoryIndex + 1).padStart(2, '0') + '<small style="font-size:12px"> / 06</small></span></section><div class="c-layout"><nav class="c-nav" aria-label="Chọn chủ đề"><div class="c-nav-title">CHỌN HÀNH TRÌNH</div>' + data.categories.map(function(item, index) {
+        return '<button class="c-nav-button ' + (item.id === category.id ? 'is-active' : '') + '" type="button" data-action="category" data-id="' + esc(item.id) + '"><span>' + String(index + 1).padStart(2, '0') + '</span><span>' + esc(item.title) + '</span></button>';
+      }).join('') + '</nav><main class="c-content">' + content + '</main></div><footer class="c-footer"><span>HỌC CÙNG THƯ VIỆN CÀ PHÊ</span><span>' + data.categories.length + ' hành trình</span></footer></div>';
+    }
+    function articleMarkup(body) {
+      return String(body).replace(/\\n/g, '\n').trim().split(/\n\s*\n/).map(function(block) {
+        const trimmed = block.trim();
+        if (trimmed.startsWith('### ')) return '<h3>' + esc(trimmed.slice(4)) + '</h3>';
+        if (trimmed.startsWith('## ')) return '<h2>' + esc(trimmed.slice(3)) + '</h2>';
+        return '<p>' + esc(trimmed).replace(/\n/g, '<br>') + '</p>';
+      }).join('');
+    }
+    function detail() {
+      const article = articleById(state.article);
+      const category = categoryById(article ? article.categoryId : state.category);
+      if (!category) return '';
+      const categoryArticles = articlesFor(category);
+      if (!article) {
+        return '<main class="detail"><button type="button" class="detail-back" data-action="home">← Về trang đầu</button><div class="eyebrow">Chủ đề / ' + esc(category.title) + '</div><h1>' + esc(category.title) + '</h1><p class="detail-lead">' + esc(category.description) + '</p><div class="detail-meta"><span>' + categoryArticles.length + ' bài đọc</span><span>Đọc theo thứ tự hoặc chọn bài bất kỳ</span></div><div class="detail-list">' + categoryArticles.map(function(item, index) {
+          return '<button type="button" class="detail-row" data-action="article" data-id="' + esc(item.id) + '"><span>' + String(index + 1).padStart(2, '0') + '</span><span><strong>' + esc(item.title) + '</strong><small>' + esc(item.description) + '</small></span><span aria-hidden="true">↗</span></button>';
+        }).join('') + '</div></main>';
+      }
+      const index = categoryArticles.findIndex(function(item) { return item.id === article.id; });
+      const next = categoryArticles[index + 1];
+      const sources = article.sources.map(function(source) {
+        return '<a href="' + esc(source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(source.title) + '</a>';
+      }).join(' · ');
+      return '<article class="detail"><button type="button" class="detail-back" data-action="category" data-id="' + esc(category.id) + '">← Về ' + esc(category.title) + '</button><div class="eyebrow">' + esc(category.title) + ' / Bài ' + (index + 1) + '</div><h1>' + esc(article.title) + '</h1><p class="detail-lead">' + esc(article.description) + '</p><div class="detail-meta"><span>' + article.minutes + ' phút đọc</span><span>Bài ' + (index + 1) + ' / ' + categoryArticles.length + '</span><span>Nội dung từ thư viện hiện có</span></div><div class="article-body">' + articleMarkup(article.body) + '</div><div class="source-box"><strong>Nguồn tham khảo trong bản hiện có</strong>' + sources + '</div>' + (next ? '<button class="next-link" type="button" data-action="article" data-id="' + esc(next.id) + '"><span><small>ĐỌC TIẾP</small><strong>' + esc(next.title) + '</strong></span><span aria-hidden="true">→</span></button>' : '') + '</article>';
+    }
+    function updateSearch() {
+      const panel = document.querySelector('[data-search-results]');
+      if (!panel) return;
+      const query = normalized(state.query.trim());
+      if (!query) { panel.hidden = true; panel.innerHTML = ''; return; }
+      const matches = data.articles.filter(function(article) { return normalized(article.title + ' ' + article.description).includes(query); }).slice(0, 6);
+      panel.innerHTML = matches.length ? matches.map(function(article) {
+        const category = categoryById(article.categoryId);
+        return '<button type="button" class="search-result" data-action="article" data-id="' + esc(article.id) + '">' + esc(article.title) + '<small>' + esc(category.title) + '</small></button>';
+      }).join('') : '<div class="search-empty">Chưa tìm thấy bài phù hợp.</div>';
+      panel.hidden = false;
+    }
+    function render() {
+      app.innerHTML = state.variant === 'A' ? aView() : state.variant === 'B' ? bView() : cView();
+      document.querySelectorAll('[data-variant]').forEach(function(button) { button.setAttribute('aria-pressed', String(button.dataset.variant === state.variant)); });
+      document.getElementById('switch-name').textContent = variantNames[state.variant];
+      const selected = articleById(state.article) || categoryById(state.category) || (state.variant === 'C' ? categoryById('so-che') : null);
+      document.getElementById('state-announcement').textContent = 'Phương án ' + state.variant + ', ' + variantNames[state.variant] + '. Đang xem: ' + (selected ? selected.title : 'Tổng quan') + '.';
+      updateSearch();
+    }
+    function selectVariant(variant) {
+      if (!order.includes(variant)) return;
+      state.variant = variant;
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set('variant', variant);
+        history.replaceState(null, '', url.href);
+      } catch (_) {}
+      render();
+    }
+    document.addEventListener('click', function(event) {
+      const variant = event.target.closest('[data-variant]');
+      if (variant) { selectVariant(variant.dataset.variant); return; }
+      const button = event.target.closest('[data-action]');
+      if (!button) return;
+      const action = button.dataset.action;
+      if (action === 'previous-variant' || action === 'next-variant') {
+        const step = action === 'next-variant' ? 1 : -1;
+        selectVariant(order[(order.indexOf(state.variant) + step + order.length) % order.length]);
+      } else if (action === 'home') {
+        state.category = null; state.article = null; state.query = ''; render(); window.scrollTo(0, 0);
+      } else if (action === 'category' && categoryById(button.dataset.id)) {
+        state.category = button.dataset.id; state.article = null; state.query = ''; render(); window.scrollTo(0, 0);
+      } else if (action === 'article' && articleById(button.dataset.id)) {
+        state.article = button.dataset.id; state.category = articleById(state.article).categoryId; state.query = ''; render(); window.scrollTo(0, 0);
+      } else if (action === 'explore') {
+        document.getElementById('categories').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    document.addEventListener('input', function(event) {
+      if (event.target.matches('[data-search]')) { state.query = event.target.value; updateSearch(); }
+    });
+    document.addEventListener('keydown', function(event) {
+      const editing = event.target.closest('input, textarea, [contenteditable="true"]');
+      if (editing) {
+        if (event.key === 'Escape' && event.target.matches('[data-search]')) { state.query = ''; event.target.value = ''; updateSearch(); }
+        return;
+      }
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        const step = event.key === 'ArrowRight' ? 1 : -1;
+        selectVariant(order[(order.indexOf(state.variant) + step + order.length) % order.length]);
+      }
+    });
+    render();
+  </script>
+</body>
+</html>
