@@ -275,6 +275,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "Tính giá thành từ vườn đến quầy, đối chiếu tỷ lệ thu hồi và tìm hiểu hồ sơ truy xuất nguồn gốc.",
     role: "hybrid",
     primaryKeyword: "chi phí sản xuất fine robusta",
+    hubSlug: "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
     minArticlesForSubHub: 5,
   },
 ];

@@ -114,6 +114,22 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/cong-cu/tra-cuu-giong-ca-phe/"
+                  className="hover:text-[var(--accent)]"
+                >
+                  Tra cứu giống cà phê
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/cong-cu/chan-doan-loi-chiet-xuat/"
+                  className="hover:text-[var(--accent)]"
+                >
+                  Chẩn đoán chiết xuất
+                </Link>
+              </li>
+              <li>
                 <Link href="/tac-gia/" className="hover:text-[var(--accent)]">
                   Nguyên tắc biên tập
                 </Link>

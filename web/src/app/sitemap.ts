@@ -39,6 +39,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}/cong-cu/tra-cuu-giong-ca-phe/`,
+      lastModified: siteLatest,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/cong-cu/chan-doan-loi-chiet-xuat/`,
+      lastModified: siteLatest,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/tac-gia/`,
       lastModified: siteLatest,
       changeFrequency: "monthly",

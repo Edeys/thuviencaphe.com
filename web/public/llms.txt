@@ -13,34 +13,63 @@
 ## Bài viết nền tảng
 
 Mỗi bài ghi nguồn và trạng thái rà soát. Các phép tính minh họa không đại diện cho một lô hàng hay một lần thử tại xưởng.
-- Cà phê vối ở Tây Nguyên, đọc tên giống TR4, TR9 và TRS1: https://thuviencaphe.com/bai-viet/giong-ca-phe-robusta-va-vung-trong-tay-nguyen/
-- Cà phê Honey là gì? Quy trình sơ chế và cách đọc màu Honey: https://thuviencaphe.com/bai-viet/ca-phe-honey-la-gi-quy-trinh-so-che/
-- Độ ẩm cà phê nhân: cách đo, hoạt độ nước và phòng ngừa OTA: https://thuviencaphe.com/bai-viet/do-am-ca-phe-nhan/
-- Các phương pháp sơ chế cà phê qua mặt cắt một quả chín: https://thuviencaphe.com/bai-viet/giai-phau-qua-ca-phe-va-co-che-so-che/
-- Lên men cà phê: đọc pH, độ Brix và nhiệt độ khối ủ thế nào?: https://thuviencaphe.com/bai-viet/len-men-ca-phe-ph-brix-nhiet-do/
-- Thu hoạch cà phê, nhìn màu quả và đọc độ Brix thế nào?: https://thuviencaphe.com/bai-viet/thu-hoach-ca-phe-do-chin-va-brix/
-- Cà phê mộc là gì? Hạt bóng dầu có phải đã tẩm bơ?: https://thuviencaphe.com/bai-viet/ca-phe-moc-va-cach-phan-biet/
-- Decaf là gì? Bốn cách khử caffeine và giới hạn cần biết: https://thuviencaphe.com/bai-viet/decaf-la-gi-quy-trinh-khu-caffeine/
-- Fine Robusta là gì? Đọc một hồ sơ lô trước khi nhìn điểm: https://thuviencaphe.com/bai-viet/fine-robusta-la-gi/
-- Cà phê nhân xanh và cách đọc phiếu lỗi của một lô Robusta: https://thuviencaphe.com/bai-viet/phan-loai-loi-nhan-xanh-tcvn-va-cqi/
-- So sánh Arabica và Robusta: Khác ở loài, hay khác ở cách rang?: https://thuviencaphe.com/bai-viet/so-sanh-arabica-va-robusta/
-- Specialty Coffee là gì? Đọc chuẩn SCA, CVA và chữ trên bao bì: https://thuviencaphe.com/bai-viet/specialty-coffee-la-gi-chuan-sca/
-- Các mức độ rang cà phê: phân biệt Light, Medium và Dark: https://thuviencaphe.com/bai-viet/cac-muc-do-rang-ca-phe-light-medium-dark/
-- Degas cà phê là gì? Nghỉ hạt và bảo quản sau khi rang: https://thuviencaphe.com/bai-viet/degas-va-bao-quan-ca-phe-sau-rang/
-- Hóa học rang cà phê qua màu hạt, mùi thơm và tiếng nổ đầu: https://thuviencaphe.com/bai-viet/hoa-hoc-rang-ca-phe-maillard-va-first-crack/
-- Cách pha cà phê muối với phin nhỏ và lớp kem mặn vừa: https://thuviencaphe.com/bai-viet/cach-pha-ca-phe-muoi/
-- Cách pha cà phê phin và chỉnh khi nước chảy nhanh hoặc bị tắc: https://thuviencaphe.com/bai-viet/cach-pha-ca-phe-phin-ngon-chuan-ty-le/
-- Bảng tỷ lệ pha cà phê phin và Cold Brew theo khối lượng: https://thuviencaphe.com/bai-viet/cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le/
-- Cách pha Cold Brew tại nhà với 50 g cà phê: https://thuviencaphe.com/bai-viet/cach-pha-cold-brew-tai-nha/
-- Cold Brew là gì? Phân biệt cà phê ủ lạnh với cà phê đá: https://thuviencaphe.com/bai-viet/cold-brew-la-gi/
-- Espresso là gì? Nguyên lý chiết xuất, tỷ lệ và lớp crema: https://thuviencaphe.com/bai-viet/espresso-la-gi-va-nguyen-ly-chiet-xuat/
-- Nước pha cà phê: phân biệt TDS, độ cứng, độ kiềm và cách đọc nhãn: https://thuviencaphe.com/bai-viet/nuoc-pha-ca-phe-tds-do-cung-do-kiem/
-- Tỷ lệ pha cà phê sữa đá theo khối lượng cốt, sữa đặc và đá: https://thuviencaphe.com/bai-viet/ty-le-pha-ca-phe-sua-da/
-- Các lỗi hương vị cà phê khi cupping và cách kiểm tra chéo: https://thuviencaphe.com/bai-viet/chan-doan-loi-vi-ca-phe-cupping/
-- Cupping cà phê là gì? Tập nếm hai mẫu và ghi lại khác biệt: https://thuviencaphe.com/bai-viet/cupping-va-ban-do-huong-vi-ca-phe/
 
-## Tài nguyên khác
+### Chặng 01 — Cây & Vùng trồng
+- Cà phê vối ở Tây Nguyên, đọc tên giống TR4, TR9 và TRS1: https://thuviencaphe.com/bai-viet/giong-ca-phe-robusta-va-vung-trong-tay-nguyen/
+- Giống cà phê TR4, TR9 và TRS1 của WASI khác nhau ở điểm nào?: https://thuviencaphe.com/bai-viet/giong-ca-phe-tr4-tr9-trs1-wasi/
+- Giống cà phê Xanh lùn là gì? Cách tách tên dân gian và hồ sơ giống: https://thuviencaphe.com/bai-viet/giong-ca-phe-xanh-lun/
+- Cà phê Đắk Nông: đọc hồ sơ vùng Robusta, địa danh cũ và mới: https://thuviencaphe.com/bai-viet/vung-ca-phe-dak-nong/
+- Cà phê Cầu Đất: hồ sơ vùng nguyên liệu Arabica và CDĐL Lâm Đồng: https://thuviencaphe.com/bai-viet/arabica-cau-dat/
+- Cà phê Sơn La và vùng Arabica Tây Bắc: đọc hồ sơ CDĐL 00058: https://thuviencaphe.com/bai-viet/ca-phe-son-la-va-tay-bac/
+
+### Chặng 02 — Sơ chế & Lên men
+- Các phương pháp sơ chế cà phê qua mặt cắt một quả chín: https://thuviencaphe.com/bai-viet/giai-phau-qua-ca-phe-va-co-che-so-che/
+- Thu hoạch cà phê, nhìn màu quả và đọc độ Brix thế nào?: https://thuviencaphe.com/bai-viet/thu-hoach-ca-phe-do-chin-va-brix/
+- Cà phê Natural là gì? Quy trình sơ chế khô nguyên quả và kiểm soát rủi ro: https://thuviencaphe.com/bai-viet/so-che-natural-ca-phe-kho-nguyen-qua/
+- Cà phê Honey là gì? Quy trình sơ chế và cách đọc màu Honey: https://thuviencaphe.com/bai-viet/ca-phe-honey-la-gi-quy-trinh-so-che/
+- Chế biến ướt cà phê (Washed) là gì? Quy trình tách nhầy và kiểm soát nước: https://thuviencaphe.com/bai-viet/so-che-washed-che-bien-uot-ca-phe/
+- Lên men cà phê: đọc pH, độ Brix và nhiệt độ khối ủ thế nào?: https://thuviencaphe.com/bai-viet/len-men-ca-phe-ph-brix-nhiet-do/
+- Lên men yếm khí cà phê là gì? Phân biệt Anaerobic, SIAF và Carbonic Maceration: https://thuviencaphe.com/bai-viet/len-men-yem-khi-siaf-va-carbonic-maceration/
+- Độ ẩm cà phê nhân: cách đo, hoạt độ nước và phòng ngừa OTA: https://thuviencaphe.com/bai-viet/do-am-ca-phe-nhan/
+
+### Chặng 03 — Hạt & Fine Robusta
+- Cà phê mộc là gì? Hạt bóng dầu có phải đã tẩm bơ?: https://thuviencaphe.com/bai-viet/ca-phe-moc-va-cach-phan-biet/
+- Cách đọc nhãn túi cà phê hạt nguyên chất để chọn đúng túi hợp kiểu pha: https://thuviencaphe.com/bai-viet/doc-nhan-tui-ca-phe-hat/
+- Fine Robusta là gì? Đọc một hồ sơ lô trước khi nhìn điểm: https://thuviencaphe.com/bai-viet/fine-robusta-la-gi/
+- Specialty Coffee là gì? Đọc chuẩn SCA, CVA và chữ trên bao bì: https://thuviencaphe.com/bai-viet/specialty-coffee-la-gi-chuan-sca/
+- So sánh Arabica và Robusta: Khác ở loài, hay khác ở cách rang?: https://thuviencaphe.com/bai-viet/so-sanh-arabica-va-robusta/
+- Cà phê nhân xanh và cách đọc phiếu lỗi của một lô Robusta: https://thuviencaphe.com/bai-viet/phan-loai-loi-nhan-xanh-tcvn-va-cqi/
+- Decaf là gì? Bốn cách khử caffeine và giới hạn cần biết: https://thuviencaphe.com/bai-viet/decaf-la-gi-quy-trinh-khu-caffeine/
+
+### Chặng 04 — Khoa học Rang
+- Hóa học rang cà phê qua màu hạt, mùi thơm và tiếng nổ đầu: https://thuviencaphe.com/bai-viet/hoa-hoc-rang-ca-phe-maillard-va-first-crack/
+- Các mức độ rang cà phê: phân biệt Light, Medium và Dark: https://thuviencaphe.com/bai-viet/cac-muc-do-rang-ca-phe-light-medium-dark/
+- Kỹ thuật rang Fine Robusta và cách nhận diện bốn lỗi rang phổ biến: https://thuviencaphe.com/bai-viet/loi-rang-fine-robusta/
+- Degas cà phê là gì? Nghỉ hạt và bảo quản sau khi rang: https://thuviencaphe.com/bai-viet/degas-va-bao-quan-ca-phe-sau-rang/
+
+### Chặng 05 — Pha chế & Chiết xuất
+- Bảng tỷ lệ pha cà phê phin và Cold Brew theo khối lượng: https://thuviencaphe.com/bai-viet/cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le/
+- Cách pha cà phê phin và chỉnh khi nước chảy nhanh hoặc bị tắc: https://thuviencaphe.com/bai-viet/cach-pha-ca-phe-phin-ngon-chuan-ty-le/
+- Tỷ lệ pha cà phê sữa đá theo khối lượng cốt, sữa đặc và đá: https://thuviencaphe.com/bai-viet/ty-le-pha-ca-phe-sua-da/
+- Cách pha cà phê muối với phin nhỏ và lớp kem mặn vừa: https://thuviencaphe.com/bai-viet/cach-pha-ca-phe-muoi/
+- Cách làm cà phê trứng Hà Nội: cân tỷ lệ kem trứng không tanh và lưu ý an toàn: https://thuviencaphe.com/bai-viet/ca-phe-trung-ha-noi-va-van-hoa-ca-phe-viet/
+- Cold Brew là gì? Phân biệt cà phê ủ lạnh với cà phê đá: https://thuviencaphe.com/bai-viet/cold-brew-la-gi/
+- Cách pha Cold Brew tại nhà với 50 g cà phê: https://thuviencaphe.com/bai-viet/cach-pha-cold-brew-tai-nha/
+- Espresso là gì? Nguyên lý chiết xuất, tỷ lệ và lớp crema: https://thuviencaphe.com/bai-viet/espresso-la-gi-va-nguyen-ly-chiet-xuat/
+- Chỉnh cỡ xay cà phê thế nào cho phin, Cold Brew và Espresso?: https://thuviencaphe.com/bai-viet/chinh-co-xay-ca-phe/
+- Nước pha cà phê: phân biệt TDS, độ cứng, độ kiềm và cách đọc nhãn: https://thuviencaphe.com/bai-viet/nuoc-pha-ca-phe-tds-do-cung-do-kiem/
+- Extraction Yield cà phê là gì? Cách phân biệt EY% với TDS và đọc biểu đồ chiết xuất: https://thuviencaphe.com/bai-viet/hieu-suat-chiet-xuat-ca-phe/
+
+### Chặng 06 — Cảm quan & Thị trường
+- Cupping cà phê là gì? Tập nếm hai mẫu và ghi lại khác biệt: https://thuviencaphe.com/bai-viet/cupping-va-ban-do-huong-vi-ca-phe/
+- Đọc phiếu SCA CVA 2024 và CQI Fine Robusta: khác nhau ở đâu?: https://thuviencaphe.com/bai-viet/doc-phieu-cva-va-cqi-robusta/
+- Các lỗi hương vị cà phê khi cupping và cách kiểm tra chéo: https://thuviencaphe.com/bai-viet/chan-doan-loi-vi-ca-phe-cupping/
+- Chi phí sản xuất Fine Robusta và bài toán tỷ lệ thu hồi tươi – nhân: https://thuviencaphe.com/bai-viet/chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi/
+
+## Công cụ & Tài nguyên khác
 - Công cụ tính tỷ lệ pha cà phê & quy đổi tươi – nhân: https://thuviencaphe.com/cong-cu/tinh-ty-le-pha/
+- Bảng tra cứu giống cà phê Việt Nam: https://thuviencaphe.com/cong-cu/tra-cuu-giong-ca-phe/
+- Công cụ chẩn đoán lỗi chiết xuất cà phê: https://thuviencaphe.com/cong-cu/chan-doan-loi-chiet-xuat/
 - Từ điển thuật ngữ cà phê: https://thuviencaphe.com/tu-dien/
 - Nguyên tắc biên tập và đối chiếu nguồn: https://thuviencaphe.com/tac-gia/
 - Chính sách quyền riêng tư, đính chính & liên hệ: https://thuviencaphe.com/chinh-sach/

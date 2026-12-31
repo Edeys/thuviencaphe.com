@@ -42,6 +42,22 @@ function indexItems(items: ArticleItem[]) {
       keywords: "tỷ lệ pha phin cold brew espresso v60 quy đổi tươi nhân giàn phơi grainpro",
       icon: Calculator,
     },
+    {
+      href: "/cong-cu/tra-cuu-giong-ca-phe/",
+      title: "Bảng tra cứu giống cà phê Việt Nam",
+      label: "Công cụ tra cứu · Chặng 01",
+      excerpt: "Lọc và so sánh TR4, TR9, TR11, TR14, TRS1, Xanh lùn, Catimor và THA1 theo loài, nhân giống và nguồn.",
+      keywords: "tra cứu giống tr4 tr9 trs1 xanh lùn catimor tha1 bourbon typica dòng vô tính",
+      icon: Calculator,
+    },
+    {
+      href: "/cong-cu/chan-doan-loi-chiet-xuat/",
+      title: "Công cụ chẩn đoán lỗi chiết xuất cà phê",
+      label: "Công cụ thực hành · Chặng 05",
+      excerpt: "Khoanh vùng lỗi chua gắt, đắng chát, chảy lệch dòng cho phin, Espresso, V60, Cold Brew và tính EY%.",
+      keywords: "chẩn đoán chiết xuất chua gắt đắng chát channeling coffee compass ey tds cỡ xay",
+      icon: Calculator,
+    },
     ...items.map((item) => ({
       href: `/bai-viet/${item.slug}/`,
       title: item.title,

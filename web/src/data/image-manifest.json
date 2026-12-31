@@ -18,6 +18,63 @@
       }
     ]
   },
+  "/images/ca-phe-trung.webp": {
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/ca-phe-trung-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/ca-phe-trung-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/ca-phe-trung-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/ca-phe-trung-1280w.webp"
+      }
+    ]
+  },
+  "/images/cau-dat-arabica.webp": {
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/cau-dat-arabica-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/cau-dat-arabica-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/cau-dat-arabica-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/cau-dat-arabica-1280w.webp"
+      }
+    ]
+  },
+  "/images/coffee-bag-label.webp": {
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/coffee-bag-label-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/coffee-bag-label-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/coffee-bag-label-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/coffee-bag-label-1280w.webp"
+      }
+    ]
+  },
   "/images/cold-brew.webp": {
     "width": 1672,
     "height": 941,
@@ -34,6 +91,44 @@
       {
         "width": 1280,
         "src": "/images/responsive/cold-brew-1280w.webp"
+      }
+    ]
+  },
+  "/images/dak-nong-farm.webp": {
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/dak-nong-farm-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/dak-nong-farm-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/dak-nong-farm-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/dak-nong-farm-1280w.webp"
+      }
+    ]
+  },
+  "/images/grind-extraction.webp": {
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/grind-extraction-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/grind-extraction-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/grind-extraction-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/grind-extraction-1280w.webp"
       }
     ]
   },
@@ -174,6 +269,25 @@
       {
         "width": 745,
         "src": "/images/responsive/taste-745w.webp"
+      }
+    ]
+  },
+  "/images/washed-process.webp": {
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/washed-process-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/washed-process-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/washed-process-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/washed-process-1280w.webp"
       }
     ]
   },
