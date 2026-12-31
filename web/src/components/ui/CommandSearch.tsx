@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, BookOpen, FileText, Layers, Search, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, Calculator, FileText, Layers, Search, X } from "lucide-react";
 import { GLOSSARY_TERMS } from "@/data/glossary";
 import { PILLARS } from "@/data/pillars";
 
@@ -34,6 +34,14 @@ function indexItems(items: ArticleItem[]) {
       keywords: pillar.focusKeywords.join(" "),
       icon: Layers,
     })),
+    {
+      href: "/cong-cu/tinh-ty-le-pha/",
+      title: "Máy tính tỷ lệ pha cà phê & Quy đổi tươi – nhân",
+      label: "Công cụ thực hành",
+      excerpt: "Tính lượng bột/nước cho Phin, Cold Brew, V60, Espresso và quy đổi quả tươi sang nhân xanh.",
+      keywords: "tỷ lệ pha phin cold brew espresso v60 quy đổi tươi nhân giàn phơi grainpro",
+      icon: Calculator,
+    },
     ...items.map((item) => ({
       href: `/bai-viet/${item.slug}/`,
       title: item.title,

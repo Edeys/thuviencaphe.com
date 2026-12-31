@@ -106,6 +106,14 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/cong-cu/tinh-ty-le-pha/"
+                  className="hover:text-[var(--accent)]"
+                >
+                  Máy tính tỷ lệ pha
+                </Link>
+              </li>
+              <li>
                 <Link href="/tac-gia/" className="hover:text-[var(--accent)]">
                   Nguyên tắc biên tập
                 </Link>

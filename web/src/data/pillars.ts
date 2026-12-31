@@ -20,7 +20,7 @@ export const PILLARS: ValueChainPillar[] = [
     description:
       "Hệ thống hóa các giống Robusta TR (WASI), Arabica, đặc tính đất bazan, độ cao và kỹ thuật nông học bền vững tại Việt Nam.",
     coverImage: "/images/hill.webp",
-    coverAlt: "Vườn cà phê xanh trên triền đất đỏ bazan Tây Nguyên",
+    coverAlt: "Vườn cà phê trên triền đồi có đường đất đỏ và sương sớm",
     focusKeywords: ["giống cà phê", "cà phê vối", "vùng trồng Tây Nguyên"],
   },
   {
@@ -30,7 +30,7 @@ export const PILLARS: ValueChainPillar[] = [
     shortName: "Sơ chế",
     tagline: "Cấu trúc quả, truyền ẩm & kiểm soát vi sinh",
     description:
-      "Giải thích bản chất vật lý của Natural, Honey, Washed, vai trò 6 lớp quả cà phê, động học nhiệt độ – pH và phơi sấy giảm rủi ro OTA.",
+      "Theo dõi quả cà phê từ ngày thu hoạch đến khi phơi, cách đọc độ Brix và cách phân biệt ba phương pháp sơ chế Natural, Honey, Washed.",
     coverImage: "/images/harvest.webp",
     coverAlt: "Thu hái chọn lọc quả cà phê chín đỏ trên cành",
     focusKeywords: ["sơ chế cà phê", "cà phê honey", "giải phẫu quả cà phê"],
@@ -40,11 +40,11 @@ export const PILLARS: ValueChainPillar[] = [
     slug: "hat-va-fine-robusta",
     name: "Hạt & Fine Robusta",
     shortName: "Hạt & Robusta",
-    tagline: "Chuẩn CQI 80+, nhân xanh & rang mộc minh bạch",
+    tagline: "Hồ sơ lô, nhân xanh và cà phê rang mộc",
     description:
-      "Phân biệt Robusta thương mại, Fine Robusta 80+ điểm và Specialty Arabica; nhận diện cà phê rang mộc thuần khiết bằng dữ liệu rõ ràng.",
-    coverImage: "/images/plate.webp",
-    coverAlt: "Tuyển chọn và phân loại nhân cà phê xanh sạch lỗi",
+      "Đọc hồ sơ Fine Robusta, phân biệt cỡ sàng với lỗi nhân xanh, kiểm tra thông tin trên bao bì và chọn cà phê rang mộc theo nhu cầu.",
+    coverImage: "/images/nhan-xanh.webp",
+    coverAlt: "Minh họa bằng AI, khay đựng cà phê nhân xanh trên bàn gỗ.",
     focusKeywords: ["fine robusta", "cà phê mộc", "specialty coffee"],
   },
   {
@@ -76,9 +76,9 @@ export const PILLARS: ValueChainPillar[] = [
     slug: "cam-quan-va-thi-truong",
     name: "Cảm quan & Thị trường",
     shortName: "Cảm quan",
-    tagline: "Cupping SCA/CQI, bản đồ hương & chuỗi giá trị",
+    tagline: "Thử nếm, mô tả hương và giá trị từng lô",
     description:
-      "Quy trình thử nếm mù (cupping), hệ thống 8 nhóm hương tiếng Việt gắn với hợp chất bay hơi và cách đọc giá trị từ nông hộ đến tách cà phê.",
+      "Hướng dẫn thử nếm cà phê, phân biệt mô tả và sở thích, đọc phiếu đánh giá chất lượng và tìm hiểu giá trị qua các khâu của chuỗi cà phê.",
     coverImage: "/images/taste.webp",
     coverAlt: "Bàn thử nếm cupping chuẩn với bát sứ và thìa",
     focusKeywords: ["cupping cà phê", "hương vị cà phê", "kinh tế chuỗi"],

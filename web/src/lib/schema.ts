@@ -8,6 +8,7 @@ import type {
   ImageObject,
   Organization,
   Person,
+  WebApplication,
   WebSite,
   WithContext,
 } from "schema-dts";
@@ -281,5 +282,32 @@ export function buildFounderPersonSchema(): WithContext<Person> {
     url: founder.url,
     knowsAbout: founder.knowsAbout,
     worksFor: { "@id": ORG_ID },
+  };
+}
+
+export function buildWebApplicationSchema(opts: {
+  name: string;
+  description: string;
+  path: string;
+  applicationCategory?: string;
+}): WithContext<WebApplication> {
+  const url = toAbsoluteUrl(opts.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${url}#app`,
+    name: opts.name,
+    description: opts.description,
+    url,
+    inLanguage: "vi-VN",
+    applicationCategory: opts.applicationCategory ?? "UtilitiesApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "VND",
+    },
+    publisher: { "@id": ORG_ID },
   };
 }

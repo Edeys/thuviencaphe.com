@@ -9,7 +9,8 @@ export const SITE_CONTACT_EMAIL = "bientap@thuviencaphe.com";
 
 /**
  * Single boolean switch keeping staging safe (noindex, nofollow + Disallow: /)
- * until public launch. Flip to true only when deploying live with
- * scripts/production.htaccess.
+ * until public launch. Set NEXT_PUBLIC_SITE_INDEXABLE=true only when building
+ * for live production deployment with scripts/production.htaccess.
  */
-export const SITE_INDEXABLE = false;
+export const SITE_INDEXABLE =
+  process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true";

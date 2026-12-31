@@ -1,12 +1,13 @@
 # QUY TRÌNH XUẤT BẢN, SEO & KIỂM ĐỊNH (`THUVIENCAPHE.COM`)
 
 > Quy trình thao tác chuẩn (SOP) dành cho biên tập viên và AI agent khi thêm nội dung mới, đồng bộ dữ liệu AI Search và triển khai Go-Live.
+> Xem thêm kiến trúc 3 lớp & lộ trình nội dung tại: [KIEN-TRUC-DANH-MUC-VA-CHIEN-LUOC-SEO.md](seo/KIEN-TRUC-DANH-MUC-VA-CHIEN-LUOC-SEO.md), [LO-TRINH-50-BAI-DOT-1.csv](seo/LO-TRINH-50-BAI-DOT-1.csv), [CONTENT-BRIEF-TEMPLATE.md](seo/CONTENT-BRIEF-TEMPLATE.md) và [CHECKLIST-DAU-VAO-CHU-WEB.md](seo/CHECKLIST-DAU-VAO-CHU-WEB.md).
 
 ---
 
 ## 1. Quy trình thêm 1 bài viết mới (6 bước)
 
-1. **Chọn đúng chặng (`01`–`06`) và kiểm tra slug không trùng** trong `web/src/data/pillars.ts` và `web/src/content/articles/`.
+1. Chốt câu hỏi theo [phiếu giao bài](seo/CONTENT-BRIEF-TEMPLATE.md). Đối chiếu từ khóa đúng truy vấn, không lấy tổng nhóm. Cập nhật trạng thái, liên kết và nguồn trong [lộ trình](seo/LO-TRINH-50-BAI-DOT-1.csv). **Chọn đúng chặng (`01`–`06`) và kiểm tra slug không trùng** trong `web/src/data/pillars.ts` và `web/src/content/articles/`.
    - `01` → `cay-va-vung-trong`
    - `02` → `so-che-va-len-men`
    - `03` → `hat-va-fine-robusta`
@@ -34,7 +35,7 @@
    - **Cấu trúc H2/H3:** Đặt tiêu đề H2 rõ nghĩa để `EditorialSidebarTOC` và `CompactMobileTOC` tự sinh neo `id` tự động.
    - **Chống AI Slop:** Mọi con số cứng phải có nguồn đối chiếu; không khẳng định mốc nhiệt độ/giờ lên men chung cho mọi máy/giống; ghi rõ `reviewer` trung thực (ví dụ `"Chờ rà soát thực địa"` nếu chưa có Q/R Grader duyệt).
 5. **Đồng bộ `web/public/llms.txt`:** Thêm 1 dòng `- <Tiêu đề>: https://thuviencaphe.com/bai-viet/<slug>/` vào mục `## Bài viết nền tảng`. (`sitemap.xml` sẽ tự cập nhật khi build.)
-6. **Chạy cổng kiểm định tự động:**
+6. Từ thư mục gốc, chạy `python scripts/check-editorial-plan.py` để kiểm tra bảng 50 bài và 4 công cụ. Chạy tiếp cổng kiểm định từ thư mục web.
    ```powershell
    cd F:\Thuviencaphe.com\web; npm run check
    ```
@@ -48,10 +49,19 @@
 ```yaml
 ---
 title: "Tiêu đề chính xác, tự nhiên theo truy vấn Việt Nam"
+seoTitle: "Tiêu đề SEO ≤ 40 ký tự (cộng suffix ≤ 58)"
 kicker: "CHUYÊN KHẢO"
 category: "Tên chuyên mục ngắn"
 pillarSlug: "so-che-va-len-men"
 stage: "02"
+clusterId: "so-che-natural-honey-washed"
+primaryTopic: "D04.01"
+primaryKeyword: "từ khóa chính duy nhất của bài"
+searchIntent: "informational"
+articleRole: "spoke"
+level: "basic"
+species: ["robusta"]
+methods: ["natural", "honey", "washed"]
 excerpt: "Tóm tắt 1–2 câu hấp dẫn dùng cho thẻ bài viết và meta description (120–160 ký tự)."
 quickAnswer: "Đoạn trả lời trực diện 45–60 từ giải quyết ngay câu hỏi chính của người đọc và tối ưu trích dẫn AI Overviews."
 date: "2026-12-30"
@@ -92,7 +102,9 @@ references:
 
 ## 3. Quy trình kiểm định chất lượng trước khi bàn giao
 
-Cổng `web/scripts/verify-site.mjs` kiểm tra tự động 3 lớp:
+Không có ngưỡng số từ cho toàn bài. `web/scripts/seo-check.mjs` kiểm tra câu trả lời 45–60 từ, nguồn, trạng thái rà soát, từ khóa trùng sau chuẩn hóa, liên kết và tính nhất quán của cụm. Số bài chờ rà soát được báo riêng. Kiểm tra ngữ nghĩa và xác thực nguồn vẫn do người biên tập thực hiện.
+
+Cổng `web/scripts/verify-site.mjs` kiểm tra tự động 3 lớp.
 
 1. **Lớp 1 — Luật mã nguồn & Nội dung:** Không có `three`/WebGL/`labs`/`mau-2`; cấu hình `output: "export"` + `trailingSlash: true`; giữ đủ token màu và font `Lexend`/`Roboto`; đủ frontmatter MDX, `pillarSlug`/`stage` khớp nhau, không có pipe table thô, mọi `<Term id>` hợp lệ, `llms.txt` đồng bộ đủ bài & chặng.
 2. **Lớp 2 — Static Export (`web/out/`):** Đủ mọi trang HTML tĩnh, `sitemap.xml`, `robots.txt`, `llms.txt`, `icon.svg`, không còn `out/mau-2/`, `robots.txt` khớp biến `SITE_INDEXABLE`.
@@ -105,6 +117,23 @@ Cổng `web/scripts/verify-site.mjs` kiểm tra tự động 3 lớp:
 1. Rà soát lại toàn bộ bài viết có nhãn `reviewer: "Chờ rà soát..."` và cập nhật trạng thái thực tế.
 2. Kiểm tra chính xác `SITE_URL = "https://thuviencaphe.com"` trong `web/src/lib/site.ts`.
 3. Build production với biến môi trường `NEXT_PUBLIC_SITE_INDEXABLE=true` (trong `web/src/lib/site.ts`, công tắc `SITE_INDEXABLE` đọc trực tiếp biến này — bước này đồng thời gỡ `noindex` ở metadata và chuyển `robots.txt` sang chế độ cho phép Googlebot, Bingbot, Applebot, OAI-SearchBot, Claude-SearchBot, PerplexityBot).
-4. Chạy `cd F:\Thuviencaphe.com\web; $env:NEXT_PUBLIC_SITE_INDEXABLE="true"; npm run build; npm run verify; npm run seo:check:prod` và xác nhận `out/robots.txt` có `Sitemap: https://thuviencaphe.com/sitemap.xml` và không còn `Disallow: /`.
-5. Triển khai thư mục `web/out/` ở chế độ production (`python scripts/deploy.py --mode production`) khi người dùng phê duyệt.
-6. Khai báo `https://thuviencaphe.com/sitemap.xml` trên Google Search Console và Bing Webmaster Tools.
+4. Dùng phiên PowerShell riêng cho production để bản dựng sau vẫn an toàn. Dừng ngay khi có lỗi.
+
+   ```powershell
+   Set-Location -LiteralPath 'F:\Thuviencaphe.com\web'
+   $env:NEXT_PUBLIC_SITE_INDEXABLE = "true"
+   try {
+     npm run build
+     if ($LASTEXITCODE -ne 0) { throw "Production build failed" }
+     node scripts/verify-site.mjs --strict-browser --shots "$env:TEMP\tvc-release"
+     if ($LASTEXITCODE -ne 0) { throw "Browser check failed" }
+     npm run seo:check:prod
+     if ($LASTEXITCODE -ne 0) { throw "Production SEO check failed" }
+   } finally {
+     Remove-Item Env:NEXT_PUBLIC_SITE_INDEXABLE -ErrorAction SilentlyContinue
+   }
+   ```
+
+5. Kiểm tra commit đã hợp nhất, sao lưu bản đang chạy và `.htaccess` ngoài thư mục công khai. Khi được duyệt, triển khai đúng nội dung `web/out/` đã kiểm định. Ưu tiên FTPS, tải tài nguyên trước HTML rồi thay `.htaccess` bằng `scripts/production.htaccess` cuối cùng. Giữ lại cấu hình riêng của hosting. Nếu có lỗi, khôi phục bản sao cùng cấu hình cũ.
+6. Làm mới cache CDN cho các URL đã thay đổi, đặc biệt `robots.txt`, `sitemap.xml`, `rss.xml` và `llms.txt`. Mở URL chính xác không kèm tham số. Kiểm tra HTTP 200, canonical, meta robots và header X-Robots-Tag trên từng trang trong sitemap. Kiểm tra cả chuyển hướng HTTPS, tên miền chính và mã 404 cho trang không tồn tại.
+7. Khi đã có quyền quản trị công cụ tìm kiếm, khai báo `https://thuviencaphe.com/sitemap.xml` trên Google Search Console và Bing Webmaster Tools.

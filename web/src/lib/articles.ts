@@ -19,6 +19,17 @@ export interface ArticleFaq {
   a: string;
 }
 
+export type SearchIntent =
+  | "informational"
+  | "definition"
+  | "how-to"
+  | "comparison"
+  | "troubleshooting"
+  | "commercial-investigation";
+
+export type ArticleRole = "hub" | "spoke" | "glossary-deep" | "tool";
+export type ReadingLevel = "basic" | "intermediate" | "advanced";
+
 export interface ArticleMeta {
   slug: string;
   title: string;
@@ -28,6 +39,14 @@ export interface ArticleMeta {
   category: string;
   pillarSlug: string;
   stage: string;
+  clusterId?: string;
+  primaryTopic?: string;
+  primaryKeyword?: string;
+  searchIntent?: SearchIntent;
+  articleRole?: ArticleRole;
+  level?: ReadingLevel;
+  species: string[];
+  methods: string[];
   excerpt: string;
   quickAnswer: string;
   date: string;
@@ -94,6 +113,18 @@ function mapFrontmatter(slug: string, data: Record<string, unknown>): ArticleMet
     category: String(data.category ?? "Tri thức cà phê"),
     pillarSlug: String(data.pillarSlug ?? "so-che-va-len-men"),
     stage: String(data.stage ?? "02"),
+    clusterId: data.clusterId ? String(data.clusterId) : undefined,
+    primaryTopic: data.primaryTopic ? String(data.primaryTopic) : undefined,
+    primaryKeyword: data.primaryKeyword ? String(data.primaryKeyword) : undefined,
+    searchIntent: data.searchIntent
+      ? (String(data.searchIntent) as SearchIntent)
+      : undefined,
+    articleRole: data.articleRole
+      ? (String(data.articleRole) as ArticleRole)
+      : undefined,
+    level: data.level ? (String(data.level) as ReadingLevel) : undefined,
+    species: Array.isArray(data.species) ? data.species.map(String) : [],
+    methods: Array.isArray(data.methods) ? data.methods.map(String) : [],
     excerpt: String(data.excerpt ?? ""),
     quickAnswer: String(data.quickAnswer ?? data.excerpt ?? ""),
     date,

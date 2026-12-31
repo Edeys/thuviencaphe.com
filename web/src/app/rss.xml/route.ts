@@ -1,3 +1,5 @@
+import { statSync } from "node:fs";
+import path from "node:path";
 import { getAllArticles } from "@/lib/articles";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -25,6 +27,7 @@ export function GET() {
       const link = `${SITE_URL}/bai-viet/${article.slug}/`;
       const pubDate = new Date(`${article.date}T00:00:00Z`).toUTCString();
       const imageUrl = `${SITE_URL}${article.coverImage}`;
+      const imageBytes = statSync(path.join(process.cwd(), "public", article.coverImage)).size;
       return [
         "    <item>",
         `      <title>${escapeXml(article.title)}</title>`,
@@ -33,7 +36,7 @@ export function GET() {
         `      <pubDate>${pubDate}</pubDate>`,
         `      <category>${escapeXml(article.category)}</category>`,
         `      <description>${escapeXml(article.seoDescription ?? article.excerpt)}</description>`,
-        `      <enclosure url="${escapeXml(imageUrl)}" type="image/webp" length="0" />`,
+        `      <enclosure url="${escapeXml(imageUrl)}" type="image/webp" length="${imageBytes}" />`,
         "    </item>",
       ].join("\n");
     })

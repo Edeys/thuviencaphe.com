@@ -11,7 +11,7 @@ import {
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const PAGE_DESC =
-  "Nguyên tắc biên tập, quy trình kiểm chứng nguồn FAO/Codex, CQI, SCA và hồ sơ tác giả thực địa của Thư Viện Cà Phê xuyên suốt 6 chặng.";
+  "Tìm hiểu người xây dựng Thư Viện Cà Phê, cách chọn nguồn, ghi nhận ví dụ tính toán, ảnh minh họa và trạng thái rà soát chuyên môn của mỗi bài.";
 
 export const metadata: Metadata = {
   title: "Nguyên tắc biên tập & Tác giả",
@@ -65,7 +65,7 @@ export default function EditorialPage() {
           </nav>
 
           <div className="mt-5 max-w-3xl">
-            <p className="t-eyebrow">Minh bạch &amp; E-E-A-T</p>
+            <p className="t-eyebrow">Thư Viện Cà Phê</p>
             <h1 className="mt-2 font-display text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-[var(--fg)] md:text-4xl">
               Nguyên tắc biên tập &amp; đối chiếu nguồn
             </h1>
@@ -76,7 +76,7 @@ export default function EditorialPage() {
               className="t-meta mt-5 border-t pt-4"
               style={{ borderColor: "var(--line)" }}
             >
-              Ban biên tập Thư Viện Cà Phê • Cập nhật 2026-12-30
+              Ban biên tập Thư Viện Cà Phê • Cập nhật 2026-12-31
             </p>
           </div>
         </div>
@@ -85,12 +85,12 @@ export default function EditorialPage() {
       <div className="mx-auto max-w-6xl px-4 py-10 pb-16">
         {/* Hairline Editorial & Field Author Profiles */}
         <section className="mb-10 max-w-3xl" aria-labelledby="authors-heading">
-          <p className="t-eyebrow">Hồ sơ biên tập &amp; thực địa</p>
+          <p className="t-eyebrow">Giới thiệu</p>
           <h2
             id="authors-heading"
             className="mt-1.5 font-display text-[20px] font-semibold text-[var(--fg)] md:text-[24px]"
           >
-            Người viết &amp; nhóm rà soát chuyên môn
+            Người xây dựng thư viện
           </h2>
           <div
             className="mt-4 divide-y border-y"
@@ -112,8 +112,8 @@ export default function EditorialPage() {
                     style={{ color: "var(--forest-ink)" }}
                   >
                     {profile.type === "Person"
-                      ? "Tác giả thực địa"
-                      : "Hội đồng biên tập"}
+                      ? "Sáng lập"
+                      : "Biên tập"}
                   </span>
                 </div>
                 <p className="t-meta mt-0.5">{profile.role}</p>
@@ -142,11 +142,11 @@ export default function EditorialPage() {
             </li>
           </ul>
 
-          <h2>2. Cam kết chống nội dung sáo rỗng</h2>
+          <h2>2. Cách đọc trạng thái rà soát</h2>
           <ul>
-            <li>Không gán mốc giờ lên men hay nhiệt độ rang cứng như chân lý tuyệt đối cho mọi giống và mọi máy.</li>
-            <li>Ghi rõ trạng thái <em>“Chờ rà soát”</em> đối với các bài chưa qua kiểm duyệt thực địa của R Grader, Q Grader hoặc kỹ sư nông học độc lập.</li>
-            <li>Ưu tiên câu trả lời trực diện ngay đầu bài, bảng đối chiếu dễ quét và câu hỏi thường gặp thực tế thay vì kéo dài chữ để nhồi từ khóa.</li>
+            <li><em>Chờ rà soát</em> nghĩa là bài còn chờ người có chuyên môn kiểm tra hoặc chờ thử thực tế theo nội dung ghi cạnh tên tác giả. Bạn có thể mở từng nguồn ở cuối bài để đối chiếu.</li>
+            <li>Với công thức pha, chúng tôi ghi rõ phần nào lấy từ nhà rang và phần nào đã điều chỉnh. Bảng tính mẫu giúp bạn kiểm tra cách tính trước khi ghi số đo của mình.</li>
+            <li>Thư viện có sử dụng AI để hỗ trợ soạn thảo và đối chiếu tài liệu. Ảnh tạo bằng AI được chú thích trong bài và chỉ dùng để minh họa. Việc đối chiếu tài liệu bằng AI không thay thế xác nhận của chuyên gia.</li>
           </ul>
 
           <h2>3. Định hướng kỹ thuật &amp; dữ liệu mở</h2>

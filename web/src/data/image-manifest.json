@@ -1,4 +1,42 @@
 {
+  "/images/ca-phe-muoi.webp": {
+    "width": 1672,
+    "height": 941,
+    "defaultSrc": "/images/responsive/ca-phe-muoi-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/ca-phe-muoi-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/ca-phe-muoi-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/ca-phe-muoi-1280w.webp"
+      }
+    ]
+  },
+  "/images/cold-brew.webp": {
+    "width": 1672,
+    "height": 941,
+    "defaultSrc": "/images/responsive/cold-brew-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/cold-brew-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/cold-brew-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/cold-brew-1280w.webp"
+      }
+    ]
+  },
   "/images/harvest.webp": {
     "width": 1536,
     "height": 1024,
@@ -30,6 +68,44 @@
       {
         "width": 745,
         "src": "/images/responsive/hill-745w.webp"
+      }
+    ]
+  },
+  "/images/nhan-xanh.webp": {
+    "width": 1672,
+    "height": 941,
+    "defaultSrc": "/images/responsive/nhan-xanh-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/nhan-xanh-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/nhan-xanh-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/nhan-xanh-1280w.webp"
+      }
+    ]
+  },
+  "/images/phin.webp": {
+    "width": 1672,
+    "height": 941,
+    "defaultSrc": "/images/responsive/phin-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/phin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/phin-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/phin-1280w.webp"
       }
     ]
   },

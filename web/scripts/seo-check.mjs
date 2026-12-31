@@ -5,6 +5,7 @@ import matter from "gray-matter";
 const WEB_ROOT = path.resolve(import.meta.dirname, "..");
 const OUT_DIR = path.join(WEB_ROOT, "out");
 const ARTICLES_DIR = path.join(WEB_ROOT, "src", "content", "articles");
+const CLUSTERS_FILE = path.join(WEB_ROOT, "src", "data", "clusters.ts");
 const SITE_URL = "https://thuviencaphe.com";
 const PROD_MODE = process.argv.includes("--production");
 
@@ -26,6 +27,31 @@ function decodeHtml(str) {
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&nbsp;/g, " ");
+}
+
+function normalizeKeyword(str) {
+  return String(str)
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function parseClustersRegistry() {
+  const map = new Map();
+  if (!fs.existsSync(CLUSTERS_FILE)) return map;
+  const src = fs.readFileSync(CLUSTERS_FILE, "utf8");
+  const blockRe =
+    /id:\s*"([^"]+)"[\s\S]*?pillarSlug:\s*"([^"]+)"[\s\S]*?stage:\s*"(\d{2})"\s*,\s*domains:\s*(\[[^\]]+\])/g;
+  let m;
+  while ((m = blockRe.exec(src)) !== null) {
+    map.set(m[1], { pillarSlug: m[2], stage: m[3], domains: JSON.parse(m[4]) });
+  }
+  return map;
 }
 
 function walkHtmlFiles(dir, base = dir) {
@@ -152,8 +178,8 @@ if (fs.existsSync(robotsPath)) {
   if (PROD_MODE && isBlockedAll) {
     fail("PRODUCTION CHECK FAILED: out/robots.txt still has `Disallow: /`!");
   }
-  if (PROD_MODE && !robotsTxt.includes("Sitemap:")) {
-    fail("PRODUCTION CHECK FAILED: out/robots.txt missing Sitemap directive.");
+  if (PROD_MODE && !robotsTxt.split(/\r?\n/).includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) {
+    fail("PRODUCTION CHECK FAILED: out/robots.txt must reference the canonical sitemap.");
   }
   if (!PROD_MODE && !isBlockedAll) {
     warn("Staging mode notice: out/robots.txt allows crawling (SITE_INDEXABLE=true).");
@@ -168,8 +194,9 @@ if (fs.existsSync(sitemapPath)) {
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   if (locs.length === 0) fail("out/sitemap.xml contains 0 URLs.");
   for (const loc of locs) {
+    if (sitemapUrls.has(loc)) fail(`Duplicate sitemap URL: ${loc}`);
     sitemapUrls.add(loc);
-    if (!loc.startsWith(SITE_URL)) {
+    if (!loc.startsWith(`${SITE_URL}/`)) {
       fail(`Sitemap URL does not start with ${SITE_URL}: ${loc}`);
     }
     if (!loc.endsWith("/")) {
@@ -187,16 +214,27 @@ if (fs.existsSync(sitemapPath)) {
 
 // 4. Validate rss.xml
 const rssPath = path.join(OUT_DIR, "rss.xml");
+const rssLinks = new Set();
 if (fs.existsSync(rssPath)) {
   const rss = fs.readFileSync(rssPath, "utf8");
-  const itemCount = (rss.match(/<item>/g) ?? []).length;
-  if (itemCount === 0) fail("out/rss.xml contains 0 <item> entries.");
+  const items = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+  if (!items.length) fail("out/rss.xml contains 0 <item> entries.");
+  for (const [, item] of items) {
+    const link = item.match(/<link>([^<]+)<\/link>/)?.[1];
+    if (!link || rssLinks.has(link)) fail(`Missing or duplicate RSS item link: ${link}`);
+    rssLinks.add(link);
+    if (!/<enclosure\b[^>]*\blength="[1-9]\d*"/.test(item)) {
+      fail(`Missing RSS image length for ${link}`);
+    }
+  }
 }
 
-// 5. Audit every HTML page in out/
+// 5. Audit every HTML page in out/ + track inbound links (orphan detection)
 const htmlFiles = walkHtmlFiles(OUT_DIR);
 const seenTitles = new Map();
 const seenDescs = new Map();
+const inboundCounts = new Map();
+const publicRoutes = [];
 
 for (const { full, rel } of htmlFiles) {
   const route = relHtmlToRoute(rel);
@@ -212,6 +250,7 @@ for (const { full, rel } of htmlFiles) {
     continue;
   }
 
+  if (!isNotFound) publicRoutes.push(route);
   const html = fs.readFileSync(full, "utf8");
 
   // Title check
@@ -249,10 +288,17 @@ for (const { full, rel } of htmlFiles) {
     }
   }
 
-  // Robots check in production mode
+  // Reject a mixed export even if robots.txt was replaced separately.
   const metaRobots = extractMeta(html, "name", "robots") ?? "";
-  if (PROD_MODE && !isNotFound && /noindex/i.test(metaRobots)) {
-    fail(`[${route}] PRODUCTION CHECK FAILED: public page has noindex (${metaRobots}).`);
+  if (PROD_MODE && !isNotFound) {
+    for (const name of ["robots", "googlebot"]) {
+      const rules = extractMeta(html, "name", name) ?? "";
+      if (!/\bindex\b/i.test(rules) || !/\bfollow\b/i.test(rules) || /\b(noindex|nofollow|none)\b/i.test(rules)) {
+        fail(`[${route}] PRODUCTION CHECK FAILED: invalid ${name} directives (${rules}).`);
+      }
+    }
+  } else if (!isNotFound && (!/\bnoindex\b/i.test(metaRobots) || !/\bnofollow\b/i.test(metaRobots))) {
+    fail(`[${route}] Staging pages must be noindex, nofollow.`);
   }
 
   // Canonical check
@@ -290,7 +336,8 @@ for (const { full, rel } of htmlFiles) {
   }
 
   // Preload spam check (<= 2 image preloads per page)
-  const imagePreloads = html.match(/<link\s+[^>]*rel=["']preload["'][^>]*as=["']image["'][^>]*>/gi) ?? [];
+  const imagePreloads =
+    html.match(/<link\s+[^>]*rel=["']preload["'][^>]*as=["']image["'][^>]*>/gi) ?? [];
   if (imagePreloads.length > 2) {
     fail(
       `[${route}] Too many preloaded images (${imagePreloads.length}) — below-fold <img> tags should use loading="lazy".`
@@ -328,27 +375,61 @@ for (const { full, rel } of htmlFiles) {
     }
   });
 
-  // Internal link integrity check
+  // Internal link integrity & inbound link graph
   const hrefs = [...html.matchAll(/href=["'](\/[^"']*)["']/gi)].map((m) => m[1]);
+  const seenOut = new Set();
   for (const href of hrefs) {
     if (href.startsWith("//") || href.startsWith("/_next/")) continue;
     if (!targetExistsInOut(href)) {
       fail(`[${route}] Broken internal link: ${href}`);
     }
+    const cleanTarget = href.split("#")[0].split("?")[0];
+    if (cleanTarget && cleanTarget !== route && !seenOut.has(cleanTarget)) {
+      seenOut.add(cleanTarget);
+      inboundCounts.set(cleanTarget, (inboundCounts.get(cleanTarget) ?? 0) + 1);
+    }
   }
 }
 
-// 6. Audit MDX source quality (internal links, word count, coverAlt)
+const articleUrls = new Set(publicRoutes.filter((r) => r.startsWith("/bai-viet/")).map((r) => SITE_URL + r));
+for (const link of rssLinks) {
+  if (!articleUrls.has(link)) fail(`RSS item is not an exported article: ${link}`);
+}
+for (const url of articleUrls) {
+  if (!rssLinks.has(url)) fail(`Missing RSS item: ${url}`);
+}
+if (sitemapUrls.size !== publicRoutes.length) fail("Sitemap must cover exactly the exported public pages.");
+
+// 5b. Orphan page guard (every non-home public page must have >= 1 inbound link)
+for (const route of publicRoutes) {
+  if (route === "/") continue;
+  const count = inboundCounts.get(route) ?? 0;
+  if (count === 0) {
+    fail(`[${route}] Orphan page detected: 0 internal links point to this URL.`);
+  }
+}
+
+// 6. Audit MDX source quality, Taxonomy mapping & Anti-Cannibalization
+const clustersMap = parseClustersRegistry();
+const seenKeywords = new Map();
+let pendingReviews = 0;
+
 if (fs.existsSync(ARTICLES_DIR)) {
-  const mdxFiles = fs.readdirSync(ARTICLES_DIR).filter((f) => f.endsWith(".mdx"));
+  const mdxFiles = fs.readdirSync(ARTICLES_DIR).filter((f) => f.endsWith(".mdx")).sort();
   for (const file of mdxFiles) {
     const raw = fs.readFileSync(path.join(ARTICLES_DIR, file), "utf8");
     const { data, content } = matter(raw);
-    const words = content
-      .replace(/<[^>]+>/g, " ")
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean).length;
+    const answerWords = String(data.quickAnswer ?? "").trim().split(/\s+/).filter(Boolean).length;
+    if (answerWords < 45 || answerWords > 60) {
+      fail(`[MDX ${file}] quickAnswer must have 45–60 words (found ${answerWords}).`);
+    }
+    if (!data.reviewer?.trim()) fail(`[MDX ${file}] Missing review status.`);
+    if (/^Chờ rà soát/i.test(data.reviewer)) pendingReviews++;
+    if (/lượt (?:tìm|tra cứu)|lượt\s*\/\s*tháng|\bKD\s*\d+/iu.test(
+      [data.title, data.seoDescription, data.excerpt, data.quickAnswer, content].join("\n")
+    )) {
+      fail(`[MDX ${file}] Keep search estimates in editorial notes, outside the article.`);
+    }
     const internalMdLinks = [
       ...content.matchAll(/\[[^\]]+\]\((\/[^)]+)\)/g),
     ].map((m) => m[1]);
@@ -356,21 +437,59 @@ if (fs.existsSync(ARTICLES_DIR)) {
     if (!data.coverAlt || String(data.coverAlt).trim().length < 10) {
       fail(`[MDX ${file}] coverAlt missing or too short.`);
     }
-    if (internalMdLinks.length < 2) {
-      fail(
-        `[MDX ${file}] Needs at least 2 contextual internal links in body (found ${internalMdLinks.length}).`
-      );
+    const targets = new Set(internalMdLinks.map((href) => href.split(/[?#]/)[0]));
+    targets.delete(`/bai-viet/${file.slice(0, -4)}/`);
+    if (targets.size < 2) {
+      fail(`[MDX ${file}] Needs at least 2 distinct contextual link targets (found ${targets.size}).`);
     }
-    if (words < 1500) {
-      warn(
-        `[MDX ${file}] Pilot depth (${words} words < 1,500 target for pillar articles before Go-Live).`
-      );
+
+    // Cluster & D0X Taxonomy integrity
+    if (!data.clusterId) {
+      fail(`[MDX ${file}] Missing clusterId (must map to one of 18 clusters in src/data/clusters.ts).`);
+    } else {
+      const cluster = clustersMap.get(String(data.clusterId));
+      if (!cluster) {
+        fail(`[MDX ${file}] Unknown clusterId "${data.clusterId}" (not in src/data/clusters.ts).`);
+      } else if (cluster.stage !== data.stage || !cluster.domains.includes(String(data.primaryTopic).split(".")[0])) {
+        fail(`[MDX ${file}] Stage or topic does not belong to ${data.clusterId}.`);
+      } else if (cluster.pillarSlug !== String(data.pillarSlug)) {
+        fail(
+          `[MDX ${file}] clusterId "${data.clusterId}" belongs to pillar "${cluster.pillarSlug}", not "${data.pillarSlug}".`
+        );
+      }
+    }
+
+    if (!/^D(0[1-9]|10)\.\d{2}$/.test(String(data.primaryTopic))) {
+      fail(`[MDX ${file}] Invalid primaryTopic "${data.primaryTopic}" (expected D01.01–D10.99).`);
+    }
+
+    // Anti-cannibalization guard: primaryKeyword must be unique across all articles
+    if (!data.primaryKeyword || String(data.primaryKeyword).trim().length < 3) {
+      fail(`[MDX ${file}] Missing primaryKeyword (required for anti-cannibalization tracking).`);
+    } else {
+      const normKw = normalizeKeyword(data.primaryKeyword);
+      if (seenKeywords.has(normKw)) {
+        fail(
+          `[MDX ${file}] Keyword cannibalization! primaryKeyword "${data.primaryKeyword}" duplicates ${seenKeywords.get(normKw)}.`
+        );
+      } else {
+        seenKeywords.set(normKw, file);
+      }
+    }
+
+    if (!Array.isArray(data.references) || !data.references.some((ref) => ref.title && ref.source)) {
+      fail(`[MDX ${file}] Add a named reference and its source.`);
     }
   }
 }
 
+// Editorial review is separate from technical validation.
+console.log(`Editorial reviews pending: ${pendingReviews}.`);
+
 // Print report
-console.log(`Checked ${htmlFiles.length} built HTML pages & ${sitemapUrls.size} sitemap URLs.`);
+console.log(
+  `Checked ${htmlFiles.length} built HTML pages, ${sitemapUrls.size} sitemap URLs & ${seenKeywords.size} canonical keywords (${clustersMap.size} clusters).`
+);
 if (warnings.length > 0) {
   console.log(`\nWARNINGS (${warnings.length}):`);
   for (const w of warnings) console.log(`  [WARN] ${w}`);

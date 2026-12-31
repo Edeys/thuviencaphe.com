@@ -1,6 +1,6 @@
 # Thư Viện Cà Phê
 
-Kho kiến thức cà phê tiếng Việt theo chuỗi từ nông trại đến tách cà phê, tổ chức như một thư viện liên kết. Website chính thức được xây dựng bằng **Next.js 15 Static Export** theo **Layout Variant B (Tạp chí Tri thức Mở × Chuỗi Giá Trị 01 → 06)** trong thư mục `web/`, hiện đang chạy bản staging (`noindex, nofollow`, `Disallow: /`) tại [thuviencaphe.com](https://thuviencaphe.com/) để chờ thẩm định biên tập trước khi mở công khai.
+Kho kiến thức cà phê tiếng Việt theo chuỗi từ nông trại đến tách cà phê, tổ chức như một thư viện liên kết. Website chính thức được xây dựng bằng **Next.js 15 Static Export** theo **Layout Variant B (Tạp chí Tri thức Mở × Chuỗi Giá Trị 01 → 06)** trong thư mục `web/`. [Website công khai](https://thuviencaphe.com/) dùng bản production. Bản dựng mặc định luôn là staging (`noindex, nofollow` và `Disallow: /`).
 
 ## Quy chuẩn & Vận hành
 
@@ -23,6 +23,6 @@ Kho kiến thức cà phê tiếng Việt theo chuỗi từ nông trại đến 
 
 Repo này lưu cấu trúc, mã nguồn website tĩnh `web/` và tài liệu biên tập do dự án tổng hợp, không chứa bản PDF/EPUB gốc, transcript khóa học, chỉ mục toàn văn, tài liệu riêng tư hay nhật ký thử nghiệm farm. Các tài liệu gốc và bộ tìm kiếm nằm trong kho Library riêng; các đường dẫn Drive riêng đã được lược bỏ. Không dùng các tệp trong `docs/` như bài xuất bản hay đưa registry nguồn lên website tự động.
 
-## Tiếp theo
+## Kiểm tra trước khi phát hành
 
-Mở rộng độ sâu nội dung các bài trụ cột (mục tiêu ≥ 1.500 từ/bài), tổ chức rà soát thực địa bởi R Grader / Q Grader / kỹ sư nông học và chỉ bật `NEXT_PUBLIC_SITE_INDEXABLE=true` khi người dùng phê duyệt Go-Live.
+Chạy `python scripts/check-editorial-plan.py` ở thư mục gốc và `npm run check` trong `web/`. Đối chiếu [lộ trình và nguồn](docs/seo/KIEN-TRUC-DANH-MUC-VA-CHIEN-LUOC-SEO.md) trước khi cập nhật trạng thái rà soát. Chỉ bật `NEXT_PUBLIC_SITE_INDEXABLE=true` trong phiên dựng production đã được chủ website phê duyệt. Xem [quy trình phát hành](docs/QUY-TRINH-XUAT-BAN-VA-SEO.md) để kiểm tra bản xuất và bộ nhớ đệm.

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PILLARS, getPillarBySlug } from "@/data/pillars";
+import { getClustersByPillar } from "@/data/clusters";
 import { getArticlesByPillar } from "@/lib/articles";
 import ValueChainStepper from "@/components/ValueChainStepper";
 import ResponsiveImage from "@/components/ui/ResponsiveImage";
@@ -54,6 +55,7 @@ export default async function PillarPage({
   if (!pillar) notFound();
 
   const articles = getArticlesByPillar(pillar.slug);
+  const clusters = getClustersByPillar(pillar.slug);
   const idx = PILLARS.findIndex((p) => p.slug === pillar.slug);
   const prev = idx > 0 ? PILLARS[idx - 1] : null;
   const next = idx < PILLARS.length - 1 ? PILLARS[idx + 1] : null;
@@ -183,6 +185,69 @@ export default async function PillarPage({
             </Link>
           ))}
         </div>
+
+        {/* Hairline Topic Cluster Map for this Pillar (3-Layer SEO Architecture) */}
+        {clusters.length > 0 && (
+          <section
+            aria-labelledby="pillar-clusters-heading"
+            className="mt-14 border-t pt-10"
+            style={{ borderColor: "var(--line)" }}
+          >
+            <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="t-eyebrow">Gợi ý đọc · Chặng {pillar.stage}</p>
+                <h2
+                  id="pillar-clusters-heading"
+                  className="mt-1 font-display text-[20px] font-semibold text-[var(--fg)] md:text-[24px]"
+                >
+                  Các nhánh kiến thức thuộc {pillar.name}
+                </h2>
+              </div>
+              <p className="t-meta">
+                Chọn một chủ đề để tìm bài liên quan
+              </p>
+            </div>
+
+            <div className="grid gap-x-8 gap-y-6 md:grid-cols-3">
+              {clusters.map((cluster) => {
+                const count = articles.filter((a) => a.clusterId === cluster.id).length;
+                return (
+                  <div
+                    key={cluster.id}
+                    className="border-t pt-4"
+                    style={{ borderColor: "var(--fg)" }}
+                  >
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span
+                        className="font-heading text-[11.5px] font-semibold uppercase tracking-[0.14em]"
+                        style={{ color: "var(--forest-ink)" }}
+                      >
+                        {count > 0 ? "Có bài đọc" : "Dự kiến"}
+                      </span>
+                      <span className="t-meta tabular-nums">
+                        {count > 0 ? `${count} bài` : "Chưa có bài"}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-display text-[16.5px] font-semibold leading-snug text-[var(--fg)]">
+                      {cluster.name}
+                    </h3>
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--muted)]">
+                      {cluster.description}
+                    </p>
+                    {cluster.hubSlug && articles.some((a) => a.slug === cluster.hubSlug) && (
+                      <Link
+                        href={`/bai-viet/${cluster.hubSlug}/`}
+                        className="mt-3 inline-block text-[13.5px] font-semibold text-[var(--accent)] hover:underline"
+                      >
+                        Đọc bài nền tảng →
+                      </Link>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {/* Hairline Prev / Next Stage Navigation */}
         <nav

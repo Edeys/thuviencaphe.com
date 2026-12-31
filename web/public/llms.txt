@@ -11,17 +11,26 @@
 - Chặng 06 — Cảm quan & Thị trường: https://thuviencaphe.com/chuyen-muc/cam-quan-va-thi-truong/
 
 ## Bài viết nền tảng
-- Giống cà phê Robusta & Vùng trồng Tây Nguyên: https://thuviencaphe.com/bai-viet/giong-ca-phe-robusta-va-vung-trong-tay-nguyen/
-- Giải phẫu quả cà phê & cơ chế 3 phương pháp sơ chế (Natural, Honey, Washed): https://thuviencaphe.com/bai-viet/giai-phau-qua-ca-phe-va-co-che-so-che/
-- Cà phê mộc là gì? Cách phân biệt hạt rang mộc và tẩm bằng khoa học: https://thuviencaphe.com/bai-viet/ca-phe-moc-va-cach-phan-biet/
-- Fine Robusta là gì? Tiêu chuẩn CQI, hóa học và tiềm năng Việt Nam: https://thuviencaphe.com/bai-viet/fine-robusta-la-gi/
-- Hóa học rang cà phê: Từ nhân xanh đến Maillard, Caramel hóa & First Crack: https://thuviencaphe.com/bai-viet/hoa-hoc-rang-ca-phe-maillard-va-first-crack/
-- Cách pha cà phê phin & Cold Brew chuẩn tỷ lệ (kèm khoa học nước pha): https://thuviencaphe.com/bai-viet/cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le/
-- Cupping cà phê & Bản đồ 8 nhóm hương vị gắn với hợp chất thơm: https://thuviencaphe.com/bai-viet/cupping-va-ban-do-huong-vi-ca-phe/
+
+Mỗi bài ghi nguồn và trạng thái rà soát. Các phép tính minh họa không đại diện cho một lô hàng hay một lần thử tại xưởng.
+- Cà phê vối ở Tây Nguyên, đọc tên giống TR4, TR9 và TRS1: https://thuviencaphe.com/bai-viet/giong-ca-phe-robusta-va-vung-trong-tay-nguyen/
+- Thu hoạch cà phê, nhìn màu quả và đọc độ Brix thế nào?: https://thuviencaphe.com/bai-viet/thu-hoach-ca-phe-do-chin-va-brix/
+- Các phương pháp sơ chế cà phê qua mặt cắt một quả chín: https://thuviencaphe.com/bai-viet/giai-phau-qua-ca-phe-va-co-che-so-che/
+- Cà phê mộc là gì? Hạt bóng dầu có phải đã tẩm bơ?: https://thuviencaphe.com/bai-viet/ca-phe-moc-va-cach-phan-biet/
+- Fine Robusta là gì? Đọc một hồ sơ lô trước khi nhìn điểm: https://thuviencaphe.com/bai-viet/fine-robusta-la-gi/
+- Cà phê nhân xanh và cách đọc phiếu lỗi của một lô Robusta: https://thuviencaphe.com/bai-viet/phan-loai-loi-nhan-xanh-tcvn-va-cqi/
+- Hóa học rang cà phê qua màu hạt, mùi thơm và tiếng nổ đầu: https://thuviencaphe.com/bai-viet/hoa-hoc-rang-ca-phe-maillard-va-first-crack/
+- Bảng tỷ lệ pha cà phê phin và Cold Brew theo khối lượng: https://thuviencaphe.com/bai-viet/cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le/
+- Cách pha cà phê phin và chỉnh khi nước chảy nhanh hoặc bị tắc: https://thuviencaphe.com/bai-viet/cach-pha-ca-phe-phin-ngon-chuan-ty-le/
+- Cold Brew là gì? Phân biệt cà phê ủ lạnh với cà phê đá: https://thuviencaphe.com/bai-viet/cold-brew-la-gi/
+- Cách pha Cold Brew tại nhà với 50 g cà phê: https://thuviencaphe.com/bai-viet/cach-pha-cold-brew-tai-nha/
+- Cách pha cà phê muối với phin nhỏ và lớp kem mặn vừa: https://thuviencaphe.com/bai-viet/cach-pha-ca-phe-muoi/
+- Cupping cà phê là gì? Tập nếm hai mẫu và ghi lại khác biệt: https://thuviencaphe.com/bai-viet/cupping-va-ban-do-huong-vi-ca-phe/
 
 ## Tài nguyên khác
-- Từ điển 16 thuật ngữ cà phê: https://thuviencaphe.com/tu-dien/
-- Nguyên tắc biên tập & đối chiếu nguồn (E-E-A-T): https://thuviencaphe.com/tac-gia/
+- Công cụ tính tỷ lệ pha cà phê & quy đổi tươi – nhân: https://thuviencaphe.com/cong-cu/tinh-ty-le-pha/
+- Từ điển thuật ngữ cà phê: https://thuviencaphe.com/tu-dien/
+- Nguyên tắc biên tập và đối chiếu nguồn: https://thuviencaphe.com/tac-gia/
 - Chính sách quyền riêng tư, đính chính & liên hệ: https://thuviencaphe.com/chinh-sach/
 - RSS Feed bài viết: https://thuviencaphe.com/rss.xml
 - Sitemap XML: https://thuviencaphe.com/sitemap.xml
