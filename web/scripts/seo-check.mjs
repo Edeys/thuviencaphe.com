@@ -181,6 +181,9 @@ if (fs.existsSync(robotsPath)) {
   if (PROD_MODE && !robotsTxt.split(/\r?\n/).includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) {
     fail("PRODUCTION CHECK FAILED: out/robots.txt must reference the canonical sitemap.");
   }
+  if (/^\s*Host:/im.test(robotsTxt)) {
+    fail("out/robots.txt must not emit legacy Host directive (flagged by Bing Webmaster Tools).");
+  }
   if (!PROD_MODE && !isBlockedAll) {
     warn("Staging mode notice: out/robots.txt allows crawling (SITE_INDEXABLE=true).");
   }
