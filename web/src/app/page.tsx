@@ -326,7 +326,7 @@ export default function HomePage() {
               className="mt-2 text-[14.5px] leading-relaxed"
               style={{ color: "var(--on-forest-muted)" }}
             >
-              Mọi bài viết đều trích dẫn nguồn FAO/Codex, Khuyến nông Quốc gia, CQI, SCA, Incaper hoặc Elsevier và ghi rõ trạng thái rà soát.
+              Cuối mỗi bài có nguồn để bạn tra lại. Công thức của nhà rang, ví dụ tính và ghi chép thực địa được ghi riêng, kèm trạng thái rà soát.
             </p>
           </div>
           <Link

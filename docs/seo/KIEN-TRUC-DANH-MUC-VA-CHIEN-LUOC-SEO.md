@@ -21,7 +21,7 @@ Giữ 6 chặng và 7 đường dẫn bài cũ. Mỗi bài có một URL phẳng
 
 | Đợt | Quy mô | Đầu việc và điều kiện chuyển bước |
 | --- | --- | --- |
-| W1 · Rà soát | 13 bài và 1 công cụ trên staging | 7 bài được sửa, 6 bài mới gồm phin, Cold Brew giải nghĩa, Cold Brew thực hành, cà phê muối, thu hoạch và phiếu lỗi nhân xanh. Chờ người có chuyên môn đối chiếu và thử công thức. |
+| W1 · Rà soát | 13 bài và 1 công cụ trong bản phát hành | 7 bài được sửa, 6 bài mới gồm phin, Cold Brew giải nghĩa, Cold Brew thực hành, cà phê muối, thu hoạch và phiếu lỗi nhân xanh. Đã đối chiếu tài liệu và phép tính. Chờ người có chuyên môn rà soát và thử công thức. |
 | W2 · Viết tiếp | 12 bài | Bắt đầu từ Decaf, so sánh Arabica và Robusta, Specialty và cà phê sữa đá. Chỉ giao viết sau khi xác định độc giả, nguồn và liên kết về bài đang có. |
 | W3 · Cần thêm tư liệu | 15 bài và 2 công cụ | Ưu tiên hồ sơ giống, vùng trồng, ảnh và phép so có thể kiểm lại. Dùng một mục nhỏ trong bài nền khi chưa đủ lý do tách URL. |
 | W4 · Chờ điều kiện | 10 bài và 1 công cụ | Hoãn so sánh thiết bị thiếu mẫu thử, hướng dẫn nông học thiếu người rà soát và nội dung pháp quy chưa có người theo dõi hiệu lực. |
@@ -31,7 +31,7 @@ Giữ 6 chặng và 7 đường dẫn bài cũ. Mỗi bài có một URL phẳng
 ### Cách dùng bảng lộ trình
 
 - `id` giữ số tham chiếu của bản thẩm định. `order` là thứ tự xử lý mới. Hai mã 55 và 56 tương ứng với D03 và #4b của bản thẩm định. Hai chủ đề sức khỏe cũ được lưu ở bảng chờ bên dưới. Tổng lộ trình vẫn là 50 bài và 4 công cụ.
-- `staging_review` là bản đã dựng chờ rà soát. `staging_tool` là công cụ chạy trên bản tĩnh. `planned` là đề bài. `section_first` ưu tiên viết thành mục trong bài hiện có. `hold` đợi điều kiện ghi ở `editorial_note`. Chưa tạo liên kết thật đến các URL dự kiến.
+- `release_review` là bài trong bản phát hành còn chờ rà soát chuyên môn hoặc thử thực tế. `release_tool` là công cụ trong bản phát hành. `planned` là đề bài. `section_first` ưu tiên viết thành mục trong bài hiện có. `hold` đợi điều kiện ghi ở `editorial_note`. Chưa tạo liên kết thật đến các URL dự kiến.
 - `primary_keyword` là truy vấn đối chiếu của bài. Dùng cả `editorial_note` và `search_intent` để viết. Từ khóa gợi ý không phải tiêu đề bắt buộc. `source_refs` của bài dự kiến là nơi bắt đầu tìm nguồn, cần mở và kiểm chứng trước khi trích.
 - `internal_links_to` liệt kê slug đích trong cùng đợt hoặc đợt trước. `add_links_from` liệt kê **bài đã có cần sửa** khi thêm một bài mới. Ví dụ khi đăng bài sữa đá #15, chèn đường đi từ bài tỷ lệ #11 về #15 và kiểm tra đường về. Nếu các bài cùng đợt chưa ra đồng thời, chỉ đặt liên kết khi cả hai đích đã dựng.
 - Cần kiểm tra hai chiều với `hub_parent_slug`. Chẳng hạn #41 về hiệu suất chiết xuất dùng slug bài nước #39 thay vì mã cụm. Cupping không làm bài cha của giá vốn hay EUDR.

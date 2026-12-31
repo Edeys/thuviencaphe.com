@@ -37,8 +37,8 @@ const BREW_PRESETS: BrewPreset[] = [
     bloomFactor: 1.2,
     temp: "92–96 °C",
     grind: "Vừa – vừa thô (cỡ đường cát to)",
-    time: "Ủ 30–45 giây · tổng khoảng 4–5 phút",
-    note: "Tính cả nước ủ trong tổng nước. Cân cốt riêng sau khi nhấc phin.",
+    time: "Thử ủ 45 giây trước khi đặt nắp gài",
+    note: "Tính cả nước ủ trong tổng nước. Nếu thêm nắp gài giữa hai lần rót, trừ bì lại trước khi cân riêng lượng nước còn lại.",
   },
   {
     key: "phin-lon",

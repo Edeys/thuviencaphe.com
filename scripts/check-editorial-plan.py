@@ -1,4 +1,4 @@
-"""Cross-check the publication plan against keyword evidence and staging content."""
+"""Cross-check the publication plan against keyword evidence and release content."""
 
 import csv
 import json
@@ -56,7 +56,13 @@ require(set(clusters) == {r["cluster_id"] for r in plan} and len(clusters) == 18
 require({r["domain_id"][:3] for r in plan} == {d["id"] for d in taxonomy["domains"]},
         "Missing knowledge domain")
 by_slug = {r["slug"]: r for r in plan}
-staged = {r["slug"] for r in plan if r["status"].startswith("staging_")}
+included = {r["slug"] for r in plan if r["status"].startswith("release_")}
+article_slugs = {p.stem for p in ARTICLES.glob("*.mdx")}
+tool_slugs = {p.parent.name for p in (SRC / "app" / "cong-cu").glob("*/page.tsx")}
+require(article_slugs == {s for s in included if by_slug[s]["article_role"] != "tool"},
+        "Article files differ from the release plan")
+require(tool_slugs == {s for s in included if by_slug[s]["article_role"] == "tool"},
+        "Tool pages differ from the release plan")
 graph = {s: links(r["internal_links_to"]) for s, r in by_slug.items()}
 required_links = {s: targets.copy() for s, targets in graph.items()}
 
@@ -77,11 +83,11 @@ for slug, r in by_slug.items():
     for other in required_links[slug] | backfill:
         require(other in by_slug and other != slug, f"{slug}: bad link to {other}")
         require(by_slug[other]["priority"] <= r["priority"], f"{slug}: depends on later wave {other}")
-        require(slug not in staged or other in staged, f"{slug}: staging links to planned page")
+        require(slug not in included or other in included, f"{slug}: release links to planned page")
     for source in backfill:
         graph[source].add(slug)
 
-    if slug in staged:
+    if slug in included:
         path = SRC / "app" / "cong-cu" / slug / "page.tsx" if tool else ARTICLES / f"{slug}.mdx"
         content = path.read_text(encoding="utf-8")
         if not tool:
@@ -102,7 +108,7 @@ for slug, r in by_slug.items():
         require(parent in graph and by_slug[parent]["article_role"] == "hub"
                 and slug in graph[parent] and parent in graph[slug], f"{slug}: check both hub links")
 
-print(f"Plan OK: {len(plan)} entries, {len(staged)} staged, {len(metrics)} queries, "
+print(f"Plan OK: {len(plan)} entries, {len(included)} included, {len(metrics)} queries, "
       f"{len(clusters)} clusters, {len(taxonomy['domains'])} domains, "
       f"{sum(bool(r['monthly_volume_vn']) for r in plan)} volumes, "
       f"{sum(bool(r['kd_vn']) for r in plan)} difficulty scores.")

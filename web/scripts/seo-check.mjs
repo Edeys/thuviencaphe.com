@@ -178,8 +178,8 @@ if (fs.existsSync(robotsPath)) {
   if (PROD_MODE && isBlockedAll) {
     fail("PRODUCTION CHECK FAILED: out/robots.txt still has `Disallow: /`!");
   }
-  if (PROD_MODE && !robotsTxt.includes("Sitemap:")) {
-    fail("PRODUCTION CHECK FAILED: out/robots.txt missing Sitemap directive.");
+  if (PROD_MODE && !robotsTxt.split(/\r?\n/).includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) {
+    fail("PRODUCTION CHECK FAILED: out/robots.txt must reference the canonical sitemap.");
   }
   if (!PROD_MODE && !isBlockedAll) {
     warn("Staging mode notice: out/robots.txt allows crawling (SITE_INDEXABLE=true).");
@@ -194,8 +194,9 @@ if (fs.existsSync(sitemapPath)) {
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   if (locs.length === 0) fail("out/sitemap.xml contains 0 URLs.");
   for (const loc of locs) {
+    if (sitemapUrls.has(loc)) fail(`Duplicate sitemap URL: ${loc}`);
     sitemapUrls.add(loc);
-    if (!loc.startsWith(SITE_URL)) {
+    if (!loc.startsWith(`${SITE_URL}/`)) {
       fail(`Sitemap URL does not start with ${SITE_URL}: ${loc}`);
     }
     if (!loc.endsWith("/")) {
@@ -213,10 +214,19 @@ if (fs.existsSync(sitemapPath)) {
 
 // 4. Validate rss.xml
 const rssPath = path.join(OUT_DIR, "rss.xml");
+const rssLinks = new Set();
 if (fs.existsSync(rssPath)) {
   const rss = fs.readFileSync(rssPath, "utf8");
-  const itemCount = (rss.match(/<item>/g) ?? []).length;
-  if (itemCount === 0) fail("out/rss.xml contains 0 <item> entries.");
+  const items = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+  if (!items.length) fail("out/rss.xml contains 0 <item> entries.");
+  for (const [, item] of items) {
+    const link = item.match(/<link>([^<]+)<\/link>/)?.[1];
+    if (!link || rssLinks.has(link)) fail(`Missing or duplicate RSS item link: ${link}`);
+    rssLinks.add(link);
+    if (!/<enclosure\b[^>]*\blength="[1-9]\d*"/.test(item)) {
+      fail(`Missing RSS image length for ${link}`);
+    }
+  }
 }
 
 // 5. Audit every HTML page in out/ + track inbound links (orphan detection)
@@ -278,10 +288,17 @@ for (const { full, rel } of htmlFiles) {
     }
   }
 
-  // Robots check in production mode
+  // Reject a mixed export even if robots.txt was replaced separately.
   const metaRobots = extractMeta(html, "name", "robots") ?? "";
-  if (PROD_MODE && !isNotFound && /noindex/i.test(metaRobots)) {
-    fail(`[${route}] PRODUCTION CHECK FAILED: public page has noindex (${metaRobots}).`);
+  if (PROD_MODE && !isNotFound) {
+    for (const name of ["robots", "googlebot"]) {
+      const rules = extractMeta(html, "name", name) ?? "";
+      if (!/\bindex\b/i.test(rules) || !/\bfollow\b/i.test(rules) || /\b(noindex|nofollow|none)\b/i.test(rules)) {
+        fail(`[${route}] PRODUCTION CHECK FAILED: invalid ${name} directives (${rules}).`);
+      }
+    }
+  } else if (!isNotFound && (!/\bnoindex\b/i.test(metaRobots) || !/\bnofollow\b/i.test(metaRobots))) {
+    fail(`[${route}] Staging pages must be noindex, nofollow.`);
   }
 
   // Canonical check
@@ -373,6 +390,15 @@ for (const { full, rel } of htmlFiles) {
     }
   }
 }
+
+const articleUrls = new Set(publicRoutes.filter((r) => r.startsWith("/bai-viet/")).map((r) => SITE_URL + r));
+for (const link of rssLinks) {
+  if (!articleUrls.has(link)) fail(`RSS item is not an exported article: ${link}`);
+}
+for (const url of articleUrls) {
+  if (!rssLinks.has(url)) fail(`Missing RSS item: ${url}`);
+}
+if (sitemapUrls.size !== publicRoutes.length) fail("Sitemap must cover exactly the exported public pages.");
 
 // 5b. Orphan page guard (every non-home public page must have >= 1 inbound link)
 for (const route of publicRoutes) {

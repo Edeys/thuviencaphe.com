@@ -20,8 +20,8 @@ export const AUTHORS: Record<string, AuthorProfile> = {
     type: "Organization",
     name: `Ban biên tập ${SITE_NAME}`,
     role: "Biên tập & Đối chiếu tài liệu nguồn",
-    credentials: "Tổng hợp từ tiêu chuẩn FAO/Codex, CQI, SCA, Incaper & thực địa Tây Nguyên",
-    bio: "Nhóm biên tập và cộng tác viên thực địa chuyên về nông học Tây Nguyên, sơ chế – lên men Fine Robusta, rang mộc và chiết xuất cà phê tại Việt Nam.",
+    credentials: "Nguồn và tình trạng rà soát được ghi riêng trong từng bài.",
+    bio: "Tổng hợp tiêu chuẩn, nghiên cứu và hướng dẫn của nhà sản xuất thành tài liệu tra cứu tiếng Việt về cà phê.",
     url: `${SITE_URL}/tac-gia/#ban-bien-tap`,
     knowsAbout: [
       "Fine Robusta",
@@ -36,9 +36,9 @@ export const AUTHORS: Record<string, AuthorProfile> = {
     id: "xuan-loi",
     type: "Person",
     name: "Xuân Lợi",
-    role: "Sáng lập & Thực nghiệm chế biến Fine Robusta",
-    credentials: "Vận hành vườn & xưởng sơ chế thử nghiệm tại Đắk Nông — Tây Nguyên",
-    bio: "Trực tiếp triển khai thu hái chọn lọc, đo kiểm Brix/pH dịch lên men, phơi sấy kiểm soát hoạt độ nước và thử nghiệm rang mẫu trên giống Robusta Tây Nguyên.",
+    role: "Sáng lập Thư Viện Cà Phê",
+    credentials: "Chủ đề quan tâm gồm chất lượng quả, sơ chế và đánh giá Robusta.",
+    bio: "Xây dựng thư viện tiếng Việt cho người uống và người làm cà phê, với trọng tâm là Robusta ở Tây Nguyên.",
     url: `${SITE_URL}/tac-gia/#xuan-loi`,
     knowsAbout: [
       "Chế biến Fine Robusta",

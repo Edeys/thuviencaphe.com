@@ -11,6 +11,8 @@
 - Chặng 06 — Cảm quan & Thị trường: https://thuviencaphe.com/chuyen-muc/cam-quan-va-thi-truong/
 
 ## Bài viết nền tảng
+
+Mỗi bài ghi nguồn và trạng thái rà soát. Các phép tính minh họa không đại diện cho một lô hàng hay một lần thử tại xưởng.
 - Cà phê vối ở Tây Nguyên, đọc tên giống TR4, TR9 và TRS1: https://thuviencaphe.com/bai-viet/giong-ca-phe-robusta-va-vung-trong-tay-nguyen/
 - Thu hoạch cà phê, nhìn màu quả và đọc độ Brix thế nào?: https://thuviencaphe.com/bai-viet/thu-hoach-ca-phe-do-chin-va-brix/
 - Các phương pháp sơ chế cà phê qua mặt cắt một quả chín: https://thuviencaphe.com/bai-viet/giai-phau-qua-ca-phe-va-co-che-so-che/
@@ -28,7 +30,7 @@
 ## Tài nguyên khác
 - Công cụ tính tỷ lệ pha cà phê & quy đổi tươi – nhân: https://thuviencaphe.com/cong-cu/tinh-ty-le-pha/
 - Từ điển thuật ngữ cà phê: https://thuviencaphe.com/tu-dien/
-- Nguyên tắc biên tập & đối chiếu nguồn (E-E-A-T): https://thuviencaphe.com/tac-gia/
+- Nguyên tắc biên tập và đối chiếu nguồn: https://thuviencaphe.com/tac-gia/
 - Chính sách quyền riêng tư, đính chính & liên hệ: https://thuviencaphe.com/chinh-sach/
 - RSS Feed bài viết: https://thuviencaphe.com/rss.xml
 - Sitemap XML: https://thuviencaphe.com/sitemap.xml
