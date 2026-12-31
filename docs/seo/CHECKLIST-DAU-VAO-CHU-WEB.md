@@ -1,6 +1,6 @@
-# CHECKLIST 6 ĐẦU VÀO TỪ CHỦ WEBSITE ĐỂ TỐI ĐA HÓA HIỆU QUẢ SEO
+# Những đầu vào cần xác nhận trước khi công khai
 
-> Bảng chốt nhanh dành cho anh **Xuân Lợi**. Điền hoặc trả lời từng mục khi anh tiện — càng đủ sớm, các bài viết và tự động hóa SEO càng sát thực tế và khác biệt hoàn toàn với đối thủ Việt Nam.
+Mặc định biên tập theo [định hướng thư viện thực hành](KIEN-TRUC-DANH-MUC-VA-CHIEN-LUOC-SEO.md). Các lựa chọn bên dưới chỉ thay đổi ưu tiên sau khi có xác nhận.
 
 ---
 
@@ -38,19 +38,16 @@ Hiện file [authors.ts](../../web/src/data/authors.ts) đã tạo sẵn hồ s�
 
 ---
 
-## 4. Quyền chạy dữ liệu SERP trực tiếp bằng DataForSEO (`treg`)
-- [ ] Đồng ý cho agent chi quỹ nhỏ (~`$0.01–$0.03`/cụm từ số dư `treg`) để kéo **Top 10 Google VN + People Also Ask** trước khi viết mỗi bài Pillar/Spoke quan trọng.
-- [ ] Giới hạn mức chi mỗi đợt: ví dụ tối đa `$0.50` / đợt 15 bài.
+## 4. Ngân sách dữ liệu
 
----
+Đã dùng phê duyệt một lần ngày 31/12/2026 cho 240 truy vấn, phí thực tế 0,02268 USD. Không có quyền chi định kỳ. Đọc dữ liệu đã lưu trước khi đề xuất một lần tra mới.
 
-## 5. Quyết định cho Phase 2: Trang `/gia-ca-phe/` (2,7 triệu lượt tìm/tháng)
-- [ ] **Giữ thuần thư viện tri thức trong 6 tháng đầu**, chỉ làm `/gia-ca-phe/` ở Phase 2 khi có API tự động cập nhật mỗi sáng.
-- [ ] **Triển khai sớm** (nếu anh đã có nguồn dữ liệu giá tin cậy để tự động cập nhật).
+## 5. Giá cà phê hằng ngày
 
----
+- [ ] Xác nhận nguồn có quyền sử dụng, người trực cập nhật và cách báo lỗi khi dữ liệu trễ. Giữ ngoài đợt một khi chưa có các điều kiện này.
 
-## 6. Bộ kết nối đo lường ngay trước ngày Go-Live *(chỉ làm khi đủ 15–20 bài & anh ra lệnh mở index)*
+## 6. Đo lường khi chủ website duyệt công khai
+
 - [ ] **Cloudflare CDN (Free)** bật trước DNCloud (hoặc chuyển thẳng static `web/out/` lên Cloudflare Workers Static Assets / Pages)
 - [ ] **Google Search Console** xác minh dạng **Domain Property** qua DNS TXT + cấp quyền đọc API cho agent tự tối ưu hàng tuần
 - [ ] **Bing Webmaster Tools** + tạo 1 chuỗi hex 32 ký tự làm `INDEXNOW_KEY` (dùng với `scripts/ping-indexnow.mjs`)

@@ -195,7 +195,7 @@ export default async function PillarPage({
           >
             <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="t-eyebrow">Bản đồ cụm chủ đề · Chặng {pillar.stage}</p>
+                <p className="t-eyebrow">Gợi ý đọc · Chặng {pillar.stage}</p>
                 <h2
                   id="pillar-clusters-heading"
                   className="mt-1 font-display text-[20px] font-semibold text-[var(--fg)] md:text-[24px]"
@@ -204,7 +204,7 @@ export default async function PillarPage({
                 </h2>
               </div>
               <p className="t-meta">
-                Gắn kết trụ cột học thuật D01–D10 với nhu cầu tra cứu thực tế
+                Chọn một chủ đề để tìm bài liên quan
               </p>
             </div>
 
@@ -222,10 +222,10 @@ export default async function PillarPage({
                         className="font-heading text-[11.5px] font-semibold uppercase tracking-[0.14em]"
                         style={{ color: "var(--forest-ink)" }}
                       >
-                        {cluster.domains.join(" · ")}
+                        {count > 0 ? "Có bài đọc" : "Dự kiến"}
                       </span>
                       <span className="t-meta tabular-nums">
-                        {count > 0 ? `${count} bài đã đăng` : "Đang biên soạn"}
+                        {count > 0 ? `${count} bài` : "Chưa có bài"}
                       </span>
                     </div>
                     <h3 className="mt-2 font-display text-[16.5px] font-semibold leading-snug text-[var(--fg)]">
@@ -234,7 +234,7 @@ export default async function PillarPage({
                     <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--muted)]">
                       {cluster.description}
                     </p>
-                    {cluster.hubSlug && (
+                    {cluster.hubSlug && articles.some((a) => a.slug === cluster.hubSlug) && (
                       <Link
                         href={`/bai-viet/${cluster.hubSlug}/`}
                         className="mt-3 inline-block text-[13.5px] font-semibold text-[var(--accent)] hover:underline"

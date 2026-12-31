@@ -11,10 +11,10 @@ export interface SeoTopicCluster {
   description: string;
   role: ClusterRole;
   primaryKeyword: string;
-  estimatedMonthlyVolumeVn: string;
+
   hubSlug?: string;
   /**
-   * Anti-bloat rule: only promote a cluster into a dedicated indexable
+   * Anti-bloat rule: consider a cluster for a dedicated indexable
    * `/chu-de/<id>/` sub-hub once it reaches at least this many published articles.
    */
   minArticlesForSubHub: number;
@@ -24,10 +24,9 @@ export interface SeoTopicCluster {
  * 18 canonical SEO Topic Clusters uniting:
  * - 6 frozen Value Chain Pillars (`/chuyen-muc/<slug>/`)
  * - 10 academic knowledge domains (`D01`–`D10` from BAN-DO-TRI-THUC.md)
- * - Live DataForSEO VN search demand (`THI-TRUONG-TU-KHOA-VN-2026.md`)
+ * - Editorial topics independent of dated keyword metrics in docs/seo.
  */
 export const SEO_CLUSTERS: SeoTopicCluster[] = [
-  // Chặng 01 — Cây & Vùng trồng (D01 + D02)
   {
     id: "giong-ca-phe-vn",
     pillarSlug: "cay-va-vung-trong",
@@ -35,10 +34,10 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     domains: ["D01"],
     name: "Giống cà phê Việt Nam",
     description:
-      "Hệ thống hóa giống cà phê vối (TR4, TR9, TRS1, Xanh lùn TS5), Arabica và cơ chế nhân giống vô tính.",
+      "Phân biệt loài, giống và tên địa phương. Cách tra nguồn chồi ghép, hạt giống và thông tin về TR4, TR9, TRS1.",
     role: "traffic",
     primaryKeyword: "giống cà phê",
-    estimatedMonthlyVolumeVn: "26.000+ / tháng",
+
     hubSlug: "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
     minArticlesForSubHub: 5,
   },
@@ -52,7 +51,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "Kỹ thuật bón phân theo mùa, trồng đa thân thả đọt, tưới tiết kiệm, quản lý tán và sâu bệnh IPM.",
     role: "hybrid",
     primaryKeyword: "kỹ thuật trồng cà phê",
-    estimatedMonthlyVolumeVn: "2.400+ / tháng",
+
     minArticlesForSubHub: 5,
   },
   {
@@ -65,22 +64,21 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "Hồ sơ thổ nhưỡng bazan, độ cao và khí hậu của Tây Nguyên (Đắk Lắk, Đắk Nông, Lâm Đồng), Cầu Đất và Sơn La.",
     role: "traffic",
     primaryKeyword: "vùng trồng cà phê Việt Nam",
-    estimatedMonthlyVolumeVn: "6.000+ / tháng",
+
     minArticlesForSubHub: 5,
   },
 
-  // Chặng 02 — Sơ chế & Lên men (D03 + D04 + D05)
   {
     id: "so-che-natural-honey-washed",
     pillarSlug: "so-che-va-len-men",
     stage: "02",
     domains: ["D03", "D04"],
-    name: "Giải phẫu quả & Natural · Honey · Washed",
+    name: "Thu hoạch quả và cách sơ chế",
     description:
-      "Cấu trúc 6 lớp quả cà phê, khác biệt vật lý của 3 phương pháp sơ chế và cách chọn quy trình theo lô.",
+      "Đánh giá độ chín của lô, hiểu giới hạn của Brix và phân biệt Natural, Honey, Washed qua lớp quả còn lại khi phơi.",
     role: "hybrid",
     primaryKeyword: "sơ chế cà phê",
-    estimatedMonthlyVolumeVn: "1.100+ / tháng (đỉnh vụ +467%)",
+
     hubSlug: "giai-phau-qua-ca-phe-va-co-che-so-che",
     minArticlesForSubHub: 5,
   },
@@ -94,7 +92,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "Động học nhiệt độ khối ủ, pH, Brix, lên men ít oxy (SIAF), cấy men đối chứng và xử lý lỗi lên men.",
     role: "authority",
     primaryKeyword: "lên men cà phê",
-    estimatedMonthlyVolumeVn: "Tầng chiều sâu E-E-A-T",
+
     minArticlesForSubHub: 6,
   },
   {
@@ -107,11 +105,10 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "Kiểm soát độ ẩm, hoạt độ nước (aw), giàn phơi, bảo quản bao cản ẩm và phòng ngừa độc tố nấm mốc OTA.",
     role: "authority",
     primaryKeyword: "phơi sấy bảo quản cà phê",
-    estimatedMonthlyVolumeVn: "Tầng chiều sâu E-E-A-T",
+
     minArticlesForSubHub: 5,
   },
 
-  // Chặng 03 — Hạt & Fine Robusta (D01 + D05 + D09)
   {
     id: "ca-phe-moc-nguyen-chat",
     pillarSlug: "hat-va-fine-robusta",
@@ -122,7 +119,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "Phân biệt hạt rang mộc và tẩm phụ gia bằng cơ sở vật lý – hóa học, cách đọc nhãn và chọn mua nguyên hạt.",
     role: "traffic",
     primaryKeyword: "cà phê mộc",
-    estimatedMonthlyVolumeVn: "47.900+ / tháng (KD 0)",
+
     hubSlug: "ca-phe-moc-va-cach-phan-biet",
     minArticlesForSubHub: 5,
   },
@@ -133,10 +130,10 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     domains: ["D09", "D05"],
     name: "Fine Robusta & Specialty Coffee",
     description:
-      "Tiêu chuẩn CQI ≥ 80 điểm, hóa học caffeine/CGA/sucrose của Robusta chất lượng cao và chuẩn SCA Arabica.",
+      "Đọc hồ sơ lô, kiểm tra phạm vi của điểm nếm và phân biệt cách đánh giá trước đây của CQI với CVA của SCA.",
     role: "traffic",
     primaryKeyword: "fine robusta",
-    estimatedMonthlyVolumeVn: "19.300+ / tháng (KD 0–10)",
+
     hubSlug: "fine-robusta-la-gi",
     minArticlesForSubHub: 5,
   },
@@ -144,17 +141,17 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     id: "hat-nhan-xanh-decaf",
     pillarSlug: "hat-va-fine-robusta",
     stage: "03",
-    domains: ["D05"],
+    domains: ["D01", "D05"],
     name: "Hạt nhân xanh, Lỗi hạt & Decaf",
     description:
       "Phân loại lỗi nhân xanh TCVN/CQI, quy trình khử caffeine (Decaf), phân biệt Culi, Arabica, Robusta và Moka.",
     role: "traffic",
-    primaryKeyword: "cà phê hạt nguyên chất",
-    estimatedMonthlyVolumeVn: "9.500+ / tháng (KD 0)",
+    primaryKeyword: "cà phê nhân xanh",
+    hubSlug: "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+
     minArticlesForSubHub: 5,
   },
 
-  // Chặng 04 — Khoa học Rang (D06)
   {
     id: "hoa-hoc-muc-do-rang",
     pillarSlug: "khoa-hoc-rang",
@@ -165,7 +162,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "Biến đổi nhiệt từ nhân xanh qua Maillard, Caramel hóa, First Crack, phân cấp Light–Medium–Dark và degassing.",
     role: "hybrid",
     primaryKeyword: "hóa học rang cà phê",
-    estimatedMonthlyVolumeVn: "Tầng chiều sâu + Rang mộc",
+
     hubSlug: "hoa-hoc-rang-ca-phe-maillard-va-first-crack",
     minArticlesForSubHub: 5,
   },
@@ -179,7 +176,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "Đọc đường cong RoR, Development Time, màu Agtron, xử lý scorching/baked/tipping và profile rang Robusta.",
     role: "authority",
     primaryKeyword: "kỹ thuật rang cà phê",
-    estimatedMonthlyVolumeVn: "Tầng chiều sâu Thợ rang",
+
     minArticlesForSubHub: 5,
   },
   {
@@ -192,11 +189,10 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "Nguyên lý trống rang drum, khí nóng fluid bed, lựa chọn máy rang mini/xưởng và quy trình sample roasting.",
     role: "hybrid",
     primaryKeyword: "máy rang cà phê",
-    estimatedMonthlyVolumeVn: "2.200+ / tháng",
+
     minArticlesForSubHub: 5,
   },
 
-  // Chặng 05 — Pha chế & Chiết xuất (D07 + D08)
   {
     id: "ca-phe-phin-do-uong-viet",
     pillarSlug: "pha-che-va-chiet-xuat",
@@ -207,7 +203,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "Chuẩn hóa tỷ lệ khối lượng pha phin, cà phê sữa đá, cà phê muối, bạc xỉu và cà phê trứng theo nguyên lý chiết xuất.",
     role: "traffic",
     primaryKeyword: "cách pha cà phê phin",
-    estimatedMonthlyVolumeVn: "42.000+ / tháng (KD 0)",
+
     hubSlug: "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le",
     minArticlesForSubHub: 5,
   },
@@ -220,8 +216,9 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     description:
       "Công thức ủ lạnh Cold Brew (đậm đặc & uống thẳng), Pour-over V60, French Press, Moka Pot và AeroPress.",
     role: "traffic",
-    primaryKeyword: "cold brew",
-    estimatedMonthlyVolumeVn: "22.600+ / tháng (KD 0)",
+    primaryKeyword: "cold brew là gì",
+    hubSlug: "cold-brew-la-gi",
+
     minArticlesForSubHub: 5,
   },
   {
@@ -234,7 +231,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "Dial-in Espresso cho Robusta & Blend, Turbo Shot, vật lý cối xay phẳng/nón và chọn máy pha gia đình – quán.",
     role: "traffic",
     primaryKeyword: "máy pha cà phê",
-    estimatedMonthlyVolumeVn: "39.300+ / tháng",
+
     minArticlesForSubHub: 5,
   },
   {
@@ -247,36 +244,33 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "TDS, Extraction Yield (EY%), độ cứng GH, độ kiềm KH (bicarbonate) và chẩn đoán chiết xuất thiếu/quá mức.",
     role: "authority",
     primaryKeyword: "nước pha cà phê",
-    estimatedMonthlyVolumeVn: "Tầng chiều sâu Barista",
+
     minArticlesForSubHub: 5,
   },
 
-  // Chặng 06 — Cảm quan & Thị trường (D09 + D10)
   {
-    id: "caffeine-suc-khoe",
+    id: "cupping-cam-quan",
     pillarSlug: "cam-quan-va-thi-truong",
     stage: "06",
-    domains: ["D10"],
-    name: "Caffeine, Thành phần & Sức khỏe",
+    domains: ["D09"],
+    name: "Cupping và cảm quan",
     description:
-      "Hàm lượng caffeine theo loài & kiểu pha, cơ chế sinh học, ngưỡng khuyến nghị theo nguồn y khoa và câu hỏi phổ biến.",
-    role: "traffic",
-    primaryKeyword: "caffeine",
-    estimatedMonthlyVolumeVn: "32.100+ / tháng (KD 1)",
+      "Cách so sánh các mẫu, mô tả hương vị và kiểm tra giả thuyết về nguyên nhân khi thấy một cốc có vị lạ.",
+    role: "authority",
+    primaryKeyword: "cupping cà phê là gì",
+    hubSlug: "cupping-va-ban-do-huong-vi-ca-phe",
     minArticlesForSubHub: 5,
   },
   {
-    id: "cupping-kinh-te-chuoi",
+    id: "kinh-te-chuoi",
     pillarSlug: "cam-quan-va-thi-truong",
     stage: "06",
-    domains: ["D09", "D10"],
-    name: "Cupping, Hương vị & Kinh tế chuỗi",
+    domains: ["D10"],
+    name: "Chi phí và thị trường",
     description:
-      "Thử nếm mù SCA CVA 2024 vs CQI Fine Robusta, bản đồ 8 nhóm hương, giá vốn farm/xưởng, EUDR và vận hành quán.",
+      "Tính giá thành từ vườn đến quầy, đối chiếu tỷ lệ thu hồi và tìm hiểu hồ sơ truy xuất nguồn gốc.",
     role: "hybrid",
-    primaryKeyword: "cupping cà phê",
-    estimatedMonthlyVolumeVn: "2.200+ / tháng + B2B",
-    hubSlug: "cupping-va-ban-do-huong-vi-ca-phe",
+    primaryKeyword: "chi phí sản xuất fine robusta",
     minArticlesForSubHub: 5,
   },
 ];

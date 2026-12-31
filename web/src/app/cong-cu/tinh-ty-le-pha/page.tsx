@@ -73,7 +73,7 @@ export default function BrewCalculatorPage() {
               Máy tính tỷ lệ pha cà phê &amp; quy đổi tươi sang nhân xanh
             </h1>
             <p className="mt-3 text-[15.5px] leading-relaxed text-[var(--muted)]">
-              Chuẩn hóa lượng bột, nước ủ nở (bloom), nhiệt độ và thời gian cho Phin Việt Nam, Cold Brew, V60, Espresso — kèm bảng ước tính thu hồi nhân xanh &amp; diện tích giàn phơi cho xưởng sơ chế.
+              Nhập lượng bột để tính nước pha hoặc lượng espresso cần thu. Chọn quy đổi quả tươi để ước tính khối lượng nhân, số bao và diện tích giàn theo giả định hiển thị.
             </p>
           </div>
         </div>
@@ -91,28 +91,30 @@ export default function BrewCalculatorPage() {
       >
         <div className="mx-auto max-w-6xl px-4 py-12 pb-16">
           <div className="prose-body max-w-3xl space-y-6">
-            <h2>1. Vì sao nên cân theo tỷ lệ khối lượng thay vì đong muỗng?</h2>
+            <h2>Cân nước vào hay cà phê ra?</h2>
             <p>
-              Cùng một muỗng cà phê bột, hạt <Link href="/bai-viet/fine-robusta-la-gi/">Fine Robusta</Link> rang vừa nặng hơn đáng kể so với hạt Arabica rang đậm xốp. Khi chuẩn hóa theo tỷ lệ <strong>gram bột : gram nước</strong>, bạn có thể lặp lại hương vị ổn định mỗi sáng và điều chỉnh chính xác từng biến số khi pha <Link href="/bai-viet/ca-phe-moc-va-cach-phan-biet/">cà phê rang mộc</Link>.
+              Với <Link href="/bai-viet/cach-pha-ca-phe-phin-ngon-chuan-ty-le/">phin nhỏ</Link>, 25 g bột ở tỷ lệ 1:4
+              cần 100 g nước, gồm 30 g để ủ và 70 g rót tiếp. Nếu bã và dụng cụ giữ
+              lại tương đương 1,9 g nước mỗi gam bột, ước tính thu 52,5 g cốt. Hãy cân
+              phần cốt thực tế trước khi thêm sữa hay đá.
             </p>
             <p>
-              Thông thường, bã cà phê sau khi lọc giữ lại lượng nước xấp xỉ <strong>1,8–2,0 lần khối lượng bột khô</strong>. Vì vậy khi pha 25 g bột phin với 100 g nước nóng (tỷ lệ 1:4), lượng nước cốt nhỏ xuống ly sẽ vào khoảng 50–55 ml. Xem thêm hướng dẫn chi tiết cỡ xay và hóa học nước trong bài{" "}
-              <Link href="/bai-viet/cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le/">
-                Cách pha cà phê phin &amp; Cold Brew chuẩn tỷ lệ
-              </Link>
-              .
+              Khi <Link href="/bai-viet/cach-pha-cold-brew-tai-nha/">pha Cold Brew</Link>, 50 g bột ở tỷ lệ
+              1:8 cần 400 g nước ngâm. Nước thêm vào ly sau lọc được tính riêng.
+              Với espresso, 18 g bột ở tỷ lệ 1:2,2 đặt mục tiêu 39,6 g dịch trong tách.
+              Xem thêm <Link href="/bai-viet/cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le/">bảng tỷ lệ pha theo khối lượng</Link>.
             </p>
-
-            <h2>2. Nguyên tắc đọc bảng quy đổi quả tươi → nhân xanh tại xưởng</h2>
+            <h2>Kiểm tra số thu hồi của một lô quả</h2>
             <p>
-              Tỷ lệ quy đổi giữa quả chín tươi và nhân xanh khô (~11–12% ẩm) không cố định cho mọi vườn. Ở Tây Nguyên, các giống <Link href="/bai-viet/giong-ca-phe-robusta-va-vung-trong-tay-nguyen/">Robusta vô tính (TR4, TR9, Xanh lùn)</Link> chăm sóc tốt, hái chín đều thường đạt khoảng <strong>4,2–4,7 kg tươi cho 1 kg nhân xanh</strong>; trong khi quả non, vỏ dày hoặc thiếu nước giai đoạn nuôi nhân có thể lên trên 5,0 kg tươi/kg nhân.
+              Ví dụ 900 kg quả tươi chia cho 4,5 kg tươi mỗi kg nhân được 200 kg nhân,
+              tương đương 22,22% khối lượng đầu vào. Nếu đóng bao 60 kg, cần 3 bao
+              đầy và một bao 20 kg. Tỷ lệ thay đổi theo
+              {" "}<Link href="/bai-viet/thu-hoach-ca-phe-do-chin-va-brix/">độ chín và cách tuyển quả</Link>.
             </p>
             <p>
-              Diện tích giàn phơi ước tính trong công cụ dựa trên mật độ rải an toàn để hạn chế lên men tự phát và nguy cơ <Link href="/tu-dien/#ota">độc tố nấm mốc OTA</Link>. Tham khảo thêm cơ chế truyền ẩm của ba phương pháp trong bài{" "}
-              <Link href="/bai-viet/giai-phau-qua-ca-phe-va-co-che-so-che/">
-                Giải phẫu quả cà phê &amp; Natural, Honey, Washed
-              </Link>
-              .
+              Các hệ số mẫu chỉ minh họa cách tính. Máy không đo hay hiệu chỉnh độ ẩm.
+              Hãy đối chiếu cân thực tế ở từng <Link href="/bai-viet/giai-phau-qua-ca-phe-va-co-che-so-che/">phương pháp sơ chế</Link>.
+              Diện tích giàn là giả định lập kế hoạch, không phải định mức phơi an toàn.
             </p>
           </div>
         </div>

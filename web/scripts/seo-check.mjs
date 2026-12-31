@@ -46,10 +46,10 @@ function parseClustersRegistry() {
   if (!fs.existsSync(CLUSTERS_FILE)) return map;
   const src = fs.readFileSync(CLUSTERS_FILE, "utf8");
   const blockRe =
-    /id:\s*"([^"]+)"[\s\S]*?pillarSlug:\s*"([^"]+)"[\s\S]*?stage:\s*"(\d{2})"/g;
+    /id:\s*"([^"]+)"[\s\S]*?pillarSlug:\s*"([^"]+)"[\s\S]*?stage:\s*"(\d{2})"\s*,\s*domains:\s*(\[[^\]]+\])/g;
   let m;
   while ((m = blockRe.exec(src)) !== null) {
-    map.set(m[1], { id: m[1], pillarSlug: m[2], stage: m[3] });
+    map.set(m[1], { pillarSlug: m[2], stage: m[3], domains: JSON.parse(m[4]) });
   }
   return map;
 }
@@ -386,17 +386,24 @@ for (const route of publicRoutes) {
 // 6. Audit MDX source quality, Taxonomy mapping & Anti-Cannibalization
 const clustersMap = parseClustersRegistry();
 const seenKeywords = new Map();
+let pendingReviews = 0;
 
 if (fs.existsSync(ARTICLES_DIR)) {
   const mdxFiles = fs.readdirSync(ARTICLES_DIR).filter((f) => f.endsWith(".mdx")).sort();
   for (const file of mdxFiles) {
     const raw = fs.readFileSync(path.join(ARTICLES_DIR, file), "utf8");
     const { data, content } = matter(raw);
-    const words = content
-      .replace(/<[^>]+>/g, " ")
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean).length;
+    const answerWords = String(data.quickAnswer ?? "").trim().split(/\s+/).filter(Boolean).length;
+    if (answerWords < 45 || answerWords > 60) {
+      fail(`[MDX ${file}] quickAnswer must have 45–60 words (found ${answerWords}).`);
+    }
+    if (!data.reviewer?.trim()) fail(`[MDX ${file}] Missing review status.`);
+    if (/^Chờ rà soát/i.test(data.reviewer)) pendingReviews++;
+    if (/lượt (?:tìm|tra cứu)|lượt\s*\/\s*tháng|\bKD\s*\d+/iu.test(
+      [data.title, data.seoDescription, data.excerpt, data.quickAnswer, content].join("\n")
+    )) {
+      fail(`[MDX ${file}] Keep search estimates in editorial notes, outside the article.`);
+    }
     const internalMdLinks = [
       ...content.matchAll(/\[[^\]]+\]\((\/[^)]+)\)/g),
     ].map((m) => m[1]);
@@ -404,10 +411,10 @@ if (fs.existsSync(ARTICLES_DIR)) {
     if (!data.coverAlt || String(data.coverAlt).trim().length < 10) {
       fail(`[MDX ${file}] coverAlt missing or too short.`);
     }
-    if (internalMdLinks.length < 2) {
-      fail(
-        `[MDX ${file}] Needs at least 2 contextual internal links in body (found ${internalMdLinks.length}).`
-      );
+    const targets = new Set(internalMdLinks.map((href) => href.split(/[?#]/)[0]));
+    targets.delete(`/bai-viet/${file.slice(0, -4)}/`);
+    if (targets.size < 2) {
+      fail(`[MDX ${file}] Needs at least 2 distinct contextual link targets (found ${targets.size}).`);
     }
 
     // Cluster & D0X Taxonomy integrity
@@ -417,6 +424,8 @@ if (fs.existsSync(ARTICLES_DIR)) {
       const cluster = clustersMap.get(String(data.clusterId));
       if (!cluster) {
         fail(`[MDX ${file}] Unknown clusterId "${data.clusterId}" (not in src/data/clusters.ts).`);
+      } else if (cluster.stage !== data.stage || !cluster.domains.includes(String(data.primaryTopic).split(".")[0])) {
+        fail(`[MDX ${file}] Stage or topic does not belong to ${data.clusterId}.`);
       } else if (cluster.pillarSlug !== String(data.pillarSlug)) {
         fail(
           `[MDX ${file}] clusterId "${data.clusterId}" belongs to pillar "${cluster.pillarSlug}", not "${data.pillarSlug}".`
@@ -424,7 +433,7 @@ if (fs.existsSync(ARTICLES_DIR)) {
       }
     }
 
-    if (data.primaryTopic && !/^D(0[1-9]|10)\.\d{2}$/.test(String(data.primaryTopic))) {
+    if (!/^D(0[1-9]|10)\.\d{2}$/.test(String(data.primaryTopic))) {
       fail(`[MDX ${file}] Invalid primaryTopic "${data.primaryTopic}" (expected D01.01–D10.99).`);
     }
 
@@ -442,13 +451,14 @@ if (fs.existsSync(ARTICLES_DIR)) {
       }
     }
 
-    if (words < 1500) {
-      warn(
-        `[MDX ${file}] Pilot depth (${words} words < 1,500 target for pillar articles before Go-Live).`
-      );
+    if (!Array.isArray(data.references) || !data.references.some((ref) => ref.title && ref.source)) {
+      fail(`[MDX ${file}] Add a named reference and its source.`);
     }
   }
 }
+
+// Editorial review is separate from technical validation.
+console.log(`Editorial reviews pending: ${pendingReviews}.`);
 
 // Print report
 console.log(

@@ -1,106 +1,79 @@
-# KIẾN TRÚC DANH MỤC & CHIẾN LƯỢC SEO TỔNG THỂ — `THUVIENCAPHE.COM`
+# Chiến lược nội dung Thư Viện Cà Phê
 
-> **Tài liệu chuẩn định hướng SEO (Source of Truth v1.0 · 30/12/2026)**  
-> Hợp nhất 3 trục: **6 chặng chuỗi giá trị** (`web/src/data/pillars.ts`), **10 trụ cột học thuật – 581 đề mục** (`docs/research-v0.1/BAN-DO-TRI-THUC.md`), và **dữ liệu tìm kiếm thực tế tại Việt Nam** (`docs/research-v0.1/THI-TRUONG-TU-KHOA-VN-2026.md`).
+Bản ngày 31/12/2026 · Áp dụng cho [lộ trình đợt 1](LO-TRINH-50-BAI-DOT-1.csv) và [bảng từ khóa Việt Nam](TU-KHOA-VN-2026-12-31.csv).
 
----
+Thư viện giúp người uống chọn đúng túi hạt và pha lại một ly ngon, giúp người làm cà phê giải thích và kiểm tra chất lượng một lô. Ưu tiên những câu hỏi có thể trả lời bằng quan sát, phép tính, hồ sơ có nguồn hoặc cách so sánh người đọc tự làm được.
 
-## 1. Kiến trúc 3 Lớp — Khóa cấu trúc URL vĩnh viễn
+## Chọn bài theo việc người đọc muốn làm
 
-Để mở rộng từ 7 bài lên 500–1.000 bài mà **không bao giờ phải đổi URL bài viết**, website áp dụng kiến trúc 3 lớp tách bạch:
+| Chặng | Các nhóm biên tập | Việc người đọc làm được |
+| --- | --- | --- |
+| 01 · Cây và vùng trồng | Giống, canh tác, vùng trồng | Phân biệt tên loài, nguồn chồi và hồ sơ giống. Ghi lại xuất xứ trước khi gom quả. |
+| 02 · Sơ chế và lên men | Thu hoạch và sơ chế, lên men, phơi và bảo quản | Đọc tỷ lệ chín và Brix, phân biệt cách sơ chế, đối chiếu nhật ký lô. |
+| 03 · Hạt và Fine Robusta | Rang mộc, Fine Robusta và Specialty, nhân xanh và Decaf | Kiểm tra nhãn, phiếu lỗi, cách chấm và phạm vi chứng nhận. |
+| 04 · Khoa học rang | Hóa học và mức rang, lỗi rang, thiết bị | So hai mẻ bằng màu, sự kiện và kết quả nếm trong cùng điều kiện. |
+| 05 · Pha chế và chiết xuất | Phin và đồ uống Việt, Cold Brew và pha thủ công, espresso và thiết bị, nước và chiết xuất | Cân nước, chỉnh dòng chảy, nếm để quyết định thay đổi lần sau. |
+| 06 · Cảm quan và thị trường | Cupping và cảm quan, kinh tế chuỗi | Viết nhận xét kiểm chứng được. Các bài giá vốn, hồ sơ thương mại và truy xuất đi theo nhánh riêng. |
 
-```mermaid
-flowchart TD
-    Home["Trang chủ /"] --> P["6 Chặng Chuỗi Giá Trị<br/>/chuyen-muc/&lt;slug&gt;/"]
-    Home --> Tools["Công cụ thực hành<br/>/cong-cu/&lt;slug&gt;/"]
-    Home --> Gloss["Từ điển 1 trang<br/>/tu-dien/#term"]
-    P --> C["18 Cụm Chủ Đề SEO<br/>(web/src/data/clusters.ts)"]
-    C -->|Đủ >= 5 bài| SubHub["Sub-Hub /chu-de/&lt;id&gt;/<br/>(Chỉ mở khi đủ độ sâu)"]
-    C --> Hub["Bài Nền Tảng (Hub)<br/>/bai-viet/&lt;slug&gt;/"]
-    Hub <--> Spoke["Bài Chuyên Biệt (Spoke)<br/>/bai-viet/&lt;slug&gt;/<br/>1 URL = 1 Search Intent"]
-    Spoke -.->|Metadata nội bộ<br/>KHÔNG index tag URL| Facets["Facets: D01–D10, species,<br/>methods, level, intent"]
-```
+Giữ 6 chặng và 7 đường dẫn bài cũ. Mỗi bài có một URL phẳng, một nhiệm vụ chính và các từ đồng nghĩa phù hợp. Không mở thêm trang chỉ vì có biến thể dấu, chính tả hay nhãn. 18 cụm trong [danh mục](../../web/src/data/clusters.ts) là cách quản lý đề tài. Mốc số bài trong từng cụm chỉ gợi ý thời điểm xem xét làm trang chủ đề, còn phải có đủ bài đã duyệt và một nhu cầu điều hướng riêng. Mã D01–D10 dùng nội bộ, tra theo [bản đồ tri thức](../research-v0.1/BAN-DO-TRI-THUC.md).
 
-### Quy tắc bất biến về URL (5 mẫu duy nhất)
-1. **`/chuyen-muc/<6-chang>/`** — Đóng băng 6 slug trong `web/src/data/pillars.ts` làm xương sống điều hướng.
-2. **`/bai-viet/<slug>/`** — URL phẳng độc lập hoàn toàn với chặng và mã `D01–D10`. Chuyển bài giữa các nhóm **không đổi URL**, **không mất hạng**.
-3. **`/chu-de/<cluster-id>/`** — **Chỉ tạo trang index công khai khi cụm đạt ≥ 5 bài đã duyệt** (chống *index bloat* và trang danh mục rỗng). Trước mốc này, bản đồ cụm hiển thị trực tiếp ngay trên trang `/chuyen-muc/<slug>/`.
-4. **`/tu-dien/`** — Gom toàn bộ khái niệm ngắn (<300 từ) vào 1 trang `DefinedTermSet`. Chỉ tách thành bài riêng `/bai-viet/<khai-niem>-la-gi/` nếu từ khóa có volume thực ≥ 200/tháng hoặc đủ chiều sâu ≥ 1.000 từ.
-5. **`/cong-cu/<slug>/`** — Tầng tiện ích tương tác tĩnh 0-JS làm mồi kéo backlink tự nhiên và người dùng quay lại.
+## Bốn đợt làm việc
 
----
+| Đợt | Quy mô | Đầu việc và điều kiện chuyển bước |
+| --- | --- | --- |
+| W1 · Rà soát | 13 bài và 1 công cụ trên staging | 7 bài được sửa, 6 bài mới gồm phin, Cold Brew giải nghĩa, Cold Brew thực hành, cà phê muối, thu hoạch và phiếu lỗi nhân xanh. Chờ người có chuyên môn đối chiếu và thử công thức. |
+| W2 · Viết tiếp | 12 bài | Bắt đầu từ Decaf, so sánh Arabica và Robusta, Specialty và cà phê sữa đá. Chỉ giao viết sau khi xác định độc giả, nguồn và liên kết về bài đang có. |
+| W3 · Cần thêm tư liệu | 15 bài và 2 công cụ | Ưu tiên hồ sơ giống, vùng trồng, ảnh và phép so có thể kiểm lại. Dùng một mục nhỏ trong bài nền khi chưa đủ lý do tách URL. |
+| W4 · Chờ điều kiện | 10 bài và 1 công cụ | Hoãn so sánh thiết bị thiếu mẫu thử, hướng dẫn nông học thiếu người rà soát và nội dung pháp quy chưa có người theo dõi hiệu lực. |
 
-## 2. Bản đồ Hợp nhất: 6 Chặng ↔ 18 Cụm SEO ↔ 10 Trụ cột (`D01–D10`)
+Đợt là thứ tự biên tập. Không ấn định ngày lên hạng hay lấy tỷ lệ 60/30/10 làm chỉ tiêu. Bản staging vẫn khóa lập chỉ mục. Kiểm thử phần mềm thành công không thay cho biên tập viên duyệt nội dung hoặc chủ website duyệt công khai.
 
-Danh sách 18 cụm đã được mã hóa chuẩn tại `web/src/data/clusters.ts` và kiểm duyệt tự động bằng `npm run seo:check`:
+### Cách dùng bảng lộ trình
 
-| Chặng (`/chuyen-muc/.../`) | Mã `D01–D10` | 18 Cụm chủ đề SEO (`clusterId`) | Nhu cầu VN (DataForSEO) | Vai trò |
-| :--- | :---: | :--- | :--- | :--- |
-| **01. Cây & Vùng trồng**<br>`cay-va-vung-trong` | `D01`, `D02` | `giong-ca-phe-vn` · Giống cà phê Việt Nam<br>`canh-tac-tay-nguyen` · Canh tác Tây Nguyên thực chiến<br>`atlas-vung-trong` · Atlas vùng trồng & Terroir | ~26.000+/tháng (KD 0)<br>~2.400+/tháng (KD 0)<br>~6.000+/tháng | Traffic nông hộ & vùng miền |
-| **02. Sơ chế & Lên men**<br>`so-che-va-len-men` | `D03`, `D04`, `D05` | `so-che-natural-honey-washed` · Giải phẫu quả & 3 PP sơ chế<br>`khoa-hoc-len-men-vi-sinh` · Khoa học lên men & vi sinh<br>`phoi-say-bao-quan-ota` · Phơi sấy, Dry Mill & an toàn OTA | ~1.100+/tháng (+467% vụ T9–T11)<br>Tầng Authority cốt lõi<br>Tầng Authority cốt lõi | **Chữ ký độc quyền số 1 VN** |
-| **03. Hạt & Fine Robusta**<br>`hat-va-fine-robusta` | `D01`, `D05`, `D09` | `ca-phe-moc-nguyen-chat` · Cà phê mộc & minh bạch<br>`fine-robusta-specialty` · Fine Robusta & Specialty<br>`hat-nhan-xanh-decaf` · Nhân xanh, lỗi hạt & Decaf | **47.900+/tháng (KD 0)**<br>**19.300+/tháng (KD 0–10)**<br>~9.500+/tháng (KD 0) | **Đầu máy kéo Traffic #1** |
-| **04. Khoa học Rang**<br>`khoa-hoc-rang` | `D06` | `hoa-hoc-muc-do-rang` · Hóa học & các mức độ rang<br>`ky-thuat-loi-rang` · Profile, RoR & lỗi rang<br>`may-rang-ca-phe-moc` · Thiết bị rang & rang mẫu | Tầng chiều sâu + Rang mộc<br>Tầng Authority Thợ rang<br>~2.200+/tháng | Uy tín nghề rang & kéo chéo `cà phê mộc` |
-| **05. Pha chế & Chiết xuất**<br>`pha-che-va-chiet-xuat` | `D07`, `D08` | `ca-phe-phin-do-uong-viet` · Phin & Đồ uống Việt Nam<br>`cold-brew-pha-thu-cong` · Cold Brew & Pha thủ công<br>`espresso-thiet-bi` · Espresso, Máy pha & Máy xay<br>`nuoc-pha-chiet-xuat` · Khoa học Nước pha & Chiết xuất | **42.000+/tháng (KD 0)**<br>**22.600+/tháng (KD 0)**<br>**39.300+/tháng**<br>Tầng Authority Barista | **Đầu máy kéo Traffic #2 lớn nhất** |
-| **06. Cảm quan & Thị trường**<br>`cam-quan-va-thi-truong` | `D09`, `D10` | `caffeine-suc-khoe` · Caffeine, thành phần & sức khỏe<br>`cupping-kinh-te-chuoi` · Cupping, Hương vị & Kinh tế chuỗi | **32.100+/tháng (KD 1)**<br>~2.200+/tháng + B2B | Traffic đại chúng + tệp B2B / Chủ quán |
+- `id` giữ số tham chiếu của bản thẩm định. `order` là thứ tự xử lý mới. Hai mã 55 và 56 tương ứng với D03 và #4b của bản thẩm định. Hai chủ đề sức khỏe cũ được lưu ở bảng chờ bên dưới. Tổng lộ trình vẫn là 50 bài và 4 công cụ.
+- `staging_review` là bản đã dựng chờ rà soát. `staging_tool` là công cụ chạy trên bản tĩnh. `planned` là đề bài. `section_first` ưu tiên viết thành mục trong bài hiện có. `hold` đợi điều kiện ghi ở `editorial_note`. Chưa tạo liên kết thật đến các URL dự kiến.
+- `primary_keyword` là truy vấn đối chiếu của bài. Dùng cả `editorial_note` và `search_intent` để viết. Từ khóa gợi ý không phải tiêu đề bắt buộc. `source_refs` của bài dự kiến là nơi bắt đầu tìm nguồn, cần mở và kiểm chứng trước khi trích.
+- `internal_links_to` liệt kê slug đích trong cùng đợt hoặc đợt trước. `add_links_from` liệt kê **bài đã có cần sửa** khi thêm một bài mới. Ví dụ khi đăng bài sữa đá #15, chèn đường đi từ bài tỷ lệ #11 về #15 và kiểm tra đường về. Nếu các bài cùng đợt chưa ra đồng thời, chỉ đặt liên kết khi cả hai đích đã dựng.
+- Cần kiểm tra hai chiều với `hub_parent_slug`. Chẳng hạn #41 về hiệu suất chiết xuất dùng slug bài nước #39 thay vì mã cụm. Cupping không làm bài cha của giá vốn hay EUDR.
 
----
+### Đề tài chờ, giữ ngoài 54 mục
 
-## 3. Quy tắc Chống ăn thịt Từ khóa & Tách Search Intent
+| Đề tài | Quyết định |
+| --- | --- |
+| #7 cũ · Caffeine là gì? | Tách phần hợp chất khỏi tư vấn sức khỏe. Kiểm chứng hướng dẫn y khoa và người duyệt trước khi bàn đến liều hoặc nhóm nhạy cảm. |
+| #50 cũ · Tại sao uống cà phê bị say? | Chờ nguồn y khoa và chuyên gia. Không thay bằng trải nghiệm cá nhân. |
+| Bạc xỉu, Moka Pot, cà phê chồn | Giữ riêng với sữa đá, V60, Culi. Chỉ tách bài khi có công thức hoặc bằng chứng riêng. |
+| Cách lập menu, máy cho quán nhỏ | Khác câu hỏi về giá vốn một ly và chọn máy gia đình. Đợi mô hình quán hoặc bộ thử phù hợp. |
+| Giá hằng ngày | Chỉ xem xét sau khi có dữ liệu được phép dùng, người vận hành, giờ cập nhật và cách xử lý dữ liệu lỗi. |
 
-### 3.1. Khóa tự động `1 URL = 1 primaryKeyword`
-- Mỗi bài MDX bắt buộc khai báo `primaryKeyword` và `clusterId` trong frontmatter.
-- `npm run seo:check` sẽ **FAIL BUILD** nếu hai bài cùng nhắm một `primaryKeyword` chuẩn hóa không dấu, hoặc nếu bài viết bị mồ côi (`0` inbound link) hay thiếu liên kết nội bộ trong thân bài (`< 2` link).
+## Dữ liệu dùng để ra quyết định
 
-### 3.2. Kế hoạch tách 3 bài pilot đang gộp nhiều Intent
-Ba bài nền tảng hiện có đóng vai trò **Hub tổng quan**, và trong Đợt 1 sẽ tách các **Spoke chuyên biệt** (xem chi tiết tại `LO-TRINH-50-BAI-DOT-1.csv`):
-1. `cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le` *(Hub tỷ lệ pha)* → tách riêng:
-   - `/bai-viet/cach-pha-ca-phe-phin-ngon-chuan-ty-le/` (`cách pha cà phê phin` · 2.400 + `cà phê phin` · 6.600)
-   - `/bai-viet/cold-brew-la-gi-cach-pha-ca-phe-u-lanh/` (`cold brew` · 14.800 + `cold brew là gì` · 4.400)
-   - `/bai-viet/nuoc-pha-ca-phe-tds-do-cung-do-kiem/` (`nước pha cà phê`, TDS, GH/KH)
-2. `giai-phau-qua-ca-phe-va-co-che-so-che` *(Hub giải phẫu & 3 PP)* → tách riêng:
-   - `/bai-viet/ca-phe-honey-la-gi-quy-trinh-so-che/` (`cà phê honey` · 140–260)
-   - `/bai-viet/so-che-natural-ca-phe-kho-nguyen-qua/` (`sơ chế natural`)
-   - `/bai-viet/so-che-washed-che-bien-uot-ca-phe/` (`sơ chế washed`)
-3. `giong-ca-phe-robusta-va-vung-trong-tay-nguyen` *(Hub giống & Tây Nguyên)* → tách riêng:
-   - `/bai-viet/giong-ca-phe-xanh-lun-ts5/` (`giống cà phê xanh lùn` · 320)
-   - `/bai-viet/giong-ca-phe-tr4-tr9-trs1-wasi/` (`giống cà phê tr4`, `trs1`)
-   - `/bai-viet/ca-phe-cau-dat-da-lat-lam-dong/` (`cà phê đà lạt` · 2.900 + `cà phê cầu đất` · 1.300)
+Ảnh chụp dữ liệu của thị trường Việt Nam, mã 2704, ngôn ngữ vi. Lần tra DataForSEO Labs ngày 31/12/2026 gửi 240 truy vấn, gồm 54 chính cũ, 152 phụ và 34 đối chứng. Có 89 dòng trả về, trong đó 67 dòng có KD. Dữ liệu Google Ads lưu từ 30/12 bổ sung 5 dòng trong nhóm 240. Tệp tra cứu có thêm 6 truy vấn khác từ cùng bản lưu, gắn nhãn `archive-6`. Không có lần tra trả phí bổ sung cho sáu truy vấn đó.
 
----
+- Bản cũ đối chiếu được 23/54 truy vấn chính. 19 mục ghi cao hơn, 4 khớp. 31 mục khác chưa đủ dữ liệu. Đơn cử 47.900 là phép cộng hai biến thể rộng, còn “cà phê mộc là gì” có 40 lượt tìm ước tính mỗi tháng.
+- Bản mới có 39/54 mục có lượng tìm và 21/54 có KD. Hai tỷ lệ khác nhau vì bộ truy vấn đã đổi. Không diễn giải đây là tăng trưởng.
+- `labs-2026-12-31` là kết quả Keyword Overview. `ads-2026-12-30` là Search Volume. Giữ ô thiếu trống, chỉ ghi 0 khi có số đo 0. Không sao chép KD của từ gần nghĩa. Cột cạnh tranh quảng cáo là số liệu riêng. [Google Ads giải thích biến thể gần và cạnh tranh quảng cáo](https://support.google.com/google-ads/answer/3022575?hl=vi).
+- Không cộng từ chính với từ phụ để dự báo truy cập. Labs nhóm “giống cafe” với “gióng cafe” và “cafe mộc” với “mộc cafe”. Phải kiểm tra tên riêng, địa điểm và nhu cầu mua hàng trước khi dùng.
+- Lịch mùa vụ cần nhiều chu kỳ. Số “sơ chế cà phê” tăng từ 30 tháng 2 lên 170 tháng 11/2026 chỉ là hai tháng trong một năm. Không ngoại suy cho toàn bộ mảng sơ chế.
 
-## 4. Công thức Xuất bản 60 / 30 / 10 & Lịch Mùa vụ Việt Nam
+### Kiểm tra nhu cầu tìm kiếm
 
-### Tỷ lệ Đợt 1 (50 bài + 4 công cụ trong `LO-TRINH-50-BAI-DOT-1.csv`)
-- **60% (30 bài) Traffic Engine (KD 0–10):** đánh thẳng từ khóa lượng tìm lớn (*cà phê mộc, fine robusta, specialty coffee, cold brew, cà phê muối, cà phê phin, cà phê sữa đá, caffeine, giống cà phê, máy pha/máy xay, vùng trồng VN*) để kéo traffic sớm và thoát giai đoạn Sandbox.
-- **30% (16 bài) Authority & Khoa học sâu:** chọn lọc tinh hoa từ `PILOT-BACKLOG.csv` (lên men pH/Brix, SIAF, men S-33 đối chứng, phơi sấy $a_w$, OTA) + Rang (RoR/Agtron/lỗi rang/Degas) + Nước pha + Cupping CVA/CQI + EUDR.
-- **10% (4 trang) Công cụ tương tác (`/cong-cu/.../`):**
-  1. `/cong-cu/tinh-ty-le-pha/` — Máy tính tỷ lệ pha Phin/Cold Brew/V60/Espresso & Quy đổi Tươi → Nhân *(đã triển khai xong)*.
-  2. `/cong-cu/tra-cuu-giong-ca-phe/` — Bảng tra cứu & lọc giống TR WASI, Xanh lùn, Arabica VN.
-  3. `/cong-cu/chan-doan-loi-chiet-xuat/` — La bàn chỉnh lỗi vị Phin & Espresso tương tác.
-  4. `/cong-cu/tinh-gia-von-rang-pha/` — Tính hao hụt rang (15–20%) & giá vốn ly cho quán/xưởng.
+Đã đối chiếu 32 truy vấn qua Serper, 244 kết quả tại Việt Nam. Mỗi truy vấn có 6–10 kết quả tự nhiên, so URL đã bỏ tham số theo dõi. Cùng tên miền nhưng khác đường dẫn được tính riêng. Đây là mẫu tại thời điểm kiểm tra, không phải thang điểm xếp hạng.
 
-### Bám nhịp mùa vụ tìm kiếm Việt Nam (đi trước đỉnh 6–8 tuần)
-- **Tháng 1–2 (chuẩn bị mùa nóng T3–T6):** Đẩy mạnh cụm `Cold Brew`, `Cà phê muối`, `Cà phê sữa đá`, `Máy pha cà phê` (đỉnh T4–T5 lên tới 49.500/tháng) và `Fine Robusta` (đỉnh T5: 14.800/tháng).
-- **Tháng 6–8 (chuẩn bị vụ thu hoạch T9–T11):** Đẩy mạnh cụm `Canh tác (bón lân, thả đọt)`, `Sơ chế cà phê` (+467% vào T11), `Cà phê Honey` (tăng gấp đôi vào T11), `Phơi sấy & OTA`, và `Công cụ quy đổi tươi → nhân`.
-- **Tháng 11–12 (cuối năm & xuất khẩu):** Đẩy mạnh cụm `Cà phê mộc`, `Hạt nhân xanh`, `Cupping CQI`, `EUDR` và tổng kết số liệu thực nghiệm vụ mùa mới.
+| Cặp truy vấn | Cỡ mẫu | URL chung | Quyết định |
+| --- | --- | --- | --- |
+| cà phê mộc là gì / cà phê rang mộc là gì | 7 và 8 | 5 | Một bài giải nghĩa. |
+| cà phê mộc / cà phê mộc là gì | 7 và 7 | 1 | Không gán lượng tìm mua hàng và thương hiệu cho bài định nghĩa. |
+| cách pha cà phê phin / cà phê phin | 6 và 8 | 0 | Ưu tiên thao tác pha, bỏ ý định mua hàng khỏi bài. |
+| cold brew là gì / cách pha cold brew | 8 và 6 | 1 | Một trang phân biệt phương pháp và một trang công thức có tính pha loãng. |
+| cách pha cà phê sữa đá / cách pha bạc xỉu | 6 và 7 | 0 | Hai đề bài độc lập. |
+| cách pha v60 / cách pha moka pot | 7 và 6 | 0 | Tách theo dụng cụ. |
+| cà phê culi / cà phê chồn | 8 và 10 | 0 | Tách hình thái hạt khỏi nguồn gốc và quy trình. |
+| cà phê đà lạt / cà phê cầu đất | 7 và 8 | 0 | Viết về vùng nguyên liệu, tránh nhắm truy vấn tìm quán. |
 
----
+## Điều kiện duyệt và cách đo sau khi công khai
 
-## 5. Lợi thế Cạnh tranh Độc quyền: Information Gain & E-E-A-T Thực địa
-
-Để vượt qua các trang nội dung đã có tuổi domain (`vinbarista.com`, `primecoffea.com`, `visty.vn`) và tránh bị đánh đồng với nội dung AI đại trà:
-1. **Chèn khối "Ghi chép thực địa Tây Nguyên"** vào các bài sơ chế, giống, rang và pha chế — dùng số liệu đo thực tế từ vườn/xưởng Gia Nghĩa (nhiệt độ khối ủ, đường cong giảm pH, Brix quả chín, tỷ lệ tươi/nhân, kết quả thử nếm đối chứng).
-2. **Dùng ảnh chụp gốc tại vườn, xưởng, hạt rang, ly pha** (tối thiểu 2–3 ảnh gốc cho mỗi bài Pillar) kèm `figcaption` ghi rõ bối cảnh chụp.
-3. **Minh bạch quan hệ hệ sinh thái:** Giữ `thuviencaphe.com` ở vị thế thư viện tri thức trung lập; khi trích case study thực nghiệm từ xưởng Gia Nghĩa hoặc `6thocoffee.com`, ghi rõ nguồn thực nghiệm và mối quan hệ tác giả trên `/tac-gia/`.
-4. **Chu kỳ làm tươi nội dung (Freshness Loop):** Rà soát và cập nhật số liệu mới thực chất mỗi 3–6 tháng cho top 20 bài trụ cột (chỉ đổi `updatedAt` khi có bổ sung thật).
-
----
-
-## 6. Chiến lược AI Search / GEO (2026) & Điều kiện Phase 2 (`/gia-ca-phe/`)
-
-- **Tối ưu trích dẫn AI Overviews / AI Mode / ChatGPT Search / Perplexity:**
-  - Giữ vững khối `quickAnswer` (45–60 từ trả lời trực diện) + `Tóm tắt 30 giây` nằm trong 30% đầu trang.
-  - Cấu hình `robots.ts` cho phép rõ `Googlebot`, `Bingbot`, `Applebot`, `OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot` khi Go-Live.
-  - Kết hợp video ngắn thực địa (YouTube 2–4 phút) và nhắc tên thương hiệu đồng nhất trên cộng đồng cà phê VN để tăng tín hiệu **Brand Mentions** (tương quan mạnh với trích dẫn AI).
-- **Quyết định Phase 2 cho `/gia-ca-phe/` (thị trường 2,7 triệu lượt tìm/tháng):**
-  - Chỉ mở khi đáp ứng đủ 3 điều kiện: (1) có nguồn dữ liệu giá ổn định tự động cập nhật sáng sớm hằng ngày, (2) hiển thị biểu đồ 30 ngày + phân tích biến động theo niên vụ (không chỉ đăng 1 bảng số trần), và (3) gắn cụm liên kết mượt về các bài nông học, sơ chế, Fine Robusta và công cụ quy đổi tươi–nhân.
+1. Mở [mẫu đề bài](CONTENT-BRIEF-TEMPLATE.md). Đánh giá theo câu hỏi đã giải quyết và bằng chứng. Không đặt số chữ tối thiểu cho toàn bài. [Google hướng dẫn viết nội dung hữu ích](https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=vi).
+2. Phân biệt tài liệu lịch sử, hướng dẫn của hãng, nghiên cứu, dữ liệu thực địa và ví dụ tính. Ảnh AI chỉ dùng minh họa, không làm căn cứ nhận dạng lỗi. Chỉ dùng dữ liệu vườn hoặc xưởng có quyền công bố. Nêu quan hệ thương mại khi có.
+3. Chạy `python scripts/check-editorial-plan.py` ở thư mục gốc và `npm run check` trong `web`. Soát các link thật khi một mục đổi trạng thái. Không chèn URL chưa có vào bài, kể cả khi CSV đã có slug.
+4. Sau khi được phép công khai, xác minh trạng thái URL trong Search Console. So hai kỳ 28 ngày tương đương khi có dữ liệu. Tách nhóm thương hiệu, mua hàng và tra cứu. Xem truy vấn, CTR theo vị trí, lượt đi tiếp và lượt hoàn tất công cụ nếu có đo lường. Hai bài có chung một truy vấn chưa đủ lý do gộp. So câu trả lời và xem chúng có thực sự thay nhau mất hiển thị hay không.

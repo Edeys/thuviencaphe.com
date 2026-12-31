@@ -187,7 +187,7 @@ export default async function ArticlePage({
             {article.reviewer && (
               <>
                 <span>•</span>
-                <span>Rà soát: {article.reviewer}</span>
+                <span>{article.reviewer}</span>
               </>
             )}
             <span>•</span>
@@ -345,9 +345,9 @@ export default async function ArticlePage({
                 Biên tập &amp; Kiểm chứng
               </p>
               <p className="mt-2">
-                <strong className="text-[var(--fg)]">{authorProfile.name}</strong> — {authorProfile.bio} Trạng thái hiện tại:{" "}
+                <strong className="text-[var(--fg)]">{authorProfile.name}</strong> — {authorProfile.bio}{" "}
                 <strong className="text-[var(--fg)]">
-                  {article.reviewer ?? "Đã đối chiếu tài liệu nguồn"}
+                  {article.reviewer ?? "Chưa ghi nhận người duyệt"}
                 </strong>
                 .{" "}
                 <Link

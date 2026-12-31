@@ -403,6 +403,17 @@ figcaption {
   color: var(--fg);
 }
 
+@media (max-width: 600px) {
+  .prose-body table {
+    min-width: 0;
+  }
+
+  .prose-body :is(th, td) {
+    padding: 8px 6px;
+    overflow-wrap: break-word;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

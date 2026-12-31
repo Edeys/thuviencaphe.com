@@ -18,9 +18,14 @@ export default function HomePage() {
   const lead =
     articles.find((a) => a.slug === "giai-phau-qua-ca-phe-va-co-che-so-che") ??
     articles[0];
-  const sideStories = articles
-    .filter((a) => a.slug !== lead?.slug)
-    .slice(0, 4);
+  const sideStories = [
+    "thu-hoach-ca-phe-do-chin-va-brix",
+    "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+    "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+    "cold-brew-la-gi",
+  ]
+    .map((slug) => articles.find((article) => article.slug === slug))
+    .filter((article) => article !== undefined);
   const spotlight = [
     articles.find((a) => a.slug === "ca-phe-moc-va-cach-phan-biet"),
     articles.find((a) => a.slug === "fine-robusta-la-gi"),
@@ -37,7 +42,7 @@ export default function HomePage() {
               Từ cây trồng đến tách cà phê Việt Nam
             </h1>
             <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--muted)]">
-              Tri thức cà phê thuần chữ, có đối chiếu tài liệu — đọc nhanh từng vấn đề hoặc đi tuần tự 6 chặng của ngành.
+              Tra cứu cách chọn hạt, pha một ly cà phê hoặc theo dõi từng công đoạn từ vườn đến bàn thử nếm.
             </p>
           </div>
           <div className="flex shrink-0 flex-col items-start md:items-end">
@@ -94,7 +99,7 @@ export default function HomePage() {
               style={{ borderColor: "var(--line)" }}
             >
               <h2 className="font-heading text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
-                Chọn lọc &amp; đọc nhiều
+                Ban biên tập chọn
               </h2>
               <Link
                 href="/kien-thuc/"
@@ -312,7 +317,7 @@ export default function HomePage() {
               className="font-heading text-[12px] font-semibold uppercase tracking-[0.2em]"
               style={{ color: "var(--on-forest-muted)" }}
             >
-              Chuẩn biên tập &amp; đối chiếu (E-E-A-T)
+              Nguyên tắc biên tập
             </p>
             <h2 className="mt-2 font-display text-[20px] font-semibold leading-snug text-white md:text-[24px]">
               Phân biệt rõ số liệu chuẩn, nghiên cứu mở và kinh nghiệm thực địa

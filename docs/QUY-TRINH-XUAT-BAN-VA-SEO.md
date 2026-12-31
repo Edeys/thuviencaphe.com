@@ -7,7 +7,7 @@
 
 ## 1. Quy trình thêm 1 bài viết mới (6 bước)
 
-1. **Chọn đúng chặng (`01`–`06`) và kiểm tra slug không trùng** trong `web/src/data/pillars.ts` và `web/src/content/articles/`.
+1. Chốt câu hỏi theo [phiếu giao bài](seo/CONTENT-BRIEF-TEMPLATE.md). Đối chiếu từ khóa đúng truy vấn, không lấy tổng nhóm. Cập nhật trạng thái, liên kết và nguồn trong [lộ trình](seo/LO-TRINH-50-BAI-DOT-1.csv). **Chọn đúng chặng (`01`–`06`) và kiểm tra slug không trùng** trong `web/src/data/pillars.ts` và `web/src/content/articles/`.
    - `01` → `cay-va-vung-trong`
    - `02` → `so-che-va-len-men`
    - `03` → `hat-va-fine-robusta`
@@ -35,7 +35,7 @@
    - **Cấu trúc H2/H3:** Đặt tiêu đề H2 rõ nghĩa để `EditorialSidebarTOC` và `CompactMobileTOC` tự sinh neo `id` tự động.
    - **Chống AI Slop:** Mọi con số cứng phải có nguồn đối chiếu; không khẳng định mốc nhiệt độ/giờ lên men chung cho mọi máy/giống; ghi rõ `reviewer` trung thực (ví dụ `"Chờ rà soát thực địa"` nếu chưa có Q/R Grader duyệt).
 5. **Đồng bộ `web/public/llms.txt`:** Thêm 1 dòng `- <Tiêu đề>: https://thuviencaphe.com/bai-viet/<slug>/` vào mục `## Bài viết nền tảng`. (`sitemap.xml` sẽ tự cập nhật khi build.)
-6. **Chạy cổng kiểm định tự động:**
+6. Từ thư mục gốc, chạy `python scripts/check-editorial-plan.py` để kiểm tra bảng 50 bài và 4 công cụ. Chạy tiếp cổng kiểm định từ thư mục web.
    ```powershell
    cd F:\Thuviencaphe.com\web; npm run check
    ```
@@ -102,7 +102,9 @@ references:
 
 ## 3. Quy trình kiểm định chất lượng trước khi bàn giao
 
-Cổng `web/scripts/verify-site.mjs` kiểm tra tự động 3 lớp:
+Không có ngưỡng số từ cho toàn bài. `web/scripts/seo-check.mjs` kiểm tra câu trả lời 45–60 từ, nguồn, trạng thái rà soát, từ khóa trùng sau chuẩn hóa, liên kết và tính nhất quán của cụm. Số bài chờ rà soát được báo riêng. Kiểm tra ngữ nghĩa và xác thực nguồn vẫn do người biên tập thực hiện.
+
+Cổng `web/scripts/verify-site.mjs` kiểm tra tự động 3 lớp.
 
 1. **Lớp 1 — Luật mã nguồn & Nội dung:** Không có `three`/WebGL/`labs`/`mau-2`; cấu hình `output: "export"` + `trailingSlash: true`; giữ đủ token màu và font `Lexend`/`Roboto`; đủ frontmatter MDX, `pillarSlug`/`stage` khớp nhau, không có pipe table thô, mọi `<Term id>` hợp lệ, `llms.txt` đồng bộ đủ bài & chặng.
 2. **Lớp 2 — Static Export (`web/out/`):** Đủ mọi trang HTML tĩnh, `sitemap.xml`, `robots.txt`, `llms.txt`, `icon.svg`, không còn `out/mau-2/`, `robots.txt` khớp biến `SITE_INDEXABLE`.

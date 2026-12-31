@@ -19,10 +19,37 @@ export function CoffeeAnatomyDiagram() {
       </p>
 
       <svg
+        viewBox="0 0 300 244"
+        role="img"
+        aria-label="Natural giữ cả sáu phần. Honey giữ từ lớp nhầy vào trong. Washed giữ từ vỏ trấu vào trong."
+        className="mt-4 block w-full md:hidden"
+      >
+        {layers.map((layer, i) => (
+          <g key={layer.num} transform={`translate(0 ${35 + 35 * i})`}>
+            <circle cx="9" cy="0" r="6" fill={layer.color} stroke="var(--line)" />
+            <text x="23" y="5" fontSize="13" fill="var(--fg)">{layer.vi}</text>
+          </g>
+        ))}
+        {["Natural", "Honey", "Washed"].map((name, i) => {
+          const start = [0, 2, 3][i];
+          return (
+            <g key={name} transform={`translate(${141 + 63 * i} 0)`}>
+              <text x="0" y="13" fontSize="13" textAnchor="middle" fill="var(--fg)">{name}</text>
+              <rect x="-18" y={22 + 35 * start} width="36" height={26 + 35 * (5 - start)}
+                rx="8" fill="var(--accent-bg)" stroke="var(--accent)" />
+              {layers.slice(start).map((layer, j) => (
+                <text key={layer.num} x="0" y={40 + 35 * (start + j)} fontSize="13"
+                  textAnchor="middle" fill="var(--fg)">{layer.num}</text>
+              ))}
+            </g>
+          );
+        })}
+      </svg>
+      <svg
         viewBox="0 0 760 278"
         role="img"
         aria-label="Sơ đồ 6 lớp giải phẫu quả cà phê từ vỏ quả đến nhân xanh và ranh giới giữ lớp của Natural, Honey, Washed"
-        className="mt-4 block h-auto w-full rounded-xl bg-white p-2"
+        className="mt-4 hidden h-auto w-full rounded-xl bg-white p-2 md:block"
       >
         <g transform="translate(132,136)">
           <circle r="106" fill="#A83226" stroke="#80231A" strokeWidth="1.4" />
@@ -102,7 +129,7 @@ export function CoffeeAnatomyDiagram() {
         className="mt-3 border-t pt-3 text-[13px] leading-relaxed text-[var(--muted)]"
         style={{ borderColor: "var(--line)" }}
       >
-        Tỷ lệ giữ lại lớp nhầy ở Honey có thể thay đổi (thường gọi Yellow/Red/Black Honey theo độ sẫm khi phơi), nhưng nguyên tắc cắt lớp trước khi phơi luôn đi theo trục 01 → 06.
+        Đọc từ vỏ ngoài vào nhân. Mỗi cột đánh dấu phần còn lại khi bắt đầu làm khô. Với Honey, lượng nhầy giữ lại có thể khác nhau giữa các xưởng.
       </figcaption>
     </figure>
   );
@@ -115,7 +142,7 @@ export function RoastStagesDiagram() {
       w: 170,
       fill: "#ECEFE5",
       stroke: "#8C967B",
-      range: "25 → 150 °C",
+      range: "Xanh → vàng",
       title: "01 · Làm khô",
       note: "Thoát ẩm · Ngả vàng",
     },
@@ -124,7 +151,7 @@ export function RoastStagesDiagram() {
       w: 170,
       fill: "#F3DEC0",
       stroke: "#C79248",
-      range: "140 → 180 °C",
+      range: "Vàng → nâu",
       title: "02 · Maillard",
       note: "Melanoidin · Pyrazine",
     },
@@ -133,9 +160,9 @@ export function RoastStagesDiagram() {
       w: 178,
       fill: "#B5481E",
       stroke: "#B5481E",
-      range: "175 → 205 °C",
-      title: "03 · Caramel & Crack",
-      note: "Nhiệt phân · Nổ lần 1",
+      range: "Hạt nở xốp",
+      title: "03 · Nổ lần đầu",
+      note: "Tiếng nứt liên tiếp",
       dark: true,
     },
     {
@@ -143,7 +170,7 @@ export function RoastStagesDiagram() {
       w: 164,
       fill: "#2A1D17",
       stroke: "#2A1D17",
-      range: "205 → 230 °C",
+      range: "Màu đậm dần",
       title: "04 · Rang đậm",
       note: "Phân hủy CGA · Dầu",
       dark: true,
@@ -157,14 +184,28 @@ export function RoastStagesDiagram() {
     >
       <p className="t-eyebrow">Sơ đồ 02 · Tiến trình nhiệt động học</p>
       <p className="mt-1 font-display text-[17px] font-semibold text-[var(--fg)] md:text-[19px]">
-        Các ngưỡng chuyển biến chính từ nhân xanh đến rang đậm
+        Quan sát màu hạt và nghe tiếng nổ khi rang
       </p>
 
       <svg
+        viewBox="0 0 300 262"
+        role="img"
+        aria-label="Hạt chuyển từ xanh sang vàng, chuyển nâu, nổ lần đầu và sẫm hơn nếu tiếp tục rang."
+        className="mt-4 block w-full md:hidden"
+      >
+        {zones.map((zone, i) => (
+          <g key={zone.title} transform={`translate(0 ${i * 66})`}>
+            <rect x="0" y="0" width="8" height="52" rx="4" fill={zone.fill} stroke={zone.stroke} />
+            <text x="18" y="18" fill="var(--fg)" fontWeight="600" fontSize="15">{zone.title}</text>
+            <text x="18" y="40" fill="var(--muted)" fontSize="13">{zone.range} · {zone.note}</text>
+          </g>
+        ))}
+      </svg>
+      <svg
         viewBox="0 0 760 198"
         role="img"
-        aria-label="Sơ đồ 4 giai đoạn nhiệt trong trống rang cà phê từ 25 đến 230 độ C, đánh dấu Maillard, Caramel hóa và First Crack"
-        className="mt-4 block h-auto w-full rounded-xl bg-white p-2"
+        aria-label="Sơ đồ hạt chuyển từ xanh sang vàng rồi nâu, nổ lần đầu và sẫm dần nếu tiếp tục rang"
+        className="mt-4 hidden h-auto w-full rounded-xl bg-white p-2 md:block"
       >
         {zones.map((z) => (
           <g key={z.title}>
@@ -205,17 +246,16 @@ export function RoastStagesDiagram() {
         <circle cx="504" cy="46" r="4.5" fill="#16382B" />
         <rect x="432" y="6" width="144" height="22" rx="6" fill="#16382B" />
         <text x="504" y="21" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="600" fontFamily="sans-serif">
-          FIRST CRACK ~196 °C
+          FIRST CRACK
         </text>
 
         <line x1="30" y1="154" x2="730" y2="154" stroke="#DFDAD0" strokeWidth="1.2" />
         {[
-          [30, "25 °C"],
-          [206, "150 °C"],
-          [382, "175 °C"],
-          [504, "196 °C"],
-          [566, "205 °C"],
-          [730, "230 °C"],
+          [30, "Nạp hạt"],
+          [206, "Ngả vàng"],
+          [382, "Nâu dần"],
+          [504, "Nổ đầu"],
+          [730, "Rang tiếp"],
         ].map(([x, label]) => (
           <g key={String(label)}>
             <line x1={Number(x)} y1="150" x2={Number(x)} y2="159" stroke="#665E57" strokeWidth="1" />
@@ -238,7 +278,7 @@ export function RoastStagesDiagram() {
         className="mt-3 border-t pt-3 text-[13px] leading-relaxed text-[var(--muted)]"
         style={{ borderColor: "var(--line)" }}
       >
-        Các phản ứng Maillard và Caramel hóa thực tế diễn ra chồng lấn mạnh trong dải 150–200 °C chứ không ngắt rạch ròi theo từng vạch nhiệt. Mốc nhiệt phụ thuộc thiết kế máy rang và vị trí đầu dò.
+        Sơ đồ minh họa thứ tự quan sát. Maillard và caramel hóa có thể diễn ra chồng lấn. Khoảng cách giữa các mốc không biểu thị số phút hay nhiệt độ bắt buộc.
       </figcaption>
     </figure>
   );
