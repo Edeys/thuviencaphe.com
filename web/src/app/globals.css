@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --bg: #ffffff;
   --surface: #f7f5f0;
   --surface-2: #eeeae2;
@@ -26,6 +26,8 @@
   --warning: #8a5c00;
   --warning-bg: #fff8e1;
   --warning-border: #ffe082;
+  --scrollbar-thumb: #7d746b;
+  --scrollbar-track: #eeeae2;
   --shadow-card: 0 4px 6px #2a20180a;
   --shadow-md: 0 4px 10px #2a201818;
   --shadow-lg: 0 10px 24px #2a201824;
@@ -46,6 +48,51 @@
   --font-heading: var(--font-lexend), "Lexend", system-ui, sans-serif;
   --font-sans: var(--font-roboto), "Roboto", system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-roboto), "Roboto", ui-monospace, monospace;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]),
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121110;
+    --surface: #1b1917;
+    --surface-2: #24211e;
+    --card: #1b1917;
+    --fg: #f2eee8;
+    --muted: #a9a196;
+    --line: #342f2a;
+    --accent: #e2855b;
+    --accent-hover: #f0a17c;
+    --accent-active: #f6ba9d;
+    --accent-bg: #2d1e17;
+    --cta: #c25326;
+    --cta-hover: #d46233;
+    --cta-fg: #ffffff;
+    --forest: #143227;
+    --forest-2: #0d221a;
+    --forest-ink: #74cf9f;
+    --on-forest: #ffffff;
+    --on-forest-muted: #b6cfc4;
+    --verified: #74cf9f;
+    --verified-bg: #152d22;
+    --warning: #f2cb7a;
+    --warning-bg: #362d1d;
+    --warning-border: #806840;
+    --scrollbar-thumb: #7d746b;
+    --scrollbar-track: #1b1917;
+    --shadow-card: 0 4px 10px #00000033;
+    --shadow-md: 0 4px 12px #0000004d;
+    --shadow-lg: 0 8px 24px #0008;
+  }
 }
 
 :root[data-theme="dark"] {
@@ -74,6 +121,8 @@
   --warning: #f2cb7a;
   --warning-bg: #362d1d;
   --warning-border: #806840;
+  --scrollbar-thumb: #7d746b;
+  --scrollbar-track: #1b1917;
   --shadow-card: 0 4px 10px #00000033;
   --shadow-md: 0 4px 12px #0000004d;
   --shadow-lg: 0 8px 24px #0008;
@@ -95,10 +144,27 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  accent-color: var(--cta);
   background-color: var(--bg);
   color: var(--fg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@supports not (scrollbar-color: auto) {
+  :root::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  :root::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+
+  :root::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
 }
 
 body {
@@ -418,4 +484,239 @@ figcaption {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ==========================================================================
+   Modern Web Platform Enhancements (Progressive Enhancement + Fallbacks)
+   ========================================================================== */
+
+/* 1. Modal <dialog> scroll containment + top-layer entry/exit transitions */
+dialog.tvcp-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.tvcp-dialog,
+[popover].tvcp-popover {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.tvcp-dialog,
+  [popover].tvcp-popover {
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+:is(dialog.tvcp-dialog[open], [popover].tvcp-popover:popover-open):where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(-6px) scale(0.98);
+    }
+  }
+}
+
+dialog.tvcp-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(0 0 0 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.tvcp-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgb(0 0 0 / 0.45);
+
+  @starting-style {
+    background-color: rgb(0 0 0 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.tvcp-dialog,
+  [popover].tvcp-popover,
+  dialog.tvcp-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* 2. CSS Anchor Positioning for inline glossary popovers (with JS fallback) */
+@supports (position-area: block-end) {
+  [popover].tvcp-popover {
+    position: fixed;
+    inset: auto;
+    margin: 0.625rem 0 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    max-inline-size: min(22rem, calc(100vi - 1.5rem));
+    max-block-size: min(26rem, calc(100dvb - 2rem));
+  }
+}
+
+@supports not selector(:popover-open) {
+  [popover].tvcp-popover:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* 3. Compositor-thread scroll-driven reading progress bar */
+.tvcp-progress-fill {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes tvcp-grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .tvcp-progress-fill {
+      animation: tvcp-grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* 4. Native CSS Scrollspy for Editorial Sidebar TOC */
+.tvcp-toc-link {
+  border-inline-start: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tvcp-toc-link[aria-current="location"] {
+  border-inline-start-color: var(--accent);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+@supports (scroll-target-group: auto) {
+  .tvcp-toc-nav {
+    scroll-target-group: auto;
+  }
+
+  .tvcp-toc-nav:has(:target-current)
+    .tvcp-toc-link[aria-current="location"]:not(:target-current) {
+    border-inline-start-color: transparent;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .tvcp-toc-link:target-current {
+    border-inline-start-color: var(--accent);
+    color: var(--fg);
+    font-weight: 600;
+  }
+}
+
+/* 5. Smooth native <details> accordion animation */
+details.tvcp-disclosure::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.tvcp-disclosure:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.tvcp-disclosure::details-content {
+    transition-property: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* 6. Horizontal scrollability fade hints on ValueChainStepper */
+@property --tvcp-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --tvcp-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.tvcp-stepper-scroll {
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 2rem;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes tvcp-reveal-fade-start {
+    to {
+      --tvcp-fade-start: var(--tvcp-fade-size);
+    }
+  }
+
+  @keyframes tvcp-hide-fade-end {
+    from {
+      --tvcp-fade-end: var(--tvcp-fade-size);
+    }
+  }
+
+  .tvcp-stepper-scroll {
+    --tvcp-fade-size: 2.25rem;
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) 0 0 / var(--tvcp-fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, black) 100% 0 / var(--tvcp-fade-end) 100% no-repeat no-clip;
+    animation: tvcp-reveal-fade-start linear both, tvcp-hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--tvcp-fade-size), calc(100% - var(--tvcp-fade-size)) 100%;
+  }
+}
+
+/* 7. Semantic breadcrumbs with screen-reader-hidden CSS separators */
+.tvcp-breadcrumb > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tvcp-breadcrumb > ol > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tvcp-breadcrumb > ol > li + li::before {
+  content: "›";
+  content: "›" / "";
+  color: var(--muted);
+}
+
+/* 8. Accessible form validation feedback (:user-invalid + aria-invalid) */
+.tvcp-input:is(:user-invalid, [aria-invalid="true"]) {
+  border-color: var(--accent);
+  background-color: var(--accent-bg);
 }

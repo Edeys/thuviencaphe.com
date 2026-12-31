@@ -20,6 +20,7 @@ import {
 } from "@/components/diagrams/CoffeeDiagrams";
 import TermPopover from "@/components/ui/TermPopover";
 import ResponsiveImage from "@/components/ui/ResponsiveImage";
+import EditorialBreadcrumb from "@/components/EditorialBreadcrumb";
 import {
   CompactMobileTOC,
   EditorialSidebarTOC,
@@ -88,11 +89,11 @@ const mdxComponents = {
   Term: TermPopover,
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => {
     const text = getTextFromNode(props.children);
-    return <h2 id={slugifyHeading(text)} {...props} />;
+    return <h2 id={slugifyHeading(text)} tabIndex={-1} {...props} />;
   },
   h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => {
     const text = getTextFromNode(props.children);
-    return <h3 id={slugifyHeading(text)} {...props} />;
+    return <h3 id={slugifyHeading(text)} tabIndex={-1} {...props} />;
   },
 };
 
@@ -140,26 +141,21 @@ export default async function ArticlePage({
       {faqSchema && <JsonLd data={faqSchema} />}
 
       {/* Clean breadcrumb */}
-      <nav aria-label="breadcrumb" className="text-[14px] text-[var(--muted)]">
-        <Link href="/" className="hover:underline">
-          Trang chủ
-        </Link>
-        <span aria-hidden="true"> › </span>
-        <Link href="/kien-thuc/" className="hover:underline">
-          Kiến thức
-        </Link>
-        {pillar && (
-          <>
-            <span aria-hidden="true"> › </span>
-            <Link
-              href={`/chuyen-muc/${pillar.slug}/`}
-              className="text-[var(--fg)] hover:underline"
-            >
-              Chặng {pillar.stage}: {pillar.name}
-            </Link>
-          </>
-        )}
-      </nav>
+      <EditorialBreadcrumb
+        currentIsLast={false}
+        items={[
+          { label: "Trang chủ", href: "/" },
+          { label: "Kiến thức", href: "/kien-thuc/" },
+          ...(pillar
+            ? [
+                {
+                  label: `Chặng ${pillar.stage}: ${pillar.name}`,
+                  href: `/chuyen-muc/${pillar.slug}/`,
+                },
+              ]
+            : []),
+        ]}
+      />
 
       <article className="mt-7">
         {/* Streamlined Editorial Header */}
@@ -278,7 +274,11 @@ export default async function ArticlePage({
                   style={{ borderColor: "var(--line)" }}
                 >
                   {article.faq.map((item, idx) => (
-                    <details key={idx} open={idx === 0} className="group py-4">
+                    <details
+                      key={idx}
+                      open={idx === 0}
+                      className="tvcp-disclosure group py-4"
+                    >
                       <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-heading text-[15px] font-semibold leading-snug text-[var(--fg)]">
                         <span>{item.q}</span>
                         <span className="shrink-0 font-bold text-[var(--accent)] group-open:hidden">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllArticles } from "@/lib/articles";
 import ValueChainStepper from "@/components/ValueChainStepper";
+import EditorialBreadcrumb from "@/components/EditorialBreadcrumb";
 import HomeSearchTrigger from "@/components/ui/HomeSearchTrigger";
 import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import JsonLd from "@/components/seo/JsonLd";
@@ -59,13 +60,12 @@ export default function KnowledgeIndexPage() {
       {/* Airy White Editorial Masthead */}
       <section className="border-b" style={{ borderColor: "var(--line)" }}>
         <div className="mx-auto max-w-6xl px-4 pb-8 pt-6 md:pt-8">
-          <nav aria-label="breadcrumb" className="text-[14px] text-[var(--muted)]">
-            <Link href="/" className="hover:underline">
-              Trang chủ
-            </Link>
-            <span aria-hidden="true"> › </span>
-            <span style={{ color: "var(--fg)" }}>Chuyên mục kiến thức</span>
-          </nav>
+          <EditorialBreadcrumb
+            items={[
+              { label: "Trang chủ", href: "/" },
+              { label: "Chuyên mục kiến thức", href: "/kien-thuc/" },
+            ]}
+          />
 
           <div className="mt-5 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">

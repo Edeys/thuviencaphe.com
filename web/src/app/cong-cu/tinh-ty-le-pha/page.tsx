@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CoffeeCalculator from "@/components/ui/CoffeeCalculator";
+import EditorialBreadcrumb from "@/components/EditorialBreadcrumb";
 import JsonLd from "@/components/seo/JsonLd";
 import {
   buildBreadcrumbSchema,
@@ -57,15 +58,12 @@ export default function BrewCalculatorPage() {
       {/* Airy White Editorial Masthead */}
       <section className="border-b" style={{ borderColor: "var(--line)" }}>
         <div className="mx-auto max-w-6xl px-4 pb-8 pt-6 md:pt-8">
-          <nav aria-label="breadcrumb" className="text-[14px] text-[var(--muted)]">
-            <Link href="/" className="hover:underline">
-              Trang chủ
-            </Link>
-            <span aria-hidden="true"> › </span>
-            <span style={{ color: "var(--fg)" }}>
-              Công cụ tính tỷ lệ pha &amp; quy đổi tươi – nhân
-            </span>
-          </nav>
+          <EditorialBreadcrumb
+            items={[
+              { label: "Trang chủ", href: "/" },
+              { label: "Công cụ tính tỷ lệ pha & tươi – nhân", href: path },
+            ]}
+          />
 
           <div className="mt-5 max-w-3xl">
             <p className="t-eyebrow">Công cụ thực hành · Miễn phí</p>

@@ -10,12 +10,15 @@ export default function ValueChainStepper({
     <div className="border-b" style={{ borderColor: "var(--line)" }}>
       <nav
         aria-label="6 chặng chuỗi giá trị"
-        className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none]"
+        className="tvcp-stepper-scroll mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none]"
       >
         {PILLARS.map((pillar, idx) => {
           const isActive = pillar.slug === activeSlug;
           return (
-            <div key={pillar.slug} className="flex shrink-0 items-center gap-2">
+            <div
+              key={pillar.slug}
+              className="flex shrink-0 snap-start items-center gap-2"
+            >
               <Link
                 href={`/chuyen-muc/${pillar.slug}/`}
                 aria-current={isActive ? "page" : undefined}

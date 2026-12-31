@@ -6,6 +6,7 @@ import { PILLARS, getPillarBySlug } from "@/data/pillars";
 import { getClustersByPillar } from "@/data/clusters";
 import { getArticlesByPillar } from "@/lib/articles";
 import ValueChainStepper from "@/components/ValueChainStepper";
+import EditorialBreadcrumb from "@/components/EditorialBreadcrumb";
 import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildBreadcrumbSchema, buildCollectionSchema } from "@/lib/schema";
@@ -82,19 +83,13 @@ export default async function PillarPage({
       {/* Airy White Editorial Masthead */}
       <section className="border-b" style={{ borderColor: "var(--line)" }}>
         <div className="mx-auto max-w-6xl px-4 pb-8 pt-6 md:pt-8">
-          <nav aria-label="breadcrumb" className="text-[14px] text-[var(--muted)]">
-            <Link href="/" className="hover:underline">
-              Trang chủ
-            </Link>
-            <span aria-hidden="true"> › </span>
-            <Link href="/kien-thuc/" className="hover:underline">
-              Kiến thức
-            </Link>
-            <span aria-hidden="true"> › </span>
-            <span style={{ color: "var(--fg)" }}>
-              Chặng {pillar.stage}: {pillar.name}
-            </span>
-          </nav>
+          <EditorialBreadcrumb
+            items={[
+              { label: "Trang chủ", href: "/" },
+              { label: "Kiến thức", href: "/kien-thuc/" },
+              { label: `Chặng ${pillar.stage}: ${pillar.name}`, href: path },
+            ]}
+          />
 
           <div className="mt-5 grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">

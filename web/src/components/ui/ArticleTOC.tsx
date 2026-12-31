@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 export interface TocHeading {
@@ -17,21 +17,31 @@ export interface StageStep {
 }
 
 export function ReadingProgressBar() {
-  const [progress, setProgress] = useState(0);
+  const fillRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const nativeTimeline =
+      !prefersReduced && window.CSS?.supports?.("animation-timeline", "scroll()");
+    if (nativeTimeline) return;
+
     let frame = 0;
     function update() {
       frame = 0;
+      const el = fillRef.current;
+      if (!el) return;
       const doc = document.documentElement;
       const total = Math.max(1, doc.scrollHeight - window.innerHeight);
-      setProgress(Math.min(100, Math.max(0, (window.scrollY / total) * 100)));
+      const ratio = Math.min(1, Math.max(0, window.scrollY / total));
+      el.style.transform = `scaleX(${ratio})`;
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    window.addEventListener("resize", schedule, { passive: true });
     update();
     return () => {
       cancelAnimationFrame(frame);
@@ -45,10 +55,7 @@ export function ReadingProgressBar() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-x-0 top-[60px] z-30 h-[2px] bg-transparent"
     >
-      <div
-        className="h-full transition-[width] duration-75"
-        style={{ width: `${progress}%`, background: "var(--accent)" }}
-      />
+      <div ref={fillRef} className="tvcp-progress-fill h-full w-full" />
     </div>
   );
 }
@@ -69,6 +76,9 @@ export function EditorialSidebarTOC({
   useEffect(() => {
     const sections = h2s.map(({ id }) => document.getElementById(id));
     const article = document.querySelector("article");
+    const nativeScrollspy = Boolean(
+      window.CSS?.supports?.("scroll-target-group", "auto")
+    );
     let frame = 0;
 
     function measure() {
@@ -81,6 +91,17 @@ export function EditorialSidebarTOC({
         Math.round(100 * Math.min(1, Math.max(0, window.scrollY / distance)))
       );
 
+      if (nativeScrollspy) {
+        const targetCurrent = document.querySelector<HTMLAnchorElement>(
+          ".tvcp-toc-nav a:target-current"
+        );
+        const targetId = targetCurrent?.getAttribute("href")?.slice(1);
+        if (targetId) {
+          setActive(targetId);
+          return;
+        }
+      }
+
       let current = h2s[0]?.id ?? "";
       for (const el of sections) {
         if (el && el.getBoundingClientRect().top <= 130) current = el.id;
@@ -92,12 +113,14 @@ export function EditorialSidebarTOC({
       if (!frame) frame = requestAnimationFrame(measure);
     };
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    window.addEventListener("resize", schedule, { passive: true });
+    document.addEventListener("scrollend", measure, { passive: true });
     measure();
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      document.removeEventListener("scrollend", measure);
     };
   }, [headings]);
 
@@ -120,7 +143,7 @@ export function EditorialSidebarTOC({
           </span>
         </div>
 
-        <nav className="mt-3.5 space-y-2" aria-label="Các mục chính">
+        <nav className="tvcp-toc-nav mt-3.5 space-y-2" aria-label="Các mục chính">
           {h2s.map((item) => {
             const isCurrent = active === item.id;
             return (
@@ -128,12 +151,7 @@ export function EditorialSidebarTOC({
                 key={item.id}
                 href={`#${item.id}`}
                 aria-current={isCurrent ? "location" : undefined}
-                className="block border-l-2 py-0.5 pl-3 text-[13.5px] leading-[1.48] transition-colors"
-                style={{
-                  borderColor: isCurrent ? "var(--accent)" : "transparent",
-                  color: isCurrent ? "var(--fg)" : "var(--muted)",
-                  fontWeight: isCurrent ? 600 : 400,
-                }}
+                className="tvcp-toc-link block py-0.5 pl-3 text-[13.5px] leading-[1.48] transition-colors hover:text-[var(--fg)]"
               >
                 {item.text}
               </a>
@@ -192,7 +210,7 @@ export function CompactMobileTOC({ headings }: { headings: TocHeading[] }) {
 
   return (
     <details
-      className="group my-6 border-y xl:hidden"
+      className="tvcp-disclosure group my-6 border-y xl:hidden"
       style={{ borderColor: "var(--line)" }}
     >
       <summary className="flex cursor-pointer list-none items-center justify-between py-3 font-heading text-[13px] font-semibold text-[var(--fg)]">

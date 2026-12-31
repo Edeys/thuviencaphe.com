@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
+import EditorialBreadcrumb from "@/components/EditorialBreadcrumb";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 import {
   DEFAULT_OG_IMAGE,
@@ -50,13 +51,12 @@ export default function PolicyPage() {
       {/* Airy White Editorial Masthead */}
       <section className="border-b" style={{ borderColor: "var(--line)" }}>
         <div className="mx-auto max-w-6xl px-4 pb-8 pt-6 md:pt-8">
-          <nav aria-label="breadcrumb" className="text-[14px] text-[var(--muted)]">
-            <Link href="/" className="hover:underline">
-              Trang chủ
-            </Link>
-            <span aria-hidden="true"> › </span>
-            <span style={{ color: "var(--fg)" }}>Chính sách &amp; Liên hệ</span>
-          </nav>
+          <EditorialBreadcrumb
+            items={[
+              { label: "Trang chủ", href: "/" },
+              { label: "Chính sách & Liên hệ", href: "/chinh-sach/" },
+            ]}
+          />
 
           <div className="mt-5 max-w-3xl">
             <p className="t-eyebrow">Minh bạch &amp; Tin cậy</p>
@@ -70,7 +70,7 @@ export default function PolicyPage() {
               className="t-meta mt-5 border-t pt-4"
               style={{ borderColor: "var(--line)" }}
             >
-              {SITE_NAME} • Cập nhật lần cuối 2026-12-30
+              {SITE_NAME} • Cập nhật lần cuối 2026-12-31
             </p>
           </div>
         </div>
@@ -80,10 +80,10 @@ export default function PolicyPage() {
         <div className="prose-body max-w-3xl space-y-6">
           <h2>1. Chính sách quyền riêng tư</h2>
           <p>
-            {SITE_NAME} hoạt động như một chuyên trang tra cứu tri thức mở. Website không yêu cầu đăng ký tài khoản để đọc bài, không thu thập dữ liệu nhạy cảm của độc giả và chỉ lưu tùy chọn giao diện sáng/tối (<code>tvcp-theme</code>) cục bộ trên trình duyệt của bạn.
+            {SITE_NAME} hoạt động như một chuyên trang tra cứu tri thức mở. Website không yêu cầu đăng ký tài khoản để đọc bài, không thu thập dữ liệu nhạy cảm của độc giả và lưu tùy chọn giao diện sáng/tối (<code>tvcp-theme</code>) cục bộ trên trình duyệt của bạn.
           </p>
           <p>
-            Khi triển khai công khai, website có thể sử dụng công cụ đo lường lưu lượng ẩn danh (không bán hoặc chia sẻ dữ liệu cá nhân cho bên thứ ba) nhằm cải thiện tốc độ tải trang và chất lượng bài viết.
+            Để đo lường lưu lượng truy cập và cải thiện nội dung, website dùng <strong>Google Analytics 4</strong> (Google LLC) trên bản production. GA4 dùng cookie và mã nhận diện ẩn danh để ghi nhận lượt xem trang, nguồn truy cập, loại thiết bị và trình duyệt; dữ liệu được xử lý theo chính sách của Google và không dùng để xác định danh tính cá nhân. Bạn có thể chặn cookie, dùng chế độ duyệt riêng tư hoặc cài tiện ích trình duyệt chặn Google Analytics để không bị đo lường.
           </p>
 
           <h2>2. Miễn trừ trách nhiệm chuyên môn &amp; thực địa</h2>

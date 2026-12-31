@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Lexend, Roboto } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import CommandSearch from "@/components/ui/CommandSearch";
 import JsonLd from "@/components/seo/JsonLd";
 import { getAllArticles } from "@/lib/articles";
@@ -34,6 +35,10 @@ const roboto = Roboto({
 });
 
 const HOME_TITLE = `${SITE_NAME} — ${SITE_TAGLINE}`;
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -117,7 +122,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{if(localStorage.getItem("tvcp-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}',
+              'try{var t=localStorage.getItem("tvcp-theme");var m=document.querySelector(\'meta[name="color-scheme"]\');if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;if(m)m.content=t}else{delete document.documentElement.dataset.theme;if(m)m.content="light dark"}}catch(e){}',
           }}
         />
         <JsonLd data={orgSchema} />
@@ -126,6 +131,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <SiteFooter />
         <CommandSearch articles={articles} />
+        <GoogleAnalytics />
       </body>
     </html>
   );

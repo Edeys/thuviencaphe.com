@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import EditorialBreadcrumb from "@/components/EditorialBreadcrumb";
 import GlossaryBrowser from "@/components/ui/GlossaryBrowser";
 import JsonLd from "@/components/seo/JsonLd";
 import { GLOSSARY_TERMS } from "@/data/glossary";
@@ -49,13 +49,12 @@ export default function GlossaryPage() {
       {/* Airy White Editorial Masthead */}
       <section className="border-b" style={{ borderColor: "var(--line)" }}>
         <div className="mx-auto max-w-6xl px-4 pb-8 pt-6 md:pt-8">
-          <nav aria-label="breadcrumb" className="text-[14px] text-[var(--muted)]">
-            <Link href="/" className="hover:underline">
-              Trang chủ
-            </Link>
-            <span aria-hidden="true"> › </span>
-            <span style={{ color: "var(--fg)" }}>Từ điển cà phê</span>
-          </nav>
+          <EditorialBreadcrumb
+            items={[
+              { label: "Trang chủ", href: "/" },
+              { label: "Từ điển cà phê", href: "/tu-dien/" },
+            ]}
+          />
 
           <div className="mt-5 max-w-2xl">
             <p className="t-eyebrow">Thuật ngữ chuẩn hóa</p>

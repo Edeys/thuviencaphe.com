@@ -15,7 +15,7 @@ function escapeXml(input: string): string {
 }
 
 export function GET() {
-  const articles = [...getAllArticles()].sort((a, b) =>
+  const articles = getAllArticles().toSorted((a, b) =>
     b.updatedAt.localeCompare(a.updatedAt)
   );
   const lastBuildDate = articles[0]?.updatedAt

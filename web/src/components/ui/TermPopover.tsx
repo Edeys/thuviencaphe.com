@@ -20,6 +20,9 @@ export default function TermPopover({
 
   useLayoutEffect(() => {
     if (!open || !term) return;
+    if (typeof window !== "undefined" && window.CSS?.supports?.("position-area", "block-end")) {
+      return;
+    }
     place();
     const events = new AbortController();
     const options = { passive: true, signal: events.signal };
@@ -42,6 +45,8 @@ export default function TermPopover({
     const right =
       left + (viewport?.width ?? document.documentElement.clientWidth) - 24;
     const bottom = top + (viewport?.height ?? window.innerHeight) - 24;
+    box.style.inset = "auto";
+    box.style.margin = "0";
     box.style.maxWidth = `${right - left}px`;
     box.style.maxHeight = `${bottom - top}px`;
     const x = anchor.left + (anchor.width - box.offsetWidth) / 2;
@@ -60,6 +65,7 @@ export default function TermPopover({
         ref={trigger}
         type="button"
         popoverTarget={panelId}
+        aria-expanded={open}
         className="cursor-pointer text-left text-[var(--accent)] underline decoration-dotted decoration-2 underline-offset-4 hover:text-[var(--accent-hover)]"
       >
         {children ?? term.term}
@@ -71,11 +77,8 @@ export default function TermPopover({
         aria-label={term.term}
         ref={panel}
         onToggle={(event) => setOpen(event.newState === "open")}
-        style={{
-          visibility: open ? "visible" : "hidden",
-          borderColor: "var(--line)",
-        }}
-        className="fixed inset-auto m-0 w-88 overflow-y-auto overscroll-contain rounded-2xl border bg-[var(--card)] p-5 text-left font-sans text-[14px] leading-relaxed font-normal text-[var(--fg)] shadow-[var(--shadow-lg)] [overflow-wrap:anywhere]"
+        style={{ borderColor: "var(--line)" }}
+        className="tvcp-popover fixed w-88 overflow-y-auto overscroll-contain rounded-2xl border bg-[var(--card)] p-5 text-left font-sans text-[14px] leading-relaxed font-normal text-[var(--fg)] shadow-[var(--shadow-lg)] [overflow-wrap:anywhere]"
       >
         <button
           type="button"

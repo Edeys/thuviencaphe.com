@@ -18,28 +18,77 @@ const NAV_ITEMS = [
   { href: "/tac-gia/", label: "Biên tập", match: "/tac-gia" },
 ];
 
+type ThemeChoice = "light" | "dark";
+
+function getSystemScheme(): ThemeChoice {
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
+function readStoredTheme(): ThemeChoice | null {
+  try {
+    const stored = localStorage.getItem("tvcp-theme");
+    return stored === "dark" || stored === "light" ? stored : null;
+  } catch {
+    return null;
+  }
+}
+
+function applyColorScheme(stored: ThemeChoice | null): ThemeChoice {
+  const meta = document.querySelector<HTMLMetaElement>(
+    'meta[name="color-scheme"]'
+  );
+  if (stored) {
+    document.documentElement.dataset.theme = stored;
+    if (meta) meta.content = stored;
+    return stored;
+  }
+  delete document.documentElement.dataset.theme;
+  if (meta) meta.content = "light dark";
+  return getSystemScheme();
+}
+
 export default function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    setDark(document.documentElement.dataset.theme === "dark");
+    const sync = () => {
+      const resolved = applyColorScheme(readStoredTheme());
+      setDark(resolved === "dark");
+    };
+
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === "tvcp-theme" || event.key === null) sync();
+    };
+
+    sync();
+    media.addEventListener("change", sync);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      media.removeEventListener("change", sync);
+      window.removeEventListener("storage", onStorage);
+    };
   }, []);
 
   const toggleTheme = () => {
-    const next = !dark;
-    setDark(next);
-    if (next) {
-      document.documentElement.dataset.theme = "dark";
+    const target: ThemeChoice = dark ? "light" : "dark";
+    const system = getSystemScheme();
+    if (target === system) {
       try {
-        localStorage.setItem("tvcp-theme", "dark");
+        localStorage.removeItem("tvcp-theme");
       } catch {}
+      const resolved = applyColorScheme(null);
+      setDark(resolved === "dark");
     } else {
-      delete document.documentElement.dataset.theme;
       try {
-        localStorage.setItem("tvcp-theme", "light");
+        localStorage.setItem("tvcp-theme", target);
       } catch {}
+      const resolved = applyColorScheme(target);
+      setDark(resolved === "dark");
     }
   };
 
@@ -105,14 +154,7 @@ export default function SiteHeader() {
           <button
             type="button"
             onClick={openSearch}
-            className="hidden cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-[14px] font-semibold text-white transition-colors sm:inline-flex"
-            style={{ background: "var(--cta)" }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = "var(--cta-hover)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = "var(--cta)";
-            }}
+            className="hidden cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[var(--cta)] px-4 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[var(--cta-hover)] sm:inline-flex"
             aria-label="Tìm kiếm bài viết và thuật ngữ"
           >
             <Search className="size-4" />

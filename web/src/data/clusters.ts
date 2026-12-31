@@ -93,6 +93,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     role: "authority",
     primaryKeyword: "lên men cà phê",
 
+    hubSlug: "len-men-ca-phe-ph-brix-nhiet-do",
     minArticlesForSubHub: 6,
   },
   {
@@ -106,6 +107,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     role: "authority",
     primaryKeyword: "phơi sấy bảo quản cà phê",
 
+    hubSlug: "do-am-ca-phe-nhan",
     minArticlesForSubHub: 5,
   },
 
@@ -232,6 +234,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     role: "traffic",
     primaryKeyword: "máy pha cà phê",
 
+    hubSlug: "espresso-la-gi-va-nguyen-ly-chiet-xuat",
     minArticlesForSubHub: 5,
   },
   {
@@ -245,6 +248,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     role: "authority",
     primaryKeyword: "nước pha cà phê",
 
+    hubSlug: "nuoc-pha-ca-phe-tds-do-cung-do-kiem",
     minArticlesForSubHub: 5,
   },
 

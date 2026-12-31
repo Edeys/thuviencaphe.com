@@ -67,6 +67,36 @@ function indexItems(items: ArticleItem[]) {
   }));
 }
 
+let cachedDisplayTransition: boolean | undefined;
+
+function canTransitionDisplay(): boolean {
+  if (cachedDisplayTransition !== undefined) return cachedDisplayTransition;
+  if (
+    typeof window === "undefined" ||
+    !window.CSS?.supports?.("transition-behavior", "allow-discrete") ||
+    !document.body
+  ) {
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText =
+    "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  void getComputedStyle(probe).display;
+  probe.style.display = "none";
+  cachedDisplayTransition = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return cachedDisplayTransition;
+}
+
+function supportsTopLayerExit(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    Boolean(window.CSS?.supports?.("overlay", "auto")) &&
+    canTransitionDisplay()
+  );
+}
+
 export default function CommandSearch({ articles }: { articles: ArticleItem[] }) {
   const listId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -88,10 +118,33 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
   }, [all, query]);
   const active = Math.min(selected, Math.max(0, results.length - 1));
 
+  async function closeDialog(immediate = false) {
+    const el = dialog.current;
+    if (!el || !el.open) return;
+    if (immediate || supportsTopLayerExit()) {
+      el.removeAttribute("data-closing");
+      el.close();
+      return;
+    }
+    if (el.hasAttribute("data-closing")) return;
+    el.setAttribute("data-closing", "");
+    const animations = el.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((resolve) => setTimeout(resolve, 400)),
+      ]);
+    }
+    if (!el.hasAttribute("data-closing")) return;
+    el.removeAttribute("data-closing");
+    if (el.open) el.close();
+  }
+
   useEffect(() => {
     function open() {
       const el = dialog.current;
       if (el && !el.open) {
+        el.removeAttribute("data-closing");
         setQuery("");
         setSelected(0);
         el.showModal();
@@ -101,7 +154,7 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
     function onKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        if (dialog.current?.open) dialog.current.close();
+        if (dialog.current?.open) void closeDialog();
         else open();
       }
       if (
@@ -118,11 +171,20 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
         open();
       }
     }
+    const el = dialog.current;
+    function onCancel(event: Event) {
+      if (!supportsTopLayerExit()) {
+        event.preventDefault();
+        void closeDialog();
+      }
+    }
     window.addEventListener("tvcp-open-search", open);
     window.addEventListener("keydown", onKeyDown);
+    el?.addEventListener("cancel", onCancel);
     return () => {
       window.removeEventListener("tvcp-open-search", open);
       window.removeEventListener("keydown", onKeyDown);
+      el?.removeEventListener("cancel", onCancel);
     };
   }, []);
 
@@ -140,18 +202,36 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
       setSelected((active + step + results.length) % results.length);
     } else if (event.key === "Enter") {
       event.preventDefault();
+      if (event.nativeEvent.isComposing || event.keyCode === 229) return;
       document.getElementById(`${listId}-${active}`)?.click();
     }
+  }
+
+  function onBackdropClick(event: React.MouseEvent<HTMLDialogElement>) {
+    if (
+      typeof HTMLDialogElement !== "undefined" &&
+      "closedBy" in HTMLDialogElement.prototype
+    ) {
+      return;
+    }
+    const el = dialog.current;
+    if (!el || event.target !== el) return;
+    const rect = el.getBoundingClientRect();
+    const isDialogContent =
+      rect.top <= event.clientY &&
+      event.clientY <= rect.top + rect.height &&
+      rect.left <= event.clientX &&
+      event.clientX <= rect.left + rect.width;
+    if (!isDialogContent) void closeDialog();
   }
 
   return (
     <dialog
       ref={dialog}
+      {...({ closedby: "any" } as Record<string, string>)}
       aria-label="Tìm kiếm trong Thư Viện Cà Phê"
-      onClick={(event) => {
-        if (event.target === event.currentTarget) dialog.current?.close();
-      }}
-      className="fixed inset-x-4 top-[10dvh] bottom-auto mx-auto w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-2xl border bg-[var(--card)] p-0 text-[var(--fg)] shadow-[var(--shadow-lg)] backdrop:bg-black/45"
+      onClick={onBackdropClick}
+      className="tvcp-dialog fixed inset-x-4 top-[10dvh] bottom-auto mx-auto w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-2xl border bg-[var(--card)] p-0 text-[var(--fg)] shadow-[var(--shadow-lg)]"
       style={{ borderColor: "var(--line)" }}
     >
       <div className="flex max-h-[76dvh] flex-col">
@@ -182,7 +262,7 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
           <button
             type="button"
             aria-label="Đóng tìm kiếm"
-            onClick={() => dialog.current?.close()}
+            onClick={() => void closeDialog()}
             className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-[var(--surface)]"
           >
             <X className="size-4" />
@@ -206,7 +286,7 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
                   role="option"
                   aria-selected={i === active}
                   onMouseMove={() => setSelected(i)}
-                  onClick={() => dialog.current?.close()}
+                  onClick={() => void closeDialog(true)}
                   className="flex items-start gap-3.5 px-4 py-3.5 aria-selected:bg-[var(--surface)] sm:px-5"
                   style={{ borderColor: "var(--line)" }}
                 >

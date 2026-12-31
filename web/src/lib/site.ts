@@ -6,6 +6,7 @@ export const SITE_DESCRIPTION =
 export const DEFAULT_OG_IMAGE = "/og-default.jpg";
 export const SITE_LOGO_URL = "/logo.png";
 export const SITE_CONTACT_EMAIL = "bientap@thuviencaphe.com";
+export const GA_MEASUREMENT_ID = "G-08HQRHM264";
 
 /**
  * Single boolean switch keeping staging safe (noindex, nofollow + Disallow: /)

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type BrewPresetKey =
   | "phin-don"
@@ -151,6 +151,29 @@ const fmt = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format;
 
 export default function CoffeeCalculator() {
   const [tab, setTab] = useState<"brew" | "farm">("brew");
+  const brewTabRef = useRef<HTMLButtonElement>(null);
+  const farmTabRef = useRef<HTMLButtonElement>(null);
+
+  const onTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (
+      event.key === "ArrowRight" ||
+      event.key === "ArrowLeft" ||
+      event.key === "Home" ||
+      event.key === "End"
+    ) {
+      event.preventDefault();
+      const nextTab =
+        event.key === "Home"
+          ? "brew"
+          : event.key === "End"
+            ? "farm"
+            : tab === "brew"
+              ? "farm"
+              : "brew";
+      setTab(nextTab);
+      (nextTab === "brew" ? brewTabRef : farmTabRef).current?.focus();
+    }
+  };
 
   // Brew state
   const [presetKey, setPresetKey] = useState<BrewPresetKey>("phin-don");
@@ -199,15 +222,21 @@ export default function CoffeeCalculator() {
       {/* Mode Switch Tabs — Hairline Editorial */}
       <div
         role="tablist"
+        {...({ focusgroup: "tablist nomemory" } as Record<string, string>)}
         aria-label="Chọn loại công cụ tính"
         className="flex flex-wrap gap-2 border-b pb-5"
         style={{ borderColor: "var(--line)" }}
       >
         <button
+          ref={brewTabRef}
+          id="tab-brew"
           type="button"
           role="tab"
+          tabIndex={tab === "brew" ? 0 : -1}
           aria-selected={tab === "brew"}
+          {...(tab === "brew" ? ({ focusgroupstart: "" } as Record<string, string>) : {})}
           onClick={() => setTab("brew")}
+          onKeyDown={onTabKeyDown}
           className="cursor-pointer rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors"
           style={
             tab === "brew"
@@ -226,10 +255,15 @@ export default function CoffeeCalculator() {
           1. Tỷ lệ pha
         </button>
         <button
+          ref={farmTabRef}
+          id="tab-farm"
           type="button"
           role="tab"
+          tabIndex={tab === "farm" ? 0 : -1}
           aria-selected={tab === "farm"}
+          {...(tab === "farm" ? ({ focusgroupstart: "" } as Record<string, string>) : {})}
           onClick={() => setTab("farm")}
+          onKeyDown={onTabKeyDown}
           className="cursor-pointer rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors"
           style={
             tab === "farm"
@@ -250,7 +284,11 @@ export default function CoffeeCalculator() {
       </div>
 
       {tab === "brew" ? (
-        <div className="mt-8 grid gap-10 lg:grid-cols-12">
+        <div
+          role="tabpanel"
+          aria-labelledby="tab-brew"
+          className="mt-8 grid gap-10 lg:grid-cols-12"
+        >
           {/* Inputs */}
           <div className="space-y-6 lg:col-span-6">
             <div>
@@ -318,14 +356,16 @@ export default function CoffeeCalculator() {
                   />
                   <input
                     type="number"
+                    inputMode="decimal"
                     min={5}
                     max={2000}
                     step={0.1}
                     aria-invalid={!doseValid}
+                    aria-describedby={!doseValid ? "brew-dose-error" : undefined}
                     value={dose}
                     aria-label="Nhập số gram bột cà phê"
                     onChange={(e) => setDose(e.target.value)}
-                    className="w-24 shrink-0 rounded-lg border bg-[var(--card)] px-3 py-1.5 text-right font-mono text-[14px] text-[var(--fg)]"
+                    className="tvcp-input w-24 shrink-0 rounded-lg border bg-[var(--card)] px-3 py-1.5 text-right font-mono text-[14px] text-[var(--fg)]"
                     style={{ borderColor: "var(--line)" }}
                   />
                 </div>
@@ -366,7 +406,14 @@ export default function CoffeeCalculator() {
           </div>
 
           {!doseValid ? (
-            <p role="alert" className="lg:col-span-6">Nhập từ 5 đến 2.000 g bột, tối đa một chữ số thập phân.</p>
+            <p
+              id="brew-dose-error"
+              role="alert"
+              aria-live="polite"
+              className="rounded-xl border border-[var(--accent)] bg-[var(--accent-bg)] p-5 text-[14.5px] font-medium text-[var(--fg)] lg:col-span-6"
+            >
+              Nhập từ 5 đến 2.000 g bột, tối đa một chữ số thập phân.
+            </p>
           ) : (
             <div
               className="rounded-r-xl border-l-[3px] p-6 lg:col-span-6"
@@ -463,7 +510,11 @@ export default function CoffeeCalculator() {
           )}
         </div>
       ) : (
-        <div className="mt-8 grid gap-10 lg:grid-cols-12">
+        <div
+          role="tabpanel"
+          aria-labelledby="tab-farm"
+          className="mt-8 grid gap-10 lg:grid-cols-12"
+        >
           {/* Farm Inputs */}
           <div className="space-y-6 lg:col-span-6">
             <div>
@@ -531,13 +582,15 @@ export default function CoffeeCalculator() {
                   />
                   <input
                     type="number"
+                    inputMode="numeric"
                     min={10}
                     max={100000}
                     value={freshKg}
                     aria-invalid={!freshValid}
+                    aria-describedby={!freshValid ? "fresh-kg-error" : undefined}
                     aria-label="Nhập số kg quả cà phê tươi"
                     onChange={(e) => setFreshKg(e.target.value)}
-                    className="w-28 shrink-0 rounded-lg border bg-[var(--card)] px-3 py-1.5 text-right font-mono text-[14px] text-[var(--fg)]"
+                    className="tvcp-input w-28 shrink-0 rounded-lg border bg-[var(--card)] px-3 py-1.5 text-right font-mono text-[14px] text-[var(--fg)]"
                     style={{ borderColor: "var(--line)" }}
                   />
                 </div>
@@ -577,7 +630,14 @@ export default function CoffeeCalculator() {
           </div>
 
           {!freshValid ? (
-            <p role="alert" className="lg:col-span-6">Nhập số kg nguyên từ 10 đến 100.000.</p>
+            <p
+              id="fresh-kg-error"
+              role="alert"
+              aria-live="polite"
+              className="rounded-xl border border-[var(--accent)] bg-[var(--accent-bg)] p-5 text-[14.5px] font-medium text-[var(--fg)] lg:col-span-6"
+            >
+              Nhập số kg nguyên từ 10 đến 100.000.
+            </p>
           ) : (
             <div
               className="rounded-r-xl border-l-[3px] p-6 lg:col-span-6"
