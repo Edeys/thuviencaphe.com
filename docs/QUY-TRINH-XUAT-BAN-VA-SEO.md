@@ -1,6 +1,7 @@
 # QUY TRÌNH XUẤT BẢN, SEO & KIỂM ĐỊNH (`THUVIENCAPHE.COM`)
 
-> Quy trình thao tác chuẩn (SOP) dành cho biên tập viên và AI agent khi thêm nội dung mới, đồng bộ dữ liệu AI Search và triển khai Go-Live.
+> Quy trình thao tác chuẩn (SOP) dành cho biên tập viên và AI agent khi thêm nội dung mới, đồng bộ dữ liệu AI Search và triển khai Go-Live.  
+> Xem thêm kiến trúc 3 lớp & lộ trình nội dung tại: [KIEN-TRUC-DANH-MUC-VA-CHIEN-LUOC-SEO.md](seo/KIEN-TRUC-DANH-MUC-VA-CHIEN-LUOC-SEO.md), [LO-TRINH-50-BAI-DOT-1.csv](seo/LO-TRINH-50-BAI-DOT-1.csv), [CONTENT-BRIEF-TEMPLATE.md](seo/CONTENT-BRIEF-TEMPLATE.md) và [CHECKLIST-DAU-VAO-CHU-WEB.md](seo/CHECKLIST-DAU-VAO-CHU-WEB.md).
 
 ---
 
@@ -48,10 +49,19 @@
 ```yaml
 ---
 title: "Tiêu đề chính xác, tự nhiên theo truy vấn Việt Nam"
+seoTitle: "Tiêu đề SEO ≤ 40 ký tự (cộng suffix ≤ 58)"
 kicker: "CHUYÊN KHẢO"
 category: "Tên chuyên mục ngắn"
 pillarSlug: "so-che-va-len-men"
 stage: "02"
+clusterId: "so-che-natural-honey-washed"
+primaryTopic: "D04.01"
+primaryKeyword: "từ khóa chính duy nhất của bài"
+searchIntent: "informational"
+articleRole: "spoke"
+level: "basic"
+species: ["robusta"]
+methods: ["natural", "honey", "washed"]
 excerpt: "Tóm tắt 1–2 câu hấp dẫn dùng cho thẻ bài viết và meta description (120–160 ký tự)."
 quickAnswer: "Đoạn trả lời trực diện 45–60 từ giải quyết ngay câu hỏi chính của người đọc và tối ưu trích dẫn AI Overviews."
 date: "2026-12-30"

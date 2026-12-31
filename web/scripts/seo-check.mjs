@@ -5,6 +5,7 @@ import matter from "gray-matter";
 const WEB_ROOT = path.resolve(import.meta.dirname, "..");
 const OUT_DIR = path.join(WEB_ROOT, "out");
 const ARTICLES_DIR = path.join(WEB_ROOT, "src", "content", "articles");
+const CLUSTERS_FILE = path.join(WEB_ROOT, "src", "data", "clusters.ts");
 const SITE_URL = "https://thuviencaphe.com";
 const PROD_MODE = process.argv.includes("--production");
 
@@ -26,6 +27,31 @@ function decodeHtml(str) {
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&nbsp;/g, " ");
+}
+
+function normalizeKeyword(str) {
+  return String(str)
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function parseClustersRegistry() {
+  const map = new Map();
+  if (!fs.existsSync(CLUSTERS_FILE)) return map;
+  const src = fs.readFileSync(CLUSTERS_FILE, "utf8");
+  const blockRe =
+    /id:\s*"([^"]+)"[\s\S]*?pillarSlug:\s*"([^"]+)"[\s\S]*?stage:\s*"(\d{2})"/g;
+  let m;
+  while ((m = blockRe.exec(src)) !== null) {
+    map.set(m[1], { id: m[1], pillarSlug: m[2], stage: m[3] });
+  }
+  return map;
 }
 
 function walkHtmlFiles(dir, base = dir) {
@@ -193,10 +219,12 @@ if (fs.existsSync(rssPath)) {
   if (itemCount === 0) fail("out/rss.xml contains 0 <item> entries.");
 }
 
-// 5. Audit every HTML page in out/
+// 5. Audit every HTML page in out/ + track inbound links (orphan detection)
 const htmlFiles = walkHtmlFiles(OUT_DIR);
 const seenTitles = new Map();
 const seenDescs = new Map();
+const inboundCounts = new Map();
+const publicRoutes = [];
 
 for (const { full, rel } of htmlFiles) {
   const route = relHtmlToRoute(rel);
@@ -212,6 +240,7 @@ for (const { full, rel } of htmlFiles) {
     continue;
   }
 
+  if (!isNotFound) publicRoutes.push(route);
   const html = fs.readFileSync(full, "utf8");
 
   // Title check
@@ -290,7 +319,8 @@ for (const { full, rel } of htmlFiles) {
   }
 
   // Preload spam check (<= 2 image preloads per page)
-  const imagePreloads = html.match(/<link\s+[^>]*rel=["']preload["'][^>]*as=["']image["'][^>]*>/gi) ?? [];
+  const imagePreloads =
+    html.match(/<link\s+[^>]*rel=["']preload["'][^>]*as=["']image["'][^>]*>/gi) ?? [];
   if (imagePreloads.length > 2) {
     fail(
       `[${route}] Too many preloaded images (${imagePreloads.length}) — below-fold <img> tags should use loading="lazy".`
@@ -328,19 +358,37 @@ for (const { full, rel } of htmlFiles) {
     }
   });
 
-  // Internal link integrity check
+  // Internal link integrity & inbound link graph
   const hrefs = [...html.matchAll(/href=["'](\/[^"']*)["']/gi)].map((m) => m[1]);
+  const seenOut = new Set();
   for (const href of hrefs) {
     if (href.startsWith("//") || href.startsWith("/_next/")) continue;
     if (!targetExistsInOut(href)) {
       fail(`[${route}] Broken internal link: ${href}`);
     }
+    const cleanTarget = href.split("#")[0].split("?")[0];
+    if (cleanTarget && cleanTarget !== route && !seenOut.has(cleanTarget)) {
+      seenOut.add(cleanTarget);
+      inboundCounts.set(cleanTarget, (inboundCounts.get(cleanTarget) ?? 0) + 1);
+    }
   }
 }
 
-// 6. Audit MDX source quality (internal links, word count, coverAlt)
+// 5b. Orphan page guard (every non-home public page must have >= 1 inbound link)
+for (const route of publicRoutes) {
+  if (route === "/") continue;
+  const count = inboundCounts.get(route) ?? 0;
+  if (count === 0) {
+    fail(`[${route}] Orphan page detected: 0 internal links point to this URL.`);
+  }
+}
+
+// 6. Audit MDX source quality, Taxonomy mapping & Anti-Cannibalization
+const clustersMap = parseClustersRegistry();
+const seenKeywords = new Map();
+
 if (fs.existsSync(ARTICLES_DIR)) {
-  const mdxFiles = fs.readdirSync(ARTICLES_DIR).filter((f) => f.endsWith(".mdx"));
+  const mdxFiles = fs.readdirSync(ARTICLES_DIR).filter((f) => f.endsWith(".mdx")).sort();
   for (const file of mdxFiles) {
     const raw = fs.readFileSync(path.join(ARTICLES_DIR, file), "utf8");
     const { data, content } = matter(raw);
@@ -361,6 +409,39 @@ if (fs.existsSync(ARTICLES_DIR)) {
         `[MDX ${file}] Needs at least 2 contextual internal links in body (found ${internalMdLinks.length}).`
       );
     }
+
+    // Cluster & D0X Taxonomy integrity
+    if (!data.clusterId) {
+      fail(`[MDX ${file}] Missing clusterId (must map to one of 18 clusters in src/data/clusters.ts).`);
+    } else {
+      const cluster = clustersMap.get(String(data.clusterId));
+      if (!cluster) {
+        fail(`[MDX ${file}] Unknown clusterId "${data.clusterId}" (not in src/data/clusters.ts).`);
+      } else if (cluster.pillarSlug !== String(data.pillarSlug)) {
+        fail(
+          `[MDX ${file}] clusterId "${data.clusterId}" belongs to pillar "${cluster.pillarSlug}", not "${data.pillarSlug}".`
+        );
+      }
+    }
+
+    if (data.primaryTopic && !/^D(0[1-9]|10)\.\d{2}$/.test(String(data.primaryTopic))) {
+      fail(`[MDX ${file}] Invalid primaryTopic "${data.primaryTopic}" (expected D01.01–D10.99).`);
+    }
+
+    // Anti-cannibalization guard: primaryKeyword must be unique across all articles
+    if (!data.primaryKeyword || String(data.primaryKeyword).trim().length < 3) {
+      fail(`[MDX ${file}] Missing primaryKeyword (required for anti-cannibalization tracking).`);
+    } else {
+      const normKw = normalizeKeyword(data.primaryKeyword);
+      if (seenKeywords.has(normKw)) {
+        fail(
+          `[MDX ${file}] Keyword cannibalization! primaryKeyword "${data.primaryKeyword}" duplicates ${seenKeywords.get(normKw)}.`
+        );
+      } else {
+        seenKeywords.set(normKw, file);
+      }
+    }
+
     if (words < 1500) {
       warn(
         `[MDX ${file}] Pilot depth (${words} words < 1,500 target for pillar articles before Go-Live).`
@@ -370,7 +451,9 @@ if (fs.existsSync(ARTICLES_DIR)) {
 }
 
 // Print report
-console.log(`Checked ${htmlFiles.length} built HTML pages & ${sitemapUrls.size} sitemap URLs.`);
+console.log(
+  `Checked ${htmlFiles.length} built HTML pages, ${sitemapUrls.size} sitemap URLs & ${seenKeywords.size} canonical keywords (${clustersMap.size} clusters).`
+);
 if (warnings.length > 0) {
   console.log(`\nWARNINGS (${warnings.length}):`);
   for (const w of warnings) console.log(`  [WARN] ${w}`);
