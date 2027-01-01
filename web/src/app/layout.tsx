@@ -5,7 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import CommandSearch from "@/components/ui/CommandSearch";
 import JsonLd from "@/components/seo/JsonLd";
-import { getAllArticles } from "@/lib/articles";
+import { getArticleSearchItems } from "@/lib/articles";
 import {
   buildOrganizationSchema,
   buildWebsiteSchema,
@@ -101,13 +101,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const articles = getAllArticles().map((a) => ({
-    slug: a.slug,
-    title: a.title,
-    category: a.category,
-    excerpt: a.excerpt,
-    stage: a.stage,
-  }));
+  const articles = getArticleSearchItems();
 
   const orgSchema = buildOrganizationSchema();
   const websiteSchema = buildWebsiteSchema();

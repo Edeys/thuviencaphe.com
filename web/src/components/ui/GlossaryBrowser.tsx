@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, RotateCcw, Search, X } from "lucide-react";
 import { GLOSSARY_TERMS, type GlossaryTerm } from "@/data/glossary";
 
 const CATEGORIES = [
@@ -32,6 +32,8 @@ export default function GlossaryBrowser() {
     if (initial) setQuery(initial);
   }, []);
 
+  const hasFilter = query.trim() !== "" || cat !== "Tất cả";
+
   const filtered = useMemo<GlossaryTerm[]>(() => {
     const q = norm(query.trim());
     return GLOSSARY_TERMS.filter((item) => {
@@ -43,30 +45,54 @@ export default function GlossaryBrowser() {
     });
   }, [query, cat]);
 
+  const resetFilters = () => {
+    setQuery("");
+    setCat("Tất cả");
+  };
+
   return (
     <div>
-      {/* Clean Hairline Filter Strip */}
+      {/* Minimalist Hairline Filter Strip */}
       <div
-        className="flex flex-col gap-4 border-b pb-6"
+        className="flex flex-col gap-4 border-b pb-5"
         style={{ borderColor: "var(--line)" }}
       >
-        <div
-          className="flex max-w-xl items-center gap-3 rounded-full border px-4 py-2.5"
-          style={{ background: "var(--surface)", borderColor: "var(--line)" }}
-        >
-          <Search className="size-4 shrink-0 text-[var(--muted)]" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Lọc thuật ngữ (ví dụ: Maillard, Fine Robusta, pH, Brix)…"
-            aria-label="Lọc thuật ngữ trong từ điển"
-            className="min-w-0 flex-1 bg-transparent text-[15px] text-[var(--fg)] outline-none placeholder:text-[var(--muted)]"
-          />
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div
+            className="flex w-full items-center gap-2.5 rounded-lg border px-3.5 py-2.5 transition-colors focus-within:border-[var(--fg)] md:max-w-lg"
+            style={{ background: "var(--surface)", borderColor: "var(--line)" }}
+          >
+            <Search
+              className="size-4 shrink-0 text-[var(--muted)]"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Lọc thuật ngữ (ví dụ: Maillard, Fine Robusta, pH, Brix)…"
+              aria-label="Lọc thuật ngữ trong từ điển"
+              className="min-w-0 flex-1 bg-transparent text-[14.5px] text-[var(--fg)] outline-none placeholder:text-[var(--muted)]"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Xóa từ khóa tìm kiếm"
+                className="cursor-pointer rounded p-0.5 text-[var(--muted)] transition-colors hover:text-[var(--fg)]"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+
+          <p className="t-meta tabular-nums" aria-live="polite">
+            Hiển thị {filtered.length} / {GLOSSARY_TERMS.length} mục
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             {CATEGORIES.map((c) => {
               const active = cat === c;
               return (
@@ -74,7 +100,8 @@ export default function GlossaryBrowser() {
                   key={c}
                   type="button"
                   onClick={() => setCat(c)}
-                  className="cursor-pointer rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors"
+                  aria-pressed={active}
+                  className="cursor-pointer rounded-full border px-3.5 py-1 text-[13px] font-medium transition-colors hover:border-[var(--fg)]"
                   style={
                     active
                       ? {
@@ -94,13 +121,21 @@ export default function GlossaryBrowser() {
               );
             })}
           </div>
-          <p className="t-meta tabular-nums">
-            Hiển thị {filtered.length} / {GLOSSARY_TERMS.length} mục
-          </p>
+
+          {hasFilter && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex cursor-pointer items-center gap-1 text-[12.5px] font-semibold text-[var(--accent)] hover:underline"
+            >
+              <RotateCcw className="size-3.5" aria-hidden="true" />
+              Đặt lại bộ lọc
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Hairline Editorial Term Rows */}
+      {/* Hairline Editorial Term Rows (12-col: 4 / 6 / 2) */}
       <div className="divide-y" style={{ borderColor: "var(--line)" }}>
         {filtered.map((item) => (
           <article
@@ -111,17 +146,29 @@ export default function GlossaryBrowser() {
           >
             <div className="grid gap-4 md:grid-cols-12 md:items-start">
               <div className="md:col-span-4">
-                <span className="t-eyebrow">{item.category}</span>
-                <h2 className="mt-1 font-display text-[18px] font-semibold text-[var(--fg)] md:text-[20px]">
+                <span
+                  className="font-heading text-[11.5px] font-semibold uppercase tracking-[0.14em]"
+                  style={{ color: "var(--forest-ink)" }}
+                >
+                  {item.category}
+                </span>
+                <h2 className="mt-1 font-display text-[18px] font-semibold leading-snug text-[var(--fg)] md:text-[20px]">
                   {item.term}
                 </h2>
                 <p className="t-meta mt-0.5">{item.en}</p>
                 {item.formula && (
-                  <p className="mt-2 inline-block rounded bg-[var(--surface)] px-2 py-0.5 font-mono text-[13px] text-[var(--fg)]">
+                  <p
+                    className="mt-2 inline-block rounded border px-2 py-0.5 font-mono text-[12.5px] text-[var(--fg)] tabular-nums"
+                    style={{
+                      background: "var(--surface)",
+                      borderColor: "var(--line)",
+                    }}
+                  >
                     {item.formula}
                   </p>
                 )}
               </div>
+
               <div className="md:col-span-6">
                 <p className="text-[15.5px] font-medium leading-relaxed text-[var(--fg)]">
                   {item.short}
@@ -130,14 +177,15 @@ export default function GlossaryBrowser() {
                   {item.detail}
                 </p>
               </div>
+
               <div className="flex items-start md:col-span-2 md:justify-end">
                 {item.articleSlug && (
                   <Link
                     href={`/bai-viet/${item.articleSlug}/`}
                     className="inline-flex items-center gap-1 whitespace-nowrap text-[13.5px] font-semibold text-[var(--accent)] hover:underline"
                   >
-                    Bài gốc
-                    <ArrowUpRight className="size-3.5" />
+                    Chuyên khảo gốc
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </Link>
                 )}
               </div>
@@ -146,9 +194,20 @@ export default function GlossaryBrowser() {
         ))}
 
         {filtered.length === 0 && (
-          <p className="py-14 text-center text-[15px] text-[var(--muted)]">
-            Không tìm thấy thuật ngữ phù hợp với “{query}”.
-          </p>
+          <div className="py-14 text-center">
+            <p className="text-[15px] text-[var(--muted)]">
+              Không tìm thấy thuật ngữ phù hợp với “{query}”.
+            </p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-1.5 text-[13px] font-semibold transition-colors hover:bg-[var(--surface)]"
+              style={{ borderColor: "var(--fg)", color: "var(--fg)" }}
+            >
+              <RotateCcw className="size-3.5" aria-hidden="true" />
+              Hiện toàn bộ {GLOSSARY_TERMS.length} thuật ngữ
+            </button>
+          </div>
         )}
       </div>
     </div>

@@ -16,6 +16,13 @@ export interface StageStep {
   shortName: string;
 }
 
+export interface RelatedRailItem {
+  slug: string;
+  title: string;
+  readTime: string;
+  reason: string;
+}
+
 export function ReadingProgressBar() {
   const fillRef = useRef<HTMLDivElement>(null);
 
@@ -64,10 +71,16 @@ export function EditorialSidebarTOC({
   headings,
   currentStage,
   stages,
+  relatedItems,
+  clusterName,
+  glossaryCount,
 }: {
   headings: TocHeading[];
   currentStage: string;
   stages: StageStep[];
+  relatedItems?: RelatedRailItem[];
+  clusterName?: string;
+  glossaryCount?: number;
 }) {
   const h2s = headings.filter((h) => h.level === 2);
   const [active, setActive] = useState(h2s[0]?.id ?? "");
@@ -124,12 +137,15 @@ export function EditorialSidebarTOC({
     };
   }, [headings]);
 
+  const topRelated = relatedItems?.slice(0, 3) ?? [];
+
   return (
     <aside
-      aria-label="Mục lục & vị trí chuỗi giá trị"
-      className="sticky top-24 space-y-7 border-l pl-6"
+      aria-label="Mục lục & mạch bài liên quan"
+      className="sticky top-20 max-h-[calc(100dvh-6rem)] space-y-5 overflow-y-auto border-l pl-6 pr-1"
       style={{ borderColor: "var(--line)" }}
     >
+      {/* Block 1: Live section TOC */}
       <div>
         <div className="flex items-baseline justify-between gap-2">
           <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
@@ -143,7 +159,7 @@ export function EditorialSidebarTOC({
           </span>
         </div>
 
-        <nav className="tvcp-toc-nav mt-3.5 space-y-2" aria-label="Các mục chính">
+        <nav className="tvcp-toc-nav mt-2.5 space-y-1.5" aria-label="Các mục chính">
           {h2s.map((item) => {
             const isCurrent = active === item.id;
             return (
@@ -151,7 +167,7 @@ export function EditorialSidebarTOC({
                 key={item.id}
                 href={`#${item.id}`}
                 aria-current={isCurrent ? "location" : undefined}
-                className="tvcp-toc-link block py-0.5 pl-3 text-[13.5px] leading-[1.48] transition-colors hover:text-[var(--fg)]"
+                className="tvcp-toc-link block py-0.5 pl-3 text-[13px] leading-[1.42] transition-colors hover:text-[var(--fg)]"
               >
                 {item.text}
               </a>
@@ -160,34 +176,78 @@ export function EditorialSidebarTOC({
         </nav>
       </div>
 
-      <div className="border-t pt-5" style={{ borderColor: "var(--line)" }}>
+      {/* Block 2: Live next reads */}
+      {topRelated.length > 0 && (
+        <div className="border-t pt-4" style={{ borderColor: "var(--line)" }}>
+          <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+            Đọc tiếp cùng mạch
+          </p>
+          {clusterName && (
+            <p className="mt-1 line-clamp-1 text-[11.5px] text-[var(--muted)]">
+              {clusterName}
+            </p>
+          )}
+
+          <ul className="mt-2.5 space-y-3">
+            {topRelated.map((item) => (
+              <li key={item.slug}>
+                <Link
+                  href={`/bai-viet/${item.slug}/`}
+                  className="group block"
+                >
+                  <span
+                    className="block truncate text-[11px] font-medium leading-tight"
+                    style={{ color: "var(--forest-ink)" }}
+                  >
+                    {item.reason}
+                  </span>
+                  <span className="mt-0.5 line-clamp-2 block text-[13px] font-medium leading-[1.36] text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+                    {item.title}
+                  </span>
+                  <span className="mt-0.5 block text-[11.5px] text-[var(--muted)]">
+                    {item.readTime}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Block 3: Compact 01–06 stage pills + glossary link */}
+      <div className="border-t pt-4" style={{ borderColor: "var(--line)" }}>
         <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-          Vị trí trong chuỗi giá trị
+          Chuỗi giá trị 01–06
         </p>
-        <ol className="mt-3 space-y-1.5">
+        <ol
+          className="mt-2.5 flex flex-wrap items-center gap-1.5"
+          aria-label="Chuyển nhanh 6 chặng"
+        >
           {stages.map((s) => {
             const isHere = s.stage === currentStage;
             return (
               <li key={s.slug}>
                 <Link
                   href={`/chuyen-muc/${s.slug}/`}
-                  className="flex items-center gap-2.5 py-0.5 text-[13px] transition-colors hover:text-[var(--accent)]"
-                  style={{
-                    color: isHere ? "var(--fg)" : "var(--muted)",
-                    fontWeight: isHere ? 600 : 400,
-                  }}
+                  title={`Chặng ${s.stage}: ${s.shortName}`}
+                  aria-label={`Chặng ${s.stage}: ${s.shortName}`}
+                  aria-current={isHere ? "page" : undefined}
+                  className="inline-flex size-7 items-center justify-center rounded-full border text-[11px] font-semibold tabular-nums transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  style={
+                    isHere
+                      ? {
+                          background: "var(--forest)",
+                          borderColor: "var(--forest)",
+                          color: "#ffffff",
+                        }
+                      : {
+                          background: "var(--surface)",
+                          borderColor: "var(--line)",
+                          color: "var(--muted)",
+                        }
+                  }
                 >
-                  <span
-                    className="inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums"
-                    style={
-                      isHere
-                        ? { background: "var(--forest)", color: "#fff" }
-                        : { background: "var(--surface)", color: "var(--muted)" }
-                    }
-                  >
-                    {s.stage}
-                  </span>
-                  <span className="truncate">{s.shortName}</span>
+                  {s.stage}
                 </Link>
               </li>
             );
@@ -195,9 +255,9 @@ export function EditorialSidebarTOC({
         </ol>
         <Link
           href="/tu-dien/"
-          className="mt-4 inline-block text-[13px] font-semibold text-[var(--accent)] hover:underline"
+          className="mt-3 inline-block text-[12.5px] font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline"
         >
-          Tra cứu từ điển (16 mục) →
+          Tra cứu từ điển ({glossaryCount ?? 27} mục) →
         </Link>
       </div>
     </aside>

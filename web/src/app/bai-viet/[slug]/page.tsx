@@ -4,14 +4,18 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import rehypeExternalLinks from "rehype-external-links";
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import {
   getAdjacentArticles,
   getAllArticles,
   getArticleBySlug,
-  getRelatedArticles,
+  getClusterReadingPath,
+  getRelatedArticlesDetailed,
+  READING_LEVEL_LABELS,
   slugifyHeading,
 } from "@/lib/articles";
+import { getClusterById } from "@/data/clusters";
+import { GLOSSARY_TERMS } from "@/data/glossary";
 import { PILLARS, getPillarBySlug } from "@/data/pillars";
 import { resolveAuthor } from "@/data/authors";
 import {
@@ -21,6 +25,7 @@ import {
 import TermPopover from "@/components/ui/TermPopover";
 import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import EditorialBreadcrumb from "@/components/EditorialBreadcrumb";
+import RelatedDiscovery from "@/components/ui/RelatedDiscovery";
 import {
   CompactMobileTOC,
   EditorialSidebarTOC,
@@ -107,13 +112,24 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   const pillar = getPillarBySlug(article.pillarSlug);
+  const cluster = getClusterById(article.clusterId);
+  const clusterPath = getClusterReadingPath(article);
   const authorProfile = resolveAuthor(article.authorId, article.author);
   const { prev, next } = getAdjacentArticles(article.slug);
-  const related = getRelatedArticles(article, 3);
+  const relatedDetailed = getRelatedArticlesDetailed(article, 4);
+  const levelLabel = article.level
+    ? READING_LEVEL_LABELS[article.level]
+    : undefined;
   const stages = PILLARS.map((p) => ({
     stage: p.stage,
     slug: p.slug,
     shortName: p.shortName,
+  }));
+  const railRelated = relatedDetailed.slice(0, 3).map((item) => ({
+    slug: item.article.slug,
+    title: item.article.title,
+    readTime: item.article.readTime,
+    reason: item.reason,
   }));
   const path = `/bai-viet/${article.slug}/`;
 
@@ -140,28 +156,38 @@ export default async function ArticlePage({
       <JsonLd data={breadcrumbSchema} />
       {faqSchema && <JsonLd data={faqSchema} />}
 
-      {/* Clean breadcrumb */}
-      <EditorialBreadcrumb
-        currentIsLast={false}
-        items={[
-          { label: "Trang chủ", href: "/" },
-          { label: "Kiến thức", href: "/kien-thuc/" },
-          ...(pillar
-            ? [
-                {
-                  label: `Chặng ${pillar.stage}: ${pillar.name}`,
-                  href: `/chuyen-muc/${pillar.slug}/`,
-                },
-              ]
-            : []),
-        ]}
-      />
+      {/* Clean breadcrumb + quiet stage/level micro-meta */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <EditorialBreadcrumb
+          currentIsLast={false}
+          items={[
+            { label: "Trang chủ", href: "/" },
+            { label: "Kiến thức", href: "/kien-thuc/" },
+            ...(pillar
+              ? [
+                  {
+                    label: `Chặng ${pillar.stage}: ${pillar.name}`,
+                    href: `/chuyen-muc/${pillar.slug}/`,
+                  },
+                ]
+              : []),
+          ]}
+        />
+        {levelLabel && (
+          <span
+            className="hidden text-[12px] font-medium tabular-nums sm:inline"
+            style={{ color: "var(--muted)" }}
+          >
+            Chặng {article.stage} / 06 · {levelLabel}
+          </span>
+        )}
+      </div>
 
       <article className="mt-7">
-        {/* Streamlined Editorial Header */}
+        {/* Streamlined Monograph Header */}
         <header className="max-w-3xl">
           <p className="t-eyebrow">
-            Chặng {article.stage} / 06 · {article.category}
+            {cluster ? cluster.name : `Chặng ${article.stage} · ${article.category}`}
           </p>
           <h1 className="mt-3 font-display text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-[var(--fg)] md:text-4xl">
             {article.title}
@@ -171,7 +197,7 @@ export default async function ArticlePage({
           </p>
 
           <div
-            className="t-meta mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-4"
+            className="t-meta mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t pt-4"
             style={{ borderColor: "var(--line)" }}
           >
             <Link
@@ -182,29 +208,37 @@ export default async function ArticlePage({
             </Link>
             {article.reviewer && (
               <>
-                <span>•</span>
+                <span aria-hidden="true" className="hidden sm:inline">·</span>
                 <span>{article.reviewer}</span>
               </>
             )}
-            <span>•</span>
-            <time dateTime={article.updatedAt}>Cập nhật {article.updatedAt}</time>
-            <span>•</span>
-            <span>{article.readTime}</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <time dateTime={article.updatedAt} className="whitespace-nowrap">
+              Cập nhật {article.updatedAt}
+            </time>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <span className="whitespace-nowrap">{article.readTime}</span>
+            <a
+              href="#mach-doc-lien-quan"
+              className="font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline sm:ml-auto"
+            >
+              Mạch bài liên quan ↓
+            </a>
           </div>
         </header>
 
-        {/* 2-Column Editorial Layout: 740px Reading Left + 250px Sticky Rail Right */}
-        <div className="mt-8 grid gap-12 xl:grid-cols-[minmax(0,740px)_250px] xl:justify-between">
+        {/* Golden-measure 2-Column Layout: 680px Reading Left + 280px Sticky Rail Right */}
+        <div className="mt-8 grid gap-12 xl:grid-cols-[minmax(0,680px)_280px] xl:justify-between">
           <div className="min-w-0">
             <figure>
               <div
-                className="relative aspect-[16/9] overflow-hidden rounded-xl"
+                className="tvcp-img-frame relative aspect-[16/9] overflow-hidden rounded-[10px]"
                 style={{ background: "var(--surface)" }}
               >
                 <ResponsiveImage
                   src={article.coverImage}
                   alt={article.coverAlt}
-                  sizes="(min-width: 1280px) 740px, 100vw"
+                  sizes="(min-width: 1280px) 680px, 100vw"
                   priority
                   className="h-full w-full object-cover"
                 />
@@ -215,6 +249,7 @@ export default async function ArticlePage({
             {/* Single compact 30-second summary strip */}
             {article.takeaways.length > 0 && (
               <aside
+                aria-label="Tóm tắt 30 giây"
                 className="mt-7 rounded-r-xl border-l-[3px] px-5 py-4"
                 style={{
                   background: "var(--surface)",
@@ -227,11 +262,11 @@ export default async function ArticlePage({
                 >
                   Tóm tắt 30 giây
                 </p>
-                <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-[14.5px] leading-relaxed text-[var(--fg)]">
+                <ol className="mt-2.5 list-decimal space-y-1.5 pl-5 text-[14.5px] leading-relaxed text-[var(--fg)] marker:font-semibold marker:tabular-nums marker:text-[var(--forest-ink)]">
                   {article.takeaways.map((item, i) => (
                     <li key={i}>{item}</li>
                   ))}
-                </ul>
+                </ol>
               </aside>
             )}
 
@@ -256,7 +291,7 @@ export default async function ArticlePage({
               />
             </div>
 
-            {/* Clean Hairline FAQ */}
+            {/* Minimalist Hairline FAQ */}
             {article.faq.length > 0 && (
               <section
                 aria-labelledby="faq-heading"
@@ -297,114 +332,87 @@ export default async function ArticlePage({
               </section>
             )}
 
-            {/* Hairline References */}
-            {article.references.length > 0 && (
-              <section className="mt-12">
-                <p className="font-heading text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                  Nguồn tài liệu đối chiếu
-                </p>
-                <ol
-                  className="mt-3 divide-y border-t"
-                  style={{ borderColor: "var(--line)" }}
-                >
-                  {article.references.map((ref, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start justify-between gap-4 py-3 text-[14px]"
-                      style={{ borderColor: "var(--line)" }}
-                    >
-                      <div>
-                        <p className="font-semibold text-[var(--fg)]">
-                          {ref.title}
-                        </p>
-                        <p className="t-meta mt-0.5">{ref.source}</p>
-                      </div>
-                      {ref.url && (
-                        <a
-                          href={ref.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="shrink-0 text-[var(--accent)] hover:underline"
-                          aria-label={`Mở nguồn: ${ref.title}`}
-                        >
-                          <ExternalLink className="size-4" />
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
-
-            {/* Hairline Editorial E-E-A-T Note */}
+            {/* Combined Scholarly Endnotes: References + Editorial E-E-A-T */}
             <section
-              className="mt-10 border-t pt-6 text-[14px] leading-relaxed text-[var(--muted)]"
+              aria-label="Tài liệu đối chiếu và biên tập"
+              className="mt-12 border-t pt-8"
               style={{ borderColor: "var(--line)" }}
             >
-              <p className="font-heading text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                Biên tập &amp; Kiểm chứng
-              </p>
-              <p className="mt-2">
-                <strong className="text-[var(--fg)]">{authorProfile.name}</strong> — {authorProfile.bio}{" "}
-                <strong className="text-[var(--fg)]">
-                  {article.reviewer ?? "Chưa ghi nhận người duyệt"}
-                </strong>
-                .{" "}
-                <Link
-                  href={`/tac-gia/#${authorProfile.id}`}
-                  className="font-semibold text-[var(--accent)] hover:underline"
-                >
-                  Xem nguyên tắc biên tập →
-                </Link>{" "}
-                ·{" "}
-                <Link
-                  href="/chinh-sach/"
-                  className="font-medium text-[var(--muted)] hover:text-[var(--accent)] hover:underline"
-                >
-                  Góp ý đính chính
-                </Link>
-              </p>
-            </section>
+              {article.references.length > 0 && (
+                <div>
+                  <p className="font-heading text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                    Nguồn tài liệu đối chiếu
+                  </p>
+                  <ol
+                    className="mt-3 divide-y border-t"
+                    style={{ borderColor: "var(--line)" }}
+                  >
+                    {article.references.map((ref, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start justify-between gap-4 py-3 text-[14px]"
+                        style={{ borderColor: "var(--line)" }}
+                      >
+                        <div className="flex min-w-0 items-baseline gap-3">
+                          <span className="shrink-0 text-[12px] font-medium tabular-nums text-[var(--muted)]">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="font-semibold text-[var(--fg)]">
+                              {ref.title}
+                            </p>
+                            <p className="t-meta mt-0.5">{ref.source}</p>
+                          </div>
+                        </div>
+                        {ref.url && (
+                          <a
+                            href={ref.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="shrink-0 text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline"
+                            aria-label={`Mở nguồn: ${ref.title}`}
+                          >
+                            <ExternalLink className="size-4" />
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
 
-            {/* Prev / Next hairline links */}
-            {(prev || next) && (
-              <nav
-                aria-label="Bài trước và sau"
-                className="mt-10 grid gap-6 border-t pt-8 sm:grid-cols-2"
+              <div
+                className={`${
+                  article.references.length > 0 ? "mt-7 border-t pt-5" : ""
+                } text-[14px] leading-relaxed text-[var(--muted)]`}
                 style={{ borderColor: "var(--line)" }}
               >
-                {prev ? (
-                  <Link href={`/bai-viet/${prev.slug}/`} className="group block">
-                    <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wide text-[var(--muted)]">
-                      <ArrowLeft className="size-3.5" />
-                      Chặng {prev.stage} · Bài trước
-                    </span>
-                    <span className="mt-1.5 block font-heading text-[15px] font-semibold leading-snug text-[var(--fg)] group-hover:text-[var(--accent)]">
-                      {prev.title}
-                    </span>
-                  </Link>
-                ) : (
-                  <div />
-                )}
-
-                {next ? (
+                <p className="font-heading text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                  Biên tập &amp; Kiểm chứng
+                </p>
+                <p className="mt-2">
+                  <strong className="text-[var(--fg)]">{authorProfile.name}</strong>{" "}
+                  — {authorProfile.bio}{" "}
+                  <strong className="text-[var(--fg)]">
+                    {article.reviewer ?? "Chưa ghi nhận người duyệt"}
+                  </strong>
+                  .{" "}
                   <Link
-                    href={`/bai-viet/${next.slug}/`}
-                    className="group block sm:text-right"
+                    href={`/tac-gia/#${authorProfile.id}`}
+                    className="font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline"
                   >
-                    <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wide text-[var(--muted)]">
-                      Chặng {next.stage} · Bài tiếp
-                      <ArrowRight className="size-3.5" />
-                    </span>
-                    <span className="mt-1.5 block font-heading text-[15px] font-semibold leading-snug text-[var(--fg)] group-hover:text-[var(--accent)]">
-                      {next.title}
-                    </span>
+                    Xem nguyên tắc biên tập →
+                  </Link>{" "}
+                  ·{" "}
+                  <Link
+                    href="/chinh-sach/"
+                    className="font-medium text-[var(--muted)] hover:text-[var(--accent)] hover:underline"
+                  >
+                    Góp ý đính chính
                   </Link>
-                ) : (
-                  <div />
-                )}
-              </nav>
-            )}
+                </p>
+              </div>
+            </section>
           </div>
 
           {/* Sticky Right Rail (Desktop >= xl) */}
@@ -413,60 +421,21 @@ export default async function ArticlePage({
               headings={article.headings}
               currentStage={article.stage}
               stages={stages}
+              relatedItems={railRelated}
+              clusterName={cluster?.name}
+              glossaryCount={GLOSSARY_TERMS.length}
             />
           </div>
         </div>
       </article>
 
-      {/* Related Articles — 3-col frameless grid */}
-      {related.length > 0 && (
-        <section
-          className="mt-14 border-t pt-10"
-          style={{ borderColor: "var(--line)" }}
-        >
-          <div className="mb-6 flex items-baseline justify-between gap-4">
-            <h2 className="font-display text-[20px] font-semibold text-[var(--fg)] md:text-[24px]">
-              Bài viết liên quan
-            </h2>
-            <Link
-              href="/kien-thuc/"
-              className="text-[14px] font-semibold text-[var(--accent)] hover:underline"
-            >
-              Tất cả bài viết →
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((item) => (
-              <Link
-                key={item.slug}
-                href={`/bai-viet/${item.slug}/`}
-                className="group block"
-              >
-                <div
-                  className="relative aspect-[16/9] overflow-hidden rounded-xl"
-                  style={{ background: "var(--surface)" }}
-                >
-                  <ResponsiveImage
-                    src={item.coverImage}
-                    alt={item.coverAlt}
-                    sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <p className="t-eyebrow mt-3">
-                  Chặng {item.stage} · {item.category}
-                </p>
-                <h3 className="mt-1 line-clamp-2 font-heading text-[15.5px] font-semibold leading-snug text-[var(--fg)] group-hover:text-[var(--accent)]">
-                  {item.title}
-                </h3>
-                <p className="t-meta mt-1">
-                  {item.updatedAt} • {item.readTime}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* Post-Article Related Discovery */}
+      <RelatedDiscovery
+        clusterPath={clusterPath}
+        relatedDetailed={relatedDetailed}
+        prev={prev}
+        next={next}
+      />
     </div>
   );
 }

@@ -66,10 +66,7 @@ Mỗi bài ghi nguồn và trạng thái rà soát. Các phép tính minh họa 
 - Các lỗi hương vị cà phê khi cupping và cách kiểm tra chéo: https://thuviencaphe.com/bai-viet/chan-doan-loi-vi-ca-phe-cupping/
 - Chi phí sản xuất Fine Robusta và bài toán tỷ lệ thu hồi tươi – nhân: https://thuviencaphe.com/bai-viet/chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi/
 
-## Công cụ & Tài nguyên khác
-- Công cụ tính tỷ lệ pha cà phê & quy đổi tươi – nhân: https://thuviencaphe.com/cong-cu/tinh-ty-le-pha/
-- Bảng tra cứu giống cà phê Việt Nam: https://thuviencaphe.com/cong-cu/tra-cuu-giong-ca-phe/
-- Công cụ chẩn đoán lỗi chiết xuất cà phê: https://thuviencaphe.com/cong-cu/chan-doan-loi-chiet-xuat/
+## Tài nguyên khác
 - Từ điển thuật ngữ cà phê: https://thuviencaphe.com/tu-dien/
 - Nguyên tắc biên tập và đối chiếu nguồn: https://thuviencaphe.com/tac-gia/
 - Chính sách quyền riêng tư, đính chính & liên hệ: https://thuviencaphe.com/chinh-sach/

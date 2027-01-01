@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import EditorialBreadcrumb from "@/components/EditorialBreadcrumb";
 import { buildBreadcrumbSchema } from "@/lib/schema";
@@ -58,26 +59,26 @@ export default function PolicyPage() {
             ]}
           />
 
-          <div className="mt-5 max-w-3xl">
+          <div className="mt-5 max-w-[68ch]">
             <p className="t-eyebrow">Minh bạch &amp; Tin cậy</p>
             <h1 className="mt-2 font-display text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-[var(--fg)] md:text-4xl">
               Chính sách quyền riêng tư, đính chính &amp; liên hệ
             </h1>
-            <p className="mt-4 text-[16.5px] leading-[1.68] text-[var(--muted)]">
+            <p className="mt-3 text-[16px] leading-[1.68] text-[var(--muted)]">
               Minh bạch cách vận hành website, giới hạn áp dụng số liệu kỹ thuật thực địa, quyền trích dẫn lại và kênh tiếp nhận phản hồi đính chính.
             </p>
             <p
-              className="t-meta mt-5 border-t pt-4"
+              className="t-meta mt-5 border-t pt-4 tabular-nums"
               style={{ borderColor: "var(--line)" }}
             >
-              {SITE_NAME} • Cập nhật lần cuối 2026-12-31
+              {SITE_NAME} · Cập nhật lần cuối 2026-12-31
             </p>
           </div>
         </div>
       </section>
 
       <div className="mx-auto max-w-6xl px-4 py-10 pb-16">
-        <div className="prose-body max-w-3xl space-y-6">
+        <div className="prose-body max-w-[68ch] space-y-6">
           <h2>1. Chính sách quyền riêng tư</h2>
           <p>
             {SITE_NAME} hoạt động như một chuyên trang tra cứu tri thức mở. Website không yêu cầu đăng ký tài khoản để đọc bài, không thu thập dữ liệu nhạy cảm của độc giả và lưu tùy chọn giao diện sáng/tối (<code>tvcp-theme</code>) cục bộ trên trình duyệt của bạn.
@@ -113,21 +114,40 @@ export default function PolicyPage() {
           </p>
         </div>
 
-        <div
-          className="mt-10 flex max-w-3xl flex-wrap gap-3 border-t pt-8"
+        {/* Hairline Cross-Links */}
+        <nav
+          aria-label="Liên kết biên tập liên quan"
+          className="mt-12 max-w-[68ch] divide-y border-y"
           style={{ borderColor: "var(--line)" }}
         >
-          <Link
-            href="/tac-gia/"
-            className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold text-white transition-colors"
-            style={{ background: "var(--cta)" }}
-          >
-            Xem nguyên tắc biên tập &amp; tác giả
-          </Link>
-          <Link href="/kien-thuc/" className="chip-pill font-medium">
-            Đọc chuyên mục kiến thức
-          </Link>
-        </div>
+          {[
+            {
+              href: "/tac-gia/",
+              label: "Nguyên tắc biên tập & người xây dựng thư viện",
+            },
+            {
+              href: "/kien-thuc/",
+              label: "Mục lục chuyên mục & toàn bộ bài viết",
+            },
+            {
+              href: "/tu-dien/",
+              label: "Từ điển thuật ngữ cà phê Việt – Anh",
+            },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="group flex items-center justify-between gap-4 py-3.5 text-[14.5px] font-medium text-[var(--fg)] transition-colors hover:text-[var(--accent)]"
+              style={{ borderColor: "var(--line)" }}
+            >
+              <span>{item.label}</span>
+              <ArrowRight
+                className="size-4 shrink-0 text-[var(--muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+                aria-hidden="true"
+              />
+            </Link>
+          ))}
+        </nav>
       </div>
     </div>
   );

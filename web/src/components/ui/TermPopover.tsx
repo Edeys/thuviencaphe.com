@@ -66,7 +66,7 @@ export default function TermPopover({
         type="button"
         popoverTarget={panelId}
         aria-expanded={open}
-        className="cursor-pointer text-left text-[var(--accent)] underline decoration-dotted decoration-2 underline-offset-4 hover:text-[var(--accent-hover)]"
+        className="cursor-pointer text-left text-[var(--accent)] underline decoration-dotted decoration-1 underline-offset-4 [text-decoration-color:color-mix(in_srgb,var(--accent)_60%,transparent)] transition-colors hover:text-[var(--accent-hover)] hover:[text-decoration-color:var(--accent-hover)]"
       >
         {children ?? term.term}
       </button>

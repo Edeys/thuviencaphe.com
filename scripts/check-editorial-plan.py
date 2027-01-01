@@ -56,17 +56,19 @@ require(set(clusters) == {r["cluster_id"] for r in plan} and len(clusters) == 18
 require({r["domain_id"][:3] for r in plan} == {d["id"] for d in taxonomy["domains"]},
         "Missing knowledge domain")
 by_slug = {r["slug"]: r for r in plan}
-included = {r["slug"] for r in plan if r["status"].startswith("release_")}
+active = {s: r for s, r in by_slug.items() if r["status"] != "retired_tool"}
+included = {s for s, r in active.items() if r["status"].startswith("release_")}
 article_slugs = {p.stem for p in ARTICLES.glob("*.mdx")}
-tool_slugs = {p.parent.name for p in (SRC / "app" / "cong-cu").glob("*/page.tsx")}
-require(article_slugs == {s for s in included if by_slug[s]["article_role"] != "tool"},
+cong_cu_dir = SRC / "app" / "cong-cu"
+tool_slugs = {p.parent.name for p in cong_cu_dir.glob("*/page.tsx")} if cong_cu_dir.exists() else set()
+require(article_slugs == {s for s in included if active[s]["article_role"] != "tool"},
         "Article files differ from the release plan")
-require(tool_slugs == {s for s in included if by_slug[s]["article_role"] == "tool"},
+require(tool_slugs == {s for s in included if active[s]["article_role"] == "tool"},
         "Tool pages differ from the release plan")
-graph = {s: links(r["internal_links_to"]) for s, r in by_slug.items()}
+graph = {s: links(r["internal_links_to"]) for s, r in active.items()}
 required_links = {s: targets.copy() for s, targets in graph.items()}
 
-for slug, r in by_slug.items():
+for slug, r in active.items():
     tool = r["article_role"] == "tool"
     prefix = "/cong-cu/" if tool else "/bai-viet/"
     require(r["url"] == f"{prefix}{slug}/", f"{slug}: URL mismatch")
@@ -81,8 +83,8 @@ for slug, r in by_slug.items():
     backfill = links(r["add_links_from"])
     require(len(required_links[slug]) >= 2, f"{slug}: missing contextual links")
     for other in required_links[slug] | backfill:
-        require(other in by_slug and other != slug, f"{slug}: bad link to {other}")
-        require(by_slug[other]["priority"] <= r["priority"], f"{slug}: depends on later wave {other}")
+        require(other in active and other != slug, f"{slug}: bad link to {other}")
+        require(active[other]["priority"] <= r["priority"], f"{slug}: depends on later wave {other}")
         require(slug not in included or other in included, f"{slug}: release links to planned page")
     for source in backfill:
         graph[source].add(slug)
@@ -98,17 +100,17 @@ for slug, r in by_slug.items():
                              ("articleRole", "article_role"), ("pillarSlug", "pillar_slug")):
                 require(fields.get(mdx) == r[col], f"{slug}: frontmatter differs on {mdx}")
         for target in required_links[slug]:
-            require(by_slug[target]["url"] in content, f"{slug}: missing contextual link to {target}")
+            require(active[target]["url"] in content, f"{slug}: missing contextual link to {target}")
 
-for slug, r in by_slug.items():
+for slug, r in active.items():
     require(any(slug in targets for targets in graph.values()), f"{slug}: no incoming link")
     parent = r["hub_parent_slug"]
     require(parent or r["article_role"] == "hub", f"{slug}: missing parent")
     if parent:
-        require(parent in graph and by_slug[parent]["article_role"] == "hub"
+        require(parent in graph and active[parent]["article_role"] == "hub"
                 and slug in graph[parent] and parent in graph[slug], f"{slug}: check both hub links")
 
-print(f"Plan OK: {len(plan)} entries, {len(included)} included, {len(metrics)} queries, "
+print(f"Plan OK: {len(active)} active entries ({len(plan) - len(active)} retired tools), {len(included)} included, {len(metrics)} queries, "
       f"{len(clusters)} clusters, {len(taxonomy['domains'])} domains, "
       f"{sum(bool(r['monthly_volume_vn']) for r in plan)} volumes, "
       f"{sum(bool(r['kd_vn']) for r in plan)} difficulty scores.")

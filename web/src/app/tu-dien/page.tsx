@@ -56,13 +56,15 @@ export default function GlossaryPage() {
             ]}
           />
 
-          <div className="mt-5 max-w-2xl">
-            <p className="t-eyebrow">Thuật ngữ chuẩn hóa</p>
+          <div className="mt-5 max-w-[68ch]">
+            <p className="t-eyebrow tabular-nums">
+              Thuật ngữ chuẩn hóa · {GLOSSARY_TERMS.length} khái niệm
+            </p>
             <h1 className="mt-2 font-display text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-[var(--fg)] md:text-4xl">
-              Từ điển cà phê ({GLOSSARY_TERMS.length} khái niệm cốt lõi)
+              Từ điển cà phê Việt – Anh
             </h1>
             <p className="mt-3 text-[15.5px] leading-relaxed text-[var(--muted)]">
-              Định nghĩa ngắn gọn, thuật ngữ tiếng Anh đối chiếu, công thức hóa học khi cần và đường dẫn thẳng về bài giải thích chuyên sâu.
+              Định nghĩa ngắn gọn, thuật ngữ tiếng Anh đối chiếu, công thức khi cần và đường dẫn thẳng về bài chuyên khảo gốc.
             </p>
           </div>
         </div>

@@ -15,7 +15,7 @@ export default function EditorialBreadcrumb({
   return (
     <nav
       aria-label="Đường dẫn trang"
-      className="tvcp-breadcrumb text-[14px] text-[var(--muted)]"
+      className="tvcp-breadcrumb text-[13px] leading-snug text-[var(--muted)]"
     >
       <ol>
         {items.map((item, idx) => {
@@ -28,8 +28,8 @@ export default function EditorialBreadcrumb({
                 aria-current={isCurrent ? "page" : undefined}
                 className={
                   isLast
-                    ? "font-medium text-[var(--fg)] hover:underline"
-                    : "hover:text-[var(--accent)] hover:underline"
+                    ? "font-medium text-[var(--fg)] underline-offset-4 transition-colors hover:underline"
+                    : "underline-offset-4 transition-colors hover:text-[var(--fg)] hover:underline"
                 }
               >
                 {item.label}
