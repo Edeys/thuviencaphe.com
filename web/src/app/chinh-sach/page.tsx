@@ -3,51 +3,30 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import EditorialBreadcrumb from "@/components/EditorialBreadcrumb";
-import { buildBreadcrumbSchema } from "@/lib/schema";
-import {
-  DEFAULT_OG_IMAGE,
-  SITE_CONTACT_EMAIL,
-  SITE_NAME,
-  SITE_URL,
-} from "@/lib/site";
+import { buildPageMetadata } from "@/lib/metadata";
+import { buildBreadcrumbSchema, buildContactPageSchema } from "@/lib/schema";
+import { SITE_CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 const PAGE_DESC =
   "Chính sách quyền riêng tư, miễn trừ trách nhiệm nông học – thực phẩm, quy trình tiếp nhận đính chính và thông tin liên hệ biên tập Thư Viện Cà Phê.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Chính sách, Đính chính & Liên hệ",
   description: PAGE_DESC,
-  alternates: { canonical: "/chinh-sach/" },
-  openGraph: {
-    title: `Chính sách, Đính chính & Liên hệ | ${SITE_NAME}`,
-    description: PAGE_DESC,
-    url: `${SITE_URL}/chinh-sach/`,
-    images: [
-      {
-        url: DEFAULT_OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: `Chính sách, Đính chính & Liên hệ | ${SITE_NAME}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Chính sách, Đính chính & Liên hệ | ${SITE_NAME}`,
-    description: PAGE_DESC,
-    images: [DEFAULT_OG_IMAGE],
-  },
-};
+  path: "/chinh-sach/",
+});
 
 export default function PolicyPage() {
   const breadcrumb = buildBreadcrumbSchema([
     { name: "Trang chủ", path: "/" },
     { name: "Chính sách & Liên hệ", path: "/chinh-sach/" },
   ]);
+  const contactPage = buildContactPageSchema();
 
   return (
     <div style={{ background: "var(--bg)" }}>
       <JsonLd data={breadcrumb} />
+      <JsonLd data={contactPage} />
 
       {/* Airy White Editorial Masthead */}
       <section className="border-b" style={{ borderColor: "var(--line)" }}>

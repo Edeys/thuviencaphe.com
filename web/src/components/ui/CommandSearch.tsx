@@ -24,6 +24,26 @@ type ArticleItem = {
   keywords?: string;
 };
 
+let cachedArticles: ArticleItem[] | null = null;
+let inflightPromise: Promise<ArticleItem[]> | null = null;
+
+function loadSearchIndex(): Promise<ArticleItem[]> {
+  if (cachedArticles) return Promise.resolve(cachedArticles);
+  if (!inflightPromise) {
+    inflightPromise = fetch("/search-index.json")
+      .then((res) => (res.ok ? (res.json() as Promise<ArticleItem[]>) : []))
+      .then((data) => {
+        cachedArticles = Array.isArray(data) ? data : [];
+        return cachedArticles;
+      })
+      .catch(() => {
+        inflightPromise = null;
+        return [];
+      });
+  }
+  return inflightPromise;
+}
+
 function normalize(value: string) {
   return value
     .toLowerCase()
@@ -43,6 +63,7 @@ function indexItems(items: ArticleItem[]) {
   return [
     ...PILLARS.map((pillar) => ({
       kind: "pillar" as const,
+      stage: pillar.stage,
       href: `/chuyen-muc/${pillar.slug}/`,
       title: `Chặng ${pillar.stage}: ${pillar.name}`,
       label: "Chuỗi giá trị",
@@ -52,6 +73,7 @@ function indexItems(items: ArticleItem[]) {
     })),
     ...items.map((item) => ({
       kind: "article" as const,
+      stage: item.stage,
       href: `/bai-viet/${item.slug}/`,
       title: item.title,
       label: `Chặng ${item.stage} · ${item.category}`,
@@ -61,6 +83,7 @@ function indexItems(items: ArticleItem[]) {
     })),
     ...GLOSSARY_TERMS.map((term) => ({
       kind: "glossary" as const,
+      stage: "",
       href: `/tu-dien/#${term.id}`,
       title: term.term,
       label: `Từ điển · ${term.category}`,
@@ -113,27 +136,49 @@ function supportsTopLayerExit(): boolean {
   );
 }
 
-export default function CommandSearch({ articles }: { articles: ArticleItem[] }) {
+export default function CommandSearch() {
   const listId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const [hasOpened, setHasOpened] = useState(false);
+  const [articles, setArticles] = useState<ArticleItem[]>(() => cachedArticles ?? []);
+  const [loading, setLoading] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<SearchKind>("all");
   const [selected, setSelected] = useState(0);
-  const all = useMemo(() => indexItems(articles), [articles]);
+
+  const all = useMemo(
+    () => (hasOpened ? indexItems(articles) : []),
+    [hasOpened, articles]
+  );
+
   const queryTerms = useMemo(
     () => normalize(query).split(" ").filter(Boolean),
     [query]
   );
+
   const matched = useMemo(() => {
+    if (!hasOpened) return [];
     if (!queryTerms.length) return all;
     const phrase = ` ${queryTerms.join(" ")}`;
     const score = (item: (typeof all)[number]) => {
       let s = 0;
       if (item.name.includes(phrase)) s += 120;
       if (item.summary.includes(phrase)) s += 50;
-      if (queryTerms.every((term, idx) => hasWordMatch(item.name, term, idx === queryTerms.length - 1))) s += 35;
-      if (queryTerms.every((term, idx) => hasWordMatch(item.summary, term, idx === queryTerms.length - 1))) s += 20;
+      if (
+        queryTerms.every((term, idx) =>
+          hasWordMatch(item.name, term, idx === queryTerms.length - 1)
+        )
+      ) {
+        s += 35;
+      }
+      if (
+        queryTerms.every((term, idx) =>
+          hasWordMatch(item.summary, term, idx === queryTerms.length - 1)
+        )
+      ) {
+        s += 20;
+      }
       for (const term of queryTerms) {
         if (item.name.includes(` ${term} `)) s += 12;
         else if (item.summary.includes(` ${term} `)) s += 6;
@@ -148,7 +193,8 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
         )
       )
       .sort((a, b) => score(b) - score(a));
-  }, [all, queryTerms]);
+  }, [all, hasOpened, queryTerms]);
+
   const counts = useMemo(() => {
     const next: Record<SearchKind, number> = {
       all: matched.length,
@@ -159,19 +205,33 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
     for (const item of matched) next[item.kind] += 1;
     return next;
   }, [matched]);
+
   const results = useMemo(() => {
+    if (!hasOpened) return [];
     if (filter === "all") {
       if (!queryTerms.length) {
+        const seenStages = new Set<string>();
+        const sampleArticles: (typeof all)[number][] = [];
+        for (const item of all) {
+          if (item.kind !== "article") continue;
+          if (!seenStages.has(item.stage)) {
+            seenStages.add(item.stage);
+            sampleArticles.push(item);
+          }
+          if (sampleArticles.length >= 6) break;
+        }
         return [
-          ...all.filter((i) => i.kind === "article").slice(0, 5),
-          ...all.filter((i) => i.kind === "pillar").slice(0, 3),
+          ...sampleArticles,
+          ...all.filter((i) => i.kind === "pillar"),
           ...all.filter((i) => i.kind === "glossary").slice(0, 3),
         ];
       }
       return matched.slice(0, 14);
     }
     return matched.filter((item) => item.kind === filter).slice(0, 24);
-  }, [all, filter, matched, queryTerms.length]);
+  }, [all, filter, hasOpened, matched, queryTerms.length]);
+
+  const totalForFilter = counts[filter];
   const active = Math.min(selected, Math.max(0, results.length - 1));
 
   async function closeDialog(immediate = false) {
@@ -197,9 +257,26 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
   }
 
   useEffect(() => {
+    let alive = true;
+
+    function ensureLoaded() {
+      if (cachedArticles) {
+        setArticles(cachedArticles);
+        return;
+      }
+      setLoading(true);
+      void loadSearchIndex().then((items) => {
+        if (!alive) return;
+        setArticles(items);
+        setLoading(false);
+      });
+    }
+
     function open() {
       const el = dialog.current;
       if (el && !el.open) {
+        setHasOpened(true);
+        ensureLoaded();
         el.removeAttribute("data-closing");
         setQuery("");
         setFilter("all");
@@ -208,6 +285,7 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
         input.current?.focus();
       }
     }
+
     function onKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -228,6 +306,7 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
         open();
       }
     }
+
     const el = dialog.current;
     function onCancel(event: Event) {
       if (!supportsTopLayerExit()) {
@@ -235,10 +314,12 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
         void closeDialog();
       }
     }
+
     window.addEventListener("tvcp-open-search", open);
     window.addEventListener("keydown", onKeyDown);
     el?.addEventListener("cancel", onCancel);
     return () => {
+      alive = false;
       window.removeEventListener("tvcp-open-search", open);
       window.removeEventListener("keydown", onKeyDown);
       el?.removeEventListener("cancel", onCancel);
@@ -246,10 +327,11 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
   }, []);
 
   useEffect(() => {
+    if (!hasOpened) return;
     document
       .getElementById(`${listId}-${active}`)
       ?.scrollIntoView({ block: "nearest" });
-  }, [active, listId]);
+  }, [active, hasOpened, listId]);
 
   function onInputKey(event: React.KeyboardEvent<HTMLInputElement>) {
     if (!results.length) return;
@@ -293,7 +375,7 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
     >
       <div className="flex max-h-[78dvh] flex-col">
         <div
-          className="border-b"
+          className="border-b transition-colors focus-within:border-[var(--fg)]"
           style={{ borderColor: "var(--line)" }}
         >
           <div className="flex items-center gap-3 px-4 py-3 sm:px-5">
@@ -381,7 +463,11 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
           className="min-h-0 flex-1 divide-y overflow-y-auto overscroll-contain"
           style={{ borderColor: "var(--line)" }}
         >
-          {results.length ? (
+          {loading && articles.length === 0 ? (
+            <p className="px-5 py-10 text-center text-[14.5px] text-[var(--muted)]">
+              Đang nạp chỉ mục tìm kiếm…
+            </p>
+          ) : results.length ? (
             results.map((item, i) => {
               const Icon = item.icon;
               const isActive = i === active;
@@ -431,10 +517,13 @@ export default function CommandSearch({ articles }: { articles: ArticleItem[] })
           style={{ borderColor: "var(--line)" }}
         >
           <span>
-            <span className="tabular-nums font-medium text-[var(--fg)]">
+            <span className="font-medium tabular-nums text-[var(--fg)]">
               {results.length}
-            </span>{" "}
-            hiển thị · ↑↓ di chuyển · Enter mở · Esc đóng
+            </span>
+            {totalForFilter > results.length ? (
+              <span className="tabular-nums"> / {totalForFilter}</span>
+            ) : null}{" "}
+            kết quả · ↑↓ di chuyển · Enter mở · Esc đóng
           </span>
           <span>Hỗ trợ không dấu</span>
         </div>

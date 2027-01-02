@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Không tìm thấy trang (404)",
   description:
     "Đường dẫn bạn truy cập không tồn tại hoặc đã được chuyển vị trí trong Thư Viện Cà Phê.",
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
 };
 
 export default function NotFound() {
@@ -30,8 +30,7 @@ export default function NotFound() {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold text-white transition-colors"
-              style={{ background: "var(--cta)" }}
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--cta)] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[var(--cta-hover)]"
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
               Về trang chủ

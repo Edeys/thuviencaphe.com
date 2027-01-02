@@ -206,7 +206,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     role: "traffic",
     primaryKeyword: "cách pha cà phê phin",
 
-    hubSlug: "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le",
+    hubSlug: "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
     minArticlesForSubHub: 5,
   },
   {

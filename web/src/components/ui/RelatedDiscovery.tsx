@@ -1,123 +1,112 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import {
-  READING_LEVEL_LABELS,
-  type ArticleMeta,
-  type RelatedArticleWithReason,
+import type {
+  ArticleMeta,
+  ClusterReadingPath,
+  RelatedArticleWithReason,
 } from "@/lib/articles";
-import type { SeoTopicCluster } from "@/data/clusters";
 import ResponsiveImage from "@/components/ui/ResponsiveImage";
 
 export interface RelatedDiscoveryProps {
-  clusterPath: {
-    cluster: SeoTopicCluster;
-    items: (ArticleMeta & { isCurrent: boolean })[];
-  } | null;
+  pillar?: {
+    slug: string;
+    stage: string;
+    name: string;
+  };
+  clusterPath: ClusterReadingPath | null;
   relatedDetailed: RelatedArticleWithReason[];
   prev: ArticleMeta | null;
   next: ArticleMeta | null;
 }
 
+function compactReadTime(readTime: string): string {
+  return readTime.replace(/\s*đọc$/i, "");
+}
+
 export default function RelatedDiscovery({
+  pillar,
   clusterPath,
   relatedDetailed,
   prev,
   next,
 }: RelatedDiscoveryProps) {
   const hasClusterPath = Boolean(clusterPath && clusterPath.items.length >= 2);
-  const featuredNext = relatedDetailed[0];
-  const complementaryReads = relatedDetailed.slice(1, 4);
-  const hasRelated = relatedDetailed.length > 0;
+  const relatedCards = relatedDetailed.slice(0, 3);
+  const hasRelated = relatedCards.length > 0;
   const hasAdjacent = Boolean(prev || next);
 
   if (!hasClusterPath && !hasRelated && !hasAdjacent) {
     return null;
   }
 
-  const currentIdx = clusterPath
-    ? clusterPath.items.findIndex((item) => item.isCurrent)
-    : -1;
+  const pillarHref = pillar ? `/chuyen-muc/${pillar.slug}/` : "/kien-thuc/";
+  const pillarLabel = pillar
+    ? `Chặng ${pillar.stage}: ${pillar.name} →`
+    : "Tất cả bài viết →";
+  const clusterAnchorHref =
+    pillar && clusterPath
+      ? `/chuyen-muc/${pillar.slug}/#${clusterPath.cluster.id}`
+      : pillarHref;
 
   return (
     <section
       id="mach-doc-lien-quan"
       aria-labelledby="mach-doc-heading"
-      className="tvcp-defer-section mt-14 scroll-mt-20 border-t pt-12"
+      className="tvcp-defer-section mt-14 scroll-mt-20 border-t pt-10"
       style={{ borderColor: "var(--line)" }}
     >
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="t-eyebrow">Mạch đọc liên quan</p>
-          <h2
-            id="mach-doc-heading"
-            className="mt-1.5 font-display text-[22px] font-semibold leading-tight tracking-[-0.02em] text-[var(--fg)] md:text-[26px]"
-          >
-            Tiếp nối kiến thức cà phê
-          </h2>
-        </div>
-        <Link
-          href="/kien-thuc/"
-          className="text-[14px] font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline"
+      <div className="flex flex-wrap items-baseline justify-between gap-4">
+        <h2
+          id="mach-doc-heading"
+          className="font-display text-[20px] font-semibold leading-tight tracking-[-0.02em] text-[var(--fg)] md:text-[24px]"
         >
-          Tất cả bài viết →
+          Mạch đọc tiếp
+        </h2>
+        <Link
+          href={pillarHref}
+          className="text-[13.5px] font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline"
+        >
+          {pillarLabel}
         </Link>
       </div>
 
-      {/* Tier 1 — Lộ trình chuyên đề */}
+      {/* Tier 1 — Windowed Hairline Numbered Cluster Reading Path */}
       {clusterPath && clusterPath.items.length >= 2 && (
-        <div
-          className="mt-7 rounded-xl border p-5 md:p-6"
-          style={{
-            background: "var(--surface)",
-            borderColor: "var(--line)",
-          }}
-        >
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="max-w-2xl">
-              <p
-                className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em]"
-                style={{ color: "var(--forest-ink)" }}
+        <div className="mt-6 max-w-3xl">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <Link
+              href={clusterAnchorHref}
+              className="font-heading text-[11.5px] font-semibold uppercase tracking-[0.14em] transition-colors hover:text-[var(--accent)] hover:underline"
+              style={{ color: "var(--forest-ink)" }}
+            >
+              Chuyên đề · {clusterPath.cluster.name}
+            </Link>
+            {clusterPath.isWindowed && (
+              <Link
+                href={clusterAnchorHref}
+                className="text-[12.5px] font-medium text-[var(--accent)] hover:underline tabular-nums"
               >
-                Lộ trình chuyên đề · Chặng {clusterPath.cluster.stage}
-              </p>
-              <h3 className="mt-1.5 font-display text-[18px] font-semibold leading-snug text-[var(--fg)] md:text-[20px]">
-                {clusterPath.cluster.name}
-              </h3>
-              <p className="mt-1.5 text-[14.5px] leading-relaxed text-[var(--muted)]">
-                {clusterPath.cluster.description}
-              </p>
-            </div>
-            {currentIdx >= 0 && (
-              <span
-                className="shrink-0 rounded-full border px-3 py-1 text-[12px] font-semibold tabular-nums"
-                style={{
-                  borderColor: "var(--forest-ink)",
-                  color: "var(--forest-ink)",
-                }}
-              >
-                Bài {currentIdx + 1} / {clusterPath.items.length}
-              </span>
+                Xem đủ {clusterPath.totalCount} bài →
+              </Link>
             )}
           </div>
 
           <ol
-            className="mt-5 divide-y border-t"
+            className="mt-3 divide-y border-y"
             style={{ borderColor: "var(--line)" }}
           >
-            {clusterPath.items.map((item, idx) => {
-              const order = String(idx + 1).padStart(2, "0");
-              const levelLabel = item.level
-                ? READING_LEVEL_LABELS[item.level]
-                : undefined;
+            {clusterPath.items.map((item) => {
+              const order = String(item.order).padStart(2, "0");
 
               return (
                 <li
                   key={item.slug}
                   aria-current={item.isCurrent ? "page" : undefined}
-                  className="py-3 first:pt-3.5 last:pb-0.5"
+                  className="py-3"
+                  style={{ borderColor: "var(--line)" }}
                 >
                   {item.isCurrent ? (
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
+                    <div className="flex items-baseline justify-between gap-4">
                       <div className="flex min-w-0 items-baseline gap-3">
                         <span
                           className="shrink-0 font-heading text-[12.5px] font-semibold tabular-nums"
@@ -125,29 +114,27 @@ export default function RelatedDiscovery({
                         >
                           {order}
                         </span>
-                        <span className="font-heading text-[14.5px] font-semibold leading-snug text-[var(--fg)]">
-                          {item.title}
-                        </span>
-                        <span
-                          className="inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[11px] font-semibold leading-none"
-                          style={{
-                            background: "var(--forest)",
-                            color: "#ffffff",
-                          }}
-                        >
-                          Đang đọc
+                        <span className="min-w-0 flex-1 font-heading text-[14.5px] font-semibold leading-snug text-[var(--fg)]">
+                          <span>{item.title}</span>
+                          <span
+                            className="ml-2 inline-flex items-center rounded-full px-2 py-0.5 align-middle text-[11px] font-semibold leading-none"
+                            style={{
+                              background: "var(--forest)",
+                              color: "#ffffff",
+                            }}
+                          >
+                            Đang đọc
+                          </span>
                         </span>
                       </div>
-                      <div className="flex shrink-0 items-center gap-2 pl-7 text-[12.5px] text-[var(--muted)] sm:pl-0">
-                        {levelLabel && <span>{levelLabel}</span>}
-                        {levelLabel && <span aria-hidden="true">·</span>}
-                        <span>{item.readTime}</span>
-                      </div>
+                      <span className="shrink-0 text-[12.5px] tabular-nums text-[var(--muted)]">
+                        {compactReadTime(item.readTime)}
+                      </span>
                     </div>
                   ) : (
                     <Link
                       href={`/bai-viet/${item.slug}/`}
-                      className="group flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5"
+                      className="group flex items-baseline justify-between gap-4"
                     >
                       <div className="flex min-w-0 items-baseline gap-3">
                         <span className="shrink-0 font-heading text-[12.5px] font-medium tabular-nums text-[var(--muted)] transition-colors group-hover:text-[var(--accent)]">
@@ -157,11 +144,9 @@ export default function RelatedDiscovery({
                           {item.title}
                         </span>
                       </div>
-                      <div className="flex shrink-0 items-center gap-2 pl-7 text-[12.5px] text-[var(--muted)] sm:pl-0">
-                        {levelLabel && <span>{levelLabel}</span>}
-                        {levelLabel && <span aria-hidden="true">·</span>}
-                        <span>{item.readTime}</span>
-                      </div>
+                      <span className="shrink-0 text-[12.5px] tabular-nums text-[var(--muted)]">
+                        {compactReadTime(item.readTime)}
+                      </span>
                     </Link>
                   )}
                 </li>
@@ -171,106 +156,32 @@ export default function RelatedDiscovery({
         </div>
       )}
 
-      {/* Tier 2 — Đọc tiếp đề xuất */}
-      {featuredNext && (
-        <div className="mt-10">
-          <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-            Đọc tiếp đề xuất
-          </p>
-
-          <Link
-            href={`/bai-viet/${featuredNext.article.slug}/`}
-            className="group mt-3 grid grid-cols-1 items-center gap-6 border-y py-7 md:grid-cols-12"
-            style={{ borderColor: "var(--line)" }}
-          >
-            <div
-              className="tvcp-img-frame relative aspect-[16/10] overflow-hidden rounded-[10px] md:col-span-5"
-              style={{ background: "var(--surface)" }}
+      {/* Tier 2 — Option A: 3 Deduplicated Photo Cards (Photo + Title + Read Time ONLY) */}
+      {hasRelated && (
+        <div className="mt-9 grid grid-cols-1 gap-7 sm:grid-cols-3">
+          {relatedCards.map(({ article: item }) => (
+            <Link
+              key={item.slug}
+              href={`/bai-viet/${item.slug}/`}
+              className="group flex flex-col"
             >
-              <ResponsiveImage
-                src={featuredNext.article.coverImage}
-                alt={featuredNext.article.coverAlt}
-                sizes="(min-width: 768px) 440px, 100vw"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-            </div>
-
-            <div className="min-w-0 md:col-span-7">
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <span
-                  className="text-[12px] font-semibold"
-                  style={{ color: "var(--forest-ink)" }}
-                >
-                  {featuredNext.reason}
-                </span>
-                <span className="text-[12px] text-[var(--muted)]" aria-hidden="true">
-                  ·
-                </span>
-                <span className="t-meta">
-                  Chặng {featuredNext.article.stage} · {featuredNext.article.category}
-                </span>
+              <div
+                className="tvcp-img-frame relative aspect-[16/10] overflow-hidden rounded-[10px]"
+                style={{ background: "var(--surface)" }}
+              >
+                <ResponsiveImage
+                  src={item.coverImage}
+                  alt={item.coverAlt}
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
               </div>
-
-              <h3 className="mt-2 font-display text-[20px] font-semibold leading-snug tracking-[-0.015em] text-[var(--fg)] transition-colors group-hover:text-[var(--accent)] md:text-[23px]">
-                {featuredNext.article.title}
+              <h3 className="mt-3 line-clamp-2 font-heading text-[15.5px] font-semibold leading-snug text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+                {item.title}
               </h3>
-
-              <p className="mt-2.5 line-clamp-3 text-[15px] leading-relaxed text-[var(--muted)]">
-                {featuredNext.article.quickAnswer}
-              </p>
-
-              <div className="mt-4 flex flex-wrap items-center gap-4 text-[13.5px]">
-                <span className="text-[var(--muted)]">
-                  {featuredNext.article.readTime}
-                </span>
-                <span className="font-semibold text-[var(--accent)] group-hover:text-[var(--accent-hover)] group-hover:underline">
-                  Đọc bài tiếp theo →
-                </span>
-              </div>
-            </div>
-          </Link>
-
-          {complementaryReads.length > 0 && (
-            <div className="mt-9 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {complementaryReads.map(({ article: item, reason }) => (
-                <Link
-                  key={item.slug}
-                  href={`/bai-viet/${item.slug}/`}
-                  className="group flex h-full flex-col"
-                >
-                  <div
-                    className="tvcp-img-frame relative aspect-[16/9] overflow-hidden rounded-[10px]"
-                    style={{ background: "var(--surface)" }}
-                  >
-                    <ResponsiveImage
-                      src={item.coverImage}
-                      alt={item.coverAlt}
-                      sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <p
-                    className="mt-3.5 text-[11.5px] font-semibold leading-snug"
-                    style={{ color: "var(--forest-ink)" }}
-                  >
-                    {reason}
-                  </p>
-                  <p className="t-meta mt-0.5">
-                    Chặng {item.stage} · {item.category}
-                  </p>
-                  <h3 className="mt-1.5 line-clamp-2 font-heading text-[16px] font-semibold leading-snug text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 line-clamp-2 text-[14px] leading-relaxed text-[var(--muted)]">
-                    {item.excerpt}
-                  </p>
-                  <p className="t-meta mt-auto pt-2.5">
-                    {item.updatedAt} · {item.readTime}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          )}
+              <p className="t-meta mt-1 tabular-nums">{item.readTime}</p>
+            </Link>
+          ))}
         </div>
       )}
 
@@ -278,16 +189,16 @@ export default function RelatedDiscovery({
       {hasAdjacent && (
         <nav
           aria-label="Bài trước và sau"
-          className="mt-10 grid gap-6 border-t pt-8 sm:grid-cols-2"
+          className="mt-10 grid gap-6 border-t pt-7 sm:grid-cols-2"
           style={{ borderColor: "var(--line)" }}
         >
           {prev ? (
             <Link href={`/bai-viet/${prev.slug}/`} className="group block">
-              <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wide text-[var(--muted)]">
-                <ArrowLeft className="size-3.5" />
-                Chặng {prev.stage} · Bài trước
+              <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--muted)]">
+                <ArrowLeft className="size-3.5" aria-hidden="true" />
+                Bài trước
               </span>
-              <span className="mt-1.5 block font-heading text-[15px] font-semibold leading-snug text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+              <span className="mt-1 block font-heading text-[15px] font-semibold leading-snug text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
                 {prev.title}
               </span>
             </Link>
@@ -300,11 +211,11 @@ export default function RelatedDiscovery({
               href={`/bai-viet/${next.slug}/`}
               className="group block sm:text-right"
             >
-              <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wide text-[var(--muted)]">
-                Chặng {next.stage} · Bài tiếp
-                <ArrowRight className="size-3.5" />
+              <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--muted)]">
+                Bài tiếp
+                <ArrowRight className="size-3.5" aria-hidden="true" />
               </span>
-              <span className="mt-1.5 block font-heading text-[15px] font-semibold leading-snug text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+              <span className="mt-1 block font-heading text-[15px] font-semibold leading-snug text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
                 {next.title}
               </span>
             </Link>

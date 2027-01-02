@@ -197,15 +197,18 @@ function layer2ExportChecks(pillars, articles, siteConfig) {
     "robots.txt",
     "llms.txt",
     "icon.svg",
+    "favicon.ico",
+    "search-index.json",
     "kien-thuc/index.html",
     "tu-dien/index.html",
     "tac-gia/index.html",
+    "chinh-sach/index.html",
   ];
   for (const rel of coreFiles) {
     check(fs.existsSync(path.join(OUT_DIR, rel)), `out/${rel} exists`);
   }
 
-  const routes = ["/", "/kien-thuc/", "/tu-dien/", "/tac-gia/"];
+  const routes = ["/", "/kien-thuc/", "/tu-dien/", "/tac-gia/", "/chinh-sach/"];
   for (const p of pillars) {
     const r = `/chuyen-muc/${p.slug}/`;
     routes.push(r);

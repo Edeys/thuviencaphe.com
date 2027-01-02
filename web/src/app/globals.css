@@ -703,6 +703,40 @@ dialog.tvcp-dialog[open]:where(:not([data-closing]))::backdrop {
 }
 
 /* 5. Smooth native <details> accordion animation */
+details.tvcp-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tvcp-disclosure-trigger {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+}
+
+.tvcp-disclosure-trigger::before {
+  content: "";
+  inline-size: 0.9em;
+  block-size: 0.9em;
+  flex-shrink: 0;
+  background-color: var(--muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+}
+
+details[open] > .tvcp-disclosure-trigger::before {
+  rotate: 0deg;
+  background-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tvcp-disclosure-trigger::before {
+    transition: rotate 0.2s ease, background-color 0.2s ease;
+  }
+}
+
 details.tvcp-disclosure::details-content {
   interpolate-size: allow-keywords;
   overflow: clip;
@@ -861,4 +895,14 @@ details.tvcp-disclosure:not([open])::details-content {
   border-radius: 10px;
   box-shadow: inset 0 0 0 1px var(--line);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Quiet editorial reading sidebar — full WCAG AA contrast at rest */
+.tvcp-quiet-rail {
+  color: var(--muted);
 }

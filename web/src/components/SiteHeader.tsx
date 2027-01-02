@@ -18,6 +18,12 @@ const NAV_ITEMS = [
   { href: "/tac-gia/", label: "Biên tập", key: "editorial" },
 ] as const;
 
+function isNavExact(pathname: string, href: string) {
+  if (href.includes("#")) return false;
+  const norm = (s: string) => (s.endsWith("/") ? s : `${s}/`);
+  return norm(pathname) === norm(href);
+}
+
 function isNavActive(pathname: string, key: (typeof NAV_ITEMS)[number]["key"]) {
   switch (key) {
     case "articles":
@@ -147,12 +153,13 @@ export default function SiteHeader() {
           className="hidden items-center gap-0.5 lg:flex xl:gap-1"
         >
           {NAV_ITEMS.map((item) => {
+            const exact = isNavExact(pathname, item.href);
             const active = isNavActive(pathname, item.key);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={active ? "page" : undefined}
+                aria-current={exact ? "page" : undefined}
                 data-active={active ? "true" : undefined}
                 className="site-nav-link inline-flex h-[60px] items-center whitespace-nowrap px-2.5 text-[14.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-[var(--accent)] xl:px-3.5"
               >
@@ -227,12 +234,13 @@ export default function SiteHeader() {
             aria-label="Menu di động"
           >
             {NAV_ITEMS.map((item) => {
+              const exact = isNavExact(pathname, item.href);
               const active = isNavActive(pathname, item.key);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  aria-current={active ? "page" : undefined}
+                  aria-current={exact ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={
                     active
@@ -241,7 +249,8 @@ export default function SiteHeader() {
                   }
                   style={{
                     color: active ? "var(--fg)" : "var(--muted)",
-                    borderColor: "var(--line)",
+                    borderTopColor: "var(--line)",
+                    borderBottomColor: "var(--line)",
                     borderLeftColor: active ? "var(--accent)" : undefined,
                   }}
                 >

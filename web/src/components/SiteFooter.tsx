@@ -98,10 +98,10 @@ export default function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/bai-viet/cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le/"
+                  href="/bai-viet/cach-pha-ca-phe-phin-ngon-chuan-ty-le/"
                   className="underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline"
                 >
-                  Pha phin &amp; Cold Brew
+                  Cách pha cà phê phin
                 </Link>
               </li>
             </ul>
@@ -178,7 +178,7 @@ export default function SiteFooter() {
           className="mt-12 flex flex-col gap-2 border-t pt-6 text-[13px] text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between"
           style={{ borderColor: "var(--line)" }}
         >
-          <span>© 2026 Thư Viện Cà Phê · Tri thức chuỗi giá trị cà phê Việt Nam</span>
+          <span>© 2026–2027 Thư Viện Cà Phê · Tri thức chuỗi giá trị cà phê Việt Nam</span>
           <span>
             {SITE_INDEXABLE
               ? "Tài liệu tra cứu mở · Có nguồn đối chiếu"

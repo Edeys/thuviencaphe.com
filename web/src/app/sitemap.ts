@@ -9,6 +9,12 @@ import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
+const STATIC_UPDATED = {
+  glossary: new Date("2026-12-31T00:00:00.000Z"),
+  editorial: new Date("2027-01-02T00:00:00.000Z"),
+  policy: new Date("2026-12-31T00:00:00.000Z"),
+} as const;
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const allArticles = getAllArticles();
   const siteLatest = getLatestUpdateDate(allArticles);
@@ -28,19 +34,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/tu-dien/`,
-      lastModified: siteLatest,
+      lastModified: STATIC_UPDATED.glossary,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/tac-gia/`,
-      lastModified: siteLatest,
+      lastModified: STATIC_UPDATED.editorial,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: `${SITE_URL}/chinh-sach/`,
-      lastModified: siteLatest,
+      lastModified: STATIC_UPDATED.policy,
       changeFrequency: "yearly",
       priority: 0.4,
     },

@@ -20,6 +20,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^cong-cu/tinh-ty-le-pha/?$ https://thuviencaphe.com/bai-viet/cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le/ [R=301,L]
   RewriteRule ^cong-cu/tra-cuu-giong-ca-phe/?$ https://thuviencaphe.com/bai-viet/giong-ca-phe-tr4-tr9-trs1-wasi/ [R=301,L]
   RewriteRule ^cong-cu/chan-doan-loi-chiet-xuat/?$ https://thuviencaphe.com/bai-viet/hieu-suat-chiet-xuat-ca-phe/ [R=301,L]
+  RewriteRule ^cong-cu/.+ https://thuviencaphe.com/kien-thuc/ [R=301,L]
   RewriteRule ^cong-cu/?$ https://thuviencaphe.com/kien-thuc/ [R=301,L]
 </IfModule>
 

@@ -4,9 +4,11 @@ import { PILLARS } from "@/data/pillars";
 export default function ValueChainStepper({
   activeSlug,
   totalArticles,
+  hideIndexLink = false,
 }: {
   activeSlug?: string;
   totalArticles?: number;
+  hideIndexLink?: boolean;
 }) {
   return (
     <div
@@ -76,12 +78,14 @@ export default function ValueChainStepper({
           })}
         </nav>
 
-        <Link
-          href="/kien-thuc/"
-          className="ml-auto hidden shrink-0 items-center whitespace-nowrap font-heading text-[12.5px] font-medium text-[var(--muted)] transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:inline-flex"
-        >
-          {totalArticles ? `Mục lục ${totalArticles} bài →` : "Mục lục bài viết →"}
-        </Link>
+        {!hideIndexLink && (
+          <Link
+            href="/kien-thuc/"
+            className="ml-auto hidden shrink-0 items-center whitespace-nowrap font-heading text-[12.5px] font-medium text-[var(--muted)] transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:inline-flex"
+          >
+            {totalArticles ? `Mục lục ${totalArticles} bài →` : "Mục lục bài viết →"}
+          </Link>
+        )}
       </div>
     </div>
   );

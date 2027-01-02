@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/generate-search-index.mjs && next build",
+    "search:index": "node scripts/generate-search-index.mjs",
     "start": "next start",
     "lint": "next lint",
     "assets:generate": "node scripts/generate-assets.mjs",

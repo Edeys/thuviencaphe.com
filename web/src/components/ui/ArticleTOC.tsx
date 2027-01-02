@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
 
 export interface TocHeading {
   id: string;
@@ -10,17 +9,9 @@ export interface TocHeading {
   level: 2 | 3;
 }
 
-export interface StageStep {
-  stage: string;
-  slug: string;
-  shortName: string;
-}
-
 export interface RelatedRailItem {
   slug: string;
   title: string;
-  readTime: string;
-  reason: string;
 }
 
 export function ReadingProgressBar() {
@@ -69,17 +60,11 @@ export function ReadingProgressBar() {
 
 export function EditorialSidebarTOC({
   headings,
-  currentStage,
-  stages,
   relatedItems,
-  clusterName,
   glossaryCount,
 }: {
   headings: TocHeading[];
-  currentStage: string;
-  stages: StageStep[];
   relatedItems?: RelatedRailItem[];
-  clusterName?: string;
   glossaryCount?: number;
 }) {
   const h2s = headings.filter((h) => h.level === 2);
@@ -142,7 +127,7 @@ export function EditorialSidebarTOC({
   return (
     <aside
       aria-label="Mục lục & mạch bài liên quan"
-      className="sticky top-20 max-h-[calc(100dvh-6rem)] space-y-5 overflow-y-auto border-l pl-6 pr-1"
+      className="tvcp-quiet-rail sticky top-20 max-h-[calc(100dvh-6rem)] space-y-6 overflow-y-auto border-l pl-5 pr-1"
       style={{ borderColor: "var(--line)" }}
     >
       {/* Block 1: Live section TOC */}
@@ -151,10 +136,7 @@ export function EditorialSidebarTOC({
           <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
             Trong bài này
           </p>
-          <span
-            className="text-[12px] font-semibold tabular-nums"
-            style={{ color: "var(--accent)" }}
-          >
+          <span className="text-[11.5px] font-medium tabular-nums text-[var(--muted)]">
             {progress}%
           </span>
         </div>
@@ -176,37 +158,21 @@ export function EditorialSidebarTOC({
         </nav>
       </div>
 
-      {/* Block 2: Live next reads */}
+      {/* Block 2: Clean title-only next reads */}
       {topRelated.length > 0 && (
         <div className="border-t pt-4" style={{ borderColor: "var(--line)" }}>
           <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
             Đọc tiếp cùng mạch
           </p>
-          {clusterName && (
-            <p className="mt-1 line-clamp-1 text-[11.5px] text-[var(--muted)]">
-              {clusterName}
-            </p>
-          )}
 
-          <ul className="mt-2.5 space-y-3">
+          <ul className="mt-2.5 space-y-2.5">
             {topRelated.map((item) => (
               <li key={item.slug}>
                 <Link
                   href={`/bai-viet/${item.slug}/`}
-                  className="group block"
+                  className="line-clamp-2 block text-[13px] leading-[1.4] text-[var(--fg)] transition-colors hover:text-[var(--accent)]"
                 >
-                  <span
-                    className="block truncate text-[11px] font-medium leading-tight"
-                    style={{ color: "var(--forest-ink)" }}
-                  >
-                    {item.reason}
-                  </span>
-                  <span className="mt-0.5 line-clamp-2 block text-[13px] font-medium leading-[1.36] text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
-                    {item.title}
-                  </span>
-                  <span className="mt-0.5 block text-[11.5px] text-[var(--muted)]">
-                    {item.readTime}
-                  </span>
+                  {item.title}
                 </Link>
               </li>
             ))}
@@ -214,50 +180,13 @@ export function EditorialSidebarTOC({
         </div>
       )}
 
-      {/* Block 3: Compact 01–06 stage pills + glossary link */}
+      {/* Block 3: Quiet glossary link */}
       <div className="border-t pt-4" style={{ borderColor: "var(--line)" }}>
-        <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-          Chuỗi giá trị 01–06
-        </p>
-        <ol
-          className="mt-2.5 flex flex-wrap items-center gap-1.5"
-          aria-label="Chuyển nhanh 6 chặng"
-        >
-          {stages.map((s) => {
-            const isHere = s.stage === currentStage;
-            return (
-              <li key={s.slug}>
-                <Link
-                  href={`/chuyen-muc/${s.slug}/`}
-                  title={`Chặng ${s.stage}: ${s.shortName}`}
-                  aria-label={`Chặng ${s.stage}: ${s.shortName}`}
-                  aria-current={isHere ? "page" : undefined}
-                  className="inline-flex size-7 items-center justify-center rounded-full border text-[11px] font-semibold tabular-nums transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                  style={
-                    isHere
-                      ? {
-                          background: "var(--forest)",
-                          borderColor: "var(--forest)",
-                          color: "#ffffff",
-                        }
-                      : {
-                          background: "var(--surface)",
-                          borderColor: "var(--line)",
-                          color: "var(--muted)",
-                        }
-                  }
-                >
-                  {s.stage}
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
         <Link
           href="/tu-dien/"
-          className="mt-3 inline-block text-[12.5px] font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline"
+          className="inline-block text-[12.5px] font-medium text-[var(--muted)] transition-colors hover:text-[var(--accent)] hover:underline"
         >
-          Tra cứu từ điển ({glossaryCount ?? 27} mục) →
+          Từ điển ({glossaryCount ?? 27} mục) →
         </Link>
       </div>
     </aside>
@@ -270,14 +199,13 @@ export function CompactMobileTOC({ headings }: { headings: TocHeading[] }) {
 
   return (
     <details
-      className="tvcp-disclosure group my-6 border-y xl:hidden"
+      className="tvcp-disclosure border-b py-3 xl:hidden"
       style={{ borderColor: "var(--line)" }}
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between py-3 font-heading text-[13px] font-semibold text-[var(--fg)]">
+      <summary className="tvcp-disclosure-trigger font-heading text-[13.5px] font-semibold text-[var(--fg)]">
         <span>Mục lục bài viết ({h2s.length} mục)</span>
-        <ChevronDown className="size-4 text-[var(--muted)] transition-transform group-open:rotate-180" />
       </summary>
-      <nav aria-label="Mục lục di động" className="space-y-2 pb-4 pt-1">
+      <nav aria-label="Mục lục di động" className="space-y-2 pb-1 pl-6 pt-3">
         {h2s.map((item) => (
           <a
             key={item.id}

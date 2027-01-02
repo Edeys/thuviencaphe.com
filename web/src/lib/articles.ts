@@ -43,15 +43,6 @@ export interface RelatedArticleWithReason {
   score: number;
 }
 
-export interface ArticleSearchItem {
-  slug: string;
-  title: string;
-  category: string;
-  excerpt: string;
-  stage: string;
-  keywords: string;
-}
-
 export interface ArticleMeta {
   slug: string;
   title: string;
@@ -76,6 +67,7 @@ export interface ArticleMeta {
   readTime: string;
   coverImage: string;
   coverAlt: string;
+  coverCaption?: string;
   author: string;
   authorId?: string;
   reviewer?: string;
@@ -89,6 +81,13 @@ export interface ArticleMeta {
 export interface ArticleRecord extends ArticleMeta {
   content: string;
   headings: ArticleHeading[];
+}
+
+export interface ClusterReadingPath {
+  cluster: SeoTopicCluster;
+  items: (ArticleMeta & { isCurrent: boolean; order: number })[];
+  totalCount: number;
+  isWindowed: boolean;
 }
 
 const ARTICLES_DIR = path.join(process.cwd(), "src", "content", "articles");
@@ -124,7 +123,31 @@ function extractHeadings(markdown: string): ArticleHeading[] {
   return result;
 }
 
-function mapFrontmatter(slug: string, data: Record<string, unknown>): ArticleMeta {
+function stripMdxToPlainText(markdown: string): string {
+  return markdown
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[`*_>#~|]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function computeReadTime(markdown: string, fallback?: unknown): string {
+  const words = stripMdxToPlainText(markdown)
+    .split(/\s+/)
+    .filter(Boolean).length;
+  if (words > 0) {
+    const minutes = Math.max(3, Math.ceil(words / 210));
+    return `${minutes} phút đọc`;
+  }
+  return String(fallback ?? "5 phút đọc");
+}
+
+function mapFrontmatter(
+  slug: string,
+  data: Record<string, unknown>,
+  content: string
+): ArticleMeta {
   const date = String(data.date ?? "2026-12-30");
   return {
     slug,
@@ -151,9 +174,10 @@ function mapFrontmatter(slug: string, data: Record<string, unknown>): ArticleMet
     quickAnswer: String(data.quickAnswer ?? data.excerpt ?? ""),
     date,
     updatedAt: String(data.updatedAt ?? date),
-    readTime: String(data.readTime ?? "6 phút đọc"),
+    readTime: computeReadTime(content, data.readTime),
     coverImage: String(data.coverImage ?? "/images/harvest.webp"),
     coverAlt: String(data.coverAlt ?? ""),
+    coverCaption: data.coverCaption ? String(data.coverCaption) : undefined,
     author: String(data.author ?? "Ban biên tập Thư Viện Cà Phê"),
     authorId: data.authorId ? String(data.authorId) : undefined,
     reviewer: data.reviewer ? String(data.reviewer) : undefined,
@@ -179,8 +203,8 @@ export function getAllArticles(): ArticleMeta[] {
   const items = files.map((file) => {
     const slug = file.replace(/\.mdx$/, "");
     const raw = fs.readFileSync(path.join(ARTICLES_DIR, file), "utf8");
-    const { data } = matter(raw);
-    return mapFrontmatter(slug, data);
+    const { data, content } = matter(raw);
+    return mapFrontmatter(slug, data, content);
   });
 
   return items.sort((a, b) => {
@@ -198,7 +222,7 @@ export function getArticleBySlug(slug: string): ArticleRecord | null {
   const raw = fs.readFileSync(fullPath, "utf8");
   const { data, content } = matter(raw);
   return {
-    ...mapFrontmatter(slug, data),
+    ...mapFrontmatter(slug, data, content),
     content,
     headings: extractHeadings(content),
   };
@@ -221,62 +245,30 @@ export function getAdjacentArticles(slug: string): {
   };
 }
 
-function normalizeSearchText(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/đ/g, "d")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
-function stripMdxToPlainText(markdown: string): string {
-  return markdown
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/[`*_>#~|]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-export function getArticleSearchItems(): ArticleSearchItem[] {
-  if (!fs.existsSync(ARTICLES_DIR)) return [];
-  const all = getAllArticles();
-  return all.map((meta) => {
-    const fullPath = path.join(ARTICLES_DIR, `${meta.slug}.mdx`);
-    const raw = fs.readFileSync(fullPath, "utf8");
-    const { content } = matter(raw);
-    const clusterName = getClusterById(meta.clusterId)?.name ?? "";
-    const faqText = meta.faq.map((item) => `${item.q} ${item.a}`).join(" ");
-    const combined = [
-      meta.category,
-      clusterName,
-      meta.primaryKeyword ?? "",
-      meta.quickAnswer,
-      meta.takeaways.join(" "),
-      faqText,
-      stripMdxToPlainText(content),
-    ].join(" ");
-    const uniqueTokens = Array.from(
-      new Set(normalizeSearchText(combined).split(" ").filter(Boolean))
-    );
-    return {
-      slug: meta.slug,
-      title: meta.title,
-      category: meta.category,
-      excerpt: meta.excerpt,
-      stage: meta.stage,
-      keywords: uniqueTokens.join(" "),
-    };
-  });
-}
-
 const LEVEL_ORDER: Record<ReadingLevel, number> = {
   basic: 0,
   intermediate: 1,
   advanced: 2,
 };
+
+export function compareClusterArticles(
+  a: Pick<ArticleMeta, "slug" | "articleRole" | "level" | "date">,
+  b: Pick<ArticleMeta, "slug" | "articleRole" | "level" | "date">,
+  hubSlug?: string
+): number {
+  const hubDiff =
+    Number(b.slug === hubSlug || b.articleRole === "hub") -
+    Number(a.slug === hubSlug || a.articleRole === "hub");
+  if (hubDiff !== 0) return hubDiff;
+
+  const levelA = a.level ? LEVEL_ORDER[a.level] : 3;
+  const levelB = b.level ? LEVEL_ORDER[b.level] : 3;
+  if (levelA !== levelB) return levelA - levelB;
+
+  const dateCmp = a.date.localeCompare(b.date);
+  if (dateCmp !== 0) return dateCmp;
+  return a.slug.localeCompare(b.slug);
+}
 
 function getTopicDomain(primaryTopic?: string): string | undefined {
   if (!primaryTopic) return undefined;
@@ -302,13 +294,17 @@ function countSharedTags(a: string[], b: string[]): number {
 /**
  * Scores and explains related articles using topic clusters, research domains,
  * hub status, shared species/methods, pillars, and adjacent value-chain stages.
+ * Optional `excludeSlugs` prevents duplicating items already shown in the cluster path.
  */
 export function getRelatedArticlesDetailed(
   current: ArticleMeta,
-  limit = 5
+  limit = 5,
+  excludeSlugs?: Set<string>
 ): RelatedArticleWithReason[] {
   if (limit <= 0) return [];
-  const all = getAllArticles().filter((a) => a.slug !== current.slug);
+  const all = getAllArticles().filter(
+    (a) => a.slug !== current.slug && !excludeSlugs?.has(a.slug)
+  );
   const explicitSet = new Set(current.relatedSlugs);
   const currentDomain = getTopicDomain(current.primaryTopic);
   const currentStage = Number.parseInt(current.stage, 10) || 0;
@@ -383,13 +379,14 @@ export function getRelatedArticles(
 }
 
 /**
- * Returns the pedagogically ordered reading path for the article's cluster
- * when the cluster has at least 2 published essays.
+ * Returns the pedagogically ordered reading path for the article's cluster,
+ * windowed to at most `maxItems` (hub + local neighborhood around current)
+ * so large clusters (15–50+ articles) stay compact on every article page.
  */
-export function getClusterReadingPath(current: ArticleMeta): {
-  cluster: SeoTopicCluster;
-  items: (ArticleMeta & { isCurrent: boolean })[];
-} | null {
+export function getClusterReadingPath(
+  current: ArticleMeta,
+  maxItems = 6
+): ClusterReadingPath | null {
   if (!current.clusterId) return null;
   const cluster = getClusterById(current.clusterId);
   if (!cluster) return null;
@@ -397,26 +394,45 @@ export function getClusterReadingPath(current: ArticleMeta): {
   const matches = getAllArticles().filter((a) => a.clusterId === cluster.id);
   if (matches.length < 2) return null;
 
-  const ordered = matches.sort((a, b) => {
-    const hubDiff =
-      Number(b.articleRole === "hub") - Number(a.articleRole === "hub");
-    if (hubDiff !== 0) return hubDiff;
+  const ordered = matches.sort((a, b) =>
+    compareClusterArticles(a, b, cluster.hubSlug)
+  );
+  const full = ordered.map((item, idx) => ({
+    ...item,
+    isCurrent: item.slug === current.slug,
+    order: idx + 1,
+  }));
 
-    const levelA = a.level ? LEVEL_ORDER[a.level] : 3;
-    const levelB = b.level ? LEVEL_ORDER[b.level] : 3;
-    if (levelA !== levelB) return levelA - levelB;
+  if (full.length <= maxItems) {
+    return {
+      cluster,
+      items: full,
+      totalCount: full.length,
+      isWindowed: false,
+    };
+  }
 
-    const dateCmp = a.date.localeCompare(b.date);
-    if (dateCmp !== 0) return dateCmp;
-    return a.slug.localeCompare(b.slug);
-  });
+  const currentIdx = Math.max(
+    0,
+    full.findIndex((item) => item.isCurrent)
+  );
+  const pickedIndices = new Set<number>([0, currentIdx]);
+  for (let delta = 1; pickedIndices.size < maxItems && delta < full.length; delta++) {
+    if (currentIdx + delta < full.length) pickedIndices.add(currentIdx + delta);
+    if (pickedIndices.size < maxItems && currentIdx - delta >= 0) {
+      pickedIndices.add(currentIdx - delta);
+    }
+  }
+
+  const items = Array.from(pickedIndices)
+    .sort((a, b) => a - b)
+    .map((idx) => full[idx]);
 
   return {
     cluster,
-    items: ordered.map((item) => ({
-      ...item,
-      isCurrent: item.slug === current.slug,
-    })),
+    items,
+    totalCount: full.length,
+    isWindowed: true,
   };
 }
 

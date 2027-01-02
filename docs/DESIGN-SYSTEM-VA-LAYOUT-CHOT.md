@@ -1,6 +1,6 @@
 # DESIGN SYSTEM & ĐẶC TẢ LAYOUT ĐÃ CHỐT (VARIANT B)
 
-> Phiên bản chốt: **Variant B — Tạp chí Tri thức Mở × Chuỗi Giá Trị 01 → 06**  
+> Phiên bản chốt cứng (02/01/2027): **Phương án A — Tạp chí Tối Giản (Ít chữ · Thoáng mắt · Tập trung vào Content) × Chuỗi Giá Trị 01 → 06**  
 > Nguồn kích thước/nhịp đọc: kế thừa từ `dautudatnongnghiep.com` (`Lexend` + `Roboto`, `15.5px / 1.75`).  
 > Nguồn màu sắc: bảng màu đặc trưng **Xanh Lá Cà Phê Tây Nguyên × Đồng Rang × Giấy Ấm × Mực Espresso** (Light & Dark Mode).
 
@@ -51,7 +51,7 @@
 ### Breakpoints chuẩn
 - Container chung: `max-w-6xl mx-auto px-4` (`1152px`).
 - Header bar: `max-w-7xl mx-auto px-4` (`1280px`).
-- Bài viết 2 cột: bật tại **`xl` (`>= 1280px`)** với `xl:grid-cols-[minmax(0,740px)_250px] xl:justify-between`. Dưới `1280px` tự thu về 1 cột kèm `<CompactMobileTOC />`.
+- Bài viết 2 cột: bật tại **`xl` (`>= 1280px`)** với `xl:grid-cols-[minmax(0,660px)_256px] xl:justify-between`. Dưới `1280px` tự thu về 1 cột kèm `<CompactMobileTOC />`.
 - Kiểm thử bắt buộc ở 2 khung nhìn chuẩn: Desktop `1440×900` và Mobile `390×844` (`0` tràn ngang).
 
 ---
@@ -59,31 +59,27 @@
 ## 3. Wireframe chi tiết cho 6 loại trang
 
 ### 3.1. Trang chủ `/` (`web/src/app/page.tsx`)
-1. **Tầng 1 — Airy White Masthead (`border-b`)**: trái gồm eyebrow + H1 + mô tả ngắn; phải gồm `<HomeSearchTrigger />` (pill `⌘K`).
-2. **Tầng 2 — `<ValueChainStepper />`**: dải ngang 6 chặng `01 → 06` cuộn ngang gọn trên mobile.
-3. **Tầng 3 — Mặt báo bất đối xứng 12 cột**: trái `lg:col-span-7` (1 bài tiêu điểm `16/10` trỏ `/bai-viet/[slug]/`), phải `lg:col-span-5` chia `border-l` (4 bài đánh số `01–04`, hairline `divide-y`, thumbnail `80×80`). Đảm bảo hiển thị **5 bài thật ngay màn hình đầu Desktop**.
-4. **Tầng 4 — Bản đồ 6 chặng (`id="chuoi-gia-tri"`, nền `--surface`, `border-y`)**: lưới `2×3` hairline trên (`border-t` màu `--fg`), số chặng `28px` dùng `--forest-ink`, mô tả và link bài đầu tiên của chặng.
-5. **Tầng 5 — Spotlight 50/50**: 2 bài tìm kiếm cao tại Việt Nam (`Cà phê mộc`, `Fine Robusta`).
-6. **Tầng 6 — Từ điển hairline 2 cột + Dải neo `.brand-banner` ở đáy**: 6 thuật ngữ cốt lõi dạng dòng mảnh + duy nhất 1 khối `.brand-banner` bo `rounded-2xl` giới thiệu E-E-A-T và dẫn sang `/tac-gia/`.
+1. **Nhịp 1 — Đầu trang thoáng + `<ValueChainStepper />`**: H1 + 1 dòng định vị gọn bên trái, `<HomeSearchTrigger />` bên phải; ngay dưới là dải ngang 6 chặng `01 → 06`.
+2. **Nhịp 2 — Tâm điểm đọc 50/50**: Trái (`lg:col-span-6`) giữ **đúng 1 ảnh lớn** (`16/10`) cho bài tiêu điểm + tiêu đề + 1 đoạn dẫn ngắn; phải (`lg:col-span-6`, `border-l`) là **5 dòng cốt lõi thuần chữ** (`01–05` + Tiêu đề + số phút đọc, không thumbnail, không ngày tháng).
+3. **Nhịp 3 — Mục lục 6 chặng (`id="chuoi-gia-tri"`, nền `--surface`, `border-y`)**: Kiểu mục lục sách — chỉ Số chặng + Tên chặng + 3 tiêu đề bài + `Xem cả N bài →`. Bên dưới là 1 hàng **Từ điển nhanh** gọn và dải `.brand-banner` neo đáy mỏng nhẹ dẫn sang `/tac-gia/`.
 
 ### 3.2. Bài viết chi tiết `/bai-viet/[slug]/` (`web/src/app/bai-viet/[slug]/page.tsx`)
 - `<ReadingProgressBar />` `2px` dưới header.
 - Breadcrumb gọn: `Trang chủ › Kiến thức › Chặng XX: Tên chặng`.
-- Header tối đa `max-w-3xl`: eyebrow → H1 (`26/36px`) → `quickAnswer` dẫn trực diện (`16.5px`) → thanh metadata hairline `border-t`.
-- Grid `740px + 250px` sticky rail bên phải (`xl:`):
-  - **Cột trái**: ảnh hero `16/9` + `<figcaption>` → **duy nhất 1 strip `Tóm tắt 30 giây`** (`border-l-[3px]` màu `--forest-ink`) → `<CompactMobileTOC />` (`< xl`) → thân bài `.prose-body` → FAQ hairline (`divide-y border-y`, mở mặc định câu 1) → Nguồn đối chiếu hairline → Ghi chú biên tập E-E-A-T hairline → Điều hướng Bài trước / Bài tiếp hairline.
-  - **Cột phải (`>= xl`)**: `<EditorialSidebarTOC />` sticky, không viền hộp, gồm % tiến độ đọc + mục lục H2 + định vị 6 chặng + link từ điển.
-- Đáy trang (`border-t pt-10`): **Bài viết liên quan** lưới 3 cột frameless (ưu tiên cùng chặng trước).
+- Header tối đa `max-w-3xl`: `Chặng · X phút đọc` → H1 (`26/36px`) → `quickAnswer` (`16px`, không hộp) → byline hairline gồm `Tác giả · Cập nhật <time>` (+ huy hiệu duyệt nếu đã xác thực) và link `Mạch đọc tiếp ↓`.
+- Grid `660px + 256px` sticky rail bên phải (`xl:`):
+  - **Cột trái**: ảnh hero `16/9` + `<figcaption>` gọn → **1 dải `<details>` `Tóm tắt 30 giây` đóng mặc định** → `<CompactMobileTOC />` (`< xl`) → thân bài `.prose-body`.
+  - **Cột phải (`>= xl`)**: `<EditorialSidebarTOC />` sticky (đủ tương phản WCAG AA), gồm % tiến độ + mục lục H2 + 3 bài đọc tiếp + link từ điển.
+- Ngay sau thân bài: **`#mach-doc-lien-quan` (`<RelatedDiscovery />`)** — lộ trình chuyên đề đánh số tối đa 6 bài + **3 bài liên quan có ảnh gọn** (đã loại trùng, chỉ Ảnh + Tiêu đề + số phút đọc) + Prev/Next hairline.
+- Cuối trang (`max-w-[660px]`): FAQ hairline `<details>` đóng mặc định + **1 dòng `<details>` `Nguồn đối chiếu & Ghi chú biên tập`**.
 
 ### 3.3. Chuyên mục chặng `/chuyen-muc/[slug]/` (`web/src/app/chuyen-muc/[slug]/page.tsx`)
-- Airy White Masthead 12 cột: trái (`lg:col-span-7`) breadcrumb + eyebrow `Chặng XX / 06` + H1 + mô tả + `.chip-pill` từ khóa; phải (`lg:col-span-5`) ảnh đại diện chặng `16/10`.
-- `<ValueChainStepper activeSlug={pillar.slug} />` highlight chặng hiện tại (`bg: var(--forest)`, chữ trắng).
-- Lưới 3 cột bài viết frameless + điều hướng Chặng trước / Chặng sau hairline.
+- Airy White Masthead 12 cột: trái (`lg:col-span-7`) breadcrumb + `Chặng XX / 06 · N bài` + H1 + mô tả; phải (`lg:col-span-5`) 1 ảnh đại diện chặng `16/10`.
+- `<ValueChainStepper activeSlug={pillar.slug} />`.
+- `<PillarArticleBrowser />`: thanh lọc nhánh đồng bộ `?nhanh=`, hiển thị mục lục 1 dòng thuần chữ theo từng nhánh (có `id={cluster.id}`, mô tả ngắn trong SSR và nút xem thêm khi > 15 bài) + Prev/Next chặng hairline.
 
 ### 3.4. Toàn bộ kiến thức `/kien-thuc/` (`web/src/app/kien-thuc/page.tsx`)
-- Airy White Masthead (trái: breadcrumb + eyebrow + H1 + mô tả; phải: `<HomeSearchTrigger />`).
-- `<ValueChainStepper />`.
-- Lưới 3 cột frameless toàn bộ bài viết sắp theo `01 → 06`.
+- Airy White Masthead gọn + `<ValueChainStepper hideIndexLink />` + `<KnowledgeDirectory />` (lọc từ khóa/chặng/cấp độ + mục lục 1 dòng thuần chữ nhóm theo `01 → 06`).
 
 ### 3.5. Từ điển thuật ngữ `/tu-dien/` (`web/src/app/tu-dien/page.tsx`)
 - Airy White Masthead (`max-w-2xl`).

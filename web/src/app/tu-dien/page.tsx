@@ -3,35 +3,16 @@ import EditorialBreadcrumb from "@/components/EditorialBreadcrumb";
 import GlossaryBrowser from "@/components/ui/GlossaryBrowser";
 import JsonLd from "@/components/seo/JsonLd";
 import { GLOSSARY_TERMS } from "@/data/glossary";
+import { buildPageMetadata } from "@/lib/metadata";
 import { buildBreadcrumbSchema, buildGlossarySchema } from "@/lib/schema";
-import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const PAGE_DESC = `Tra cứu nhanh ${GLOSSARY_TERMS.length} thuật ngữ cốt lõi về giải phẫu quả, sơ chế, lên men, hóa học rang, chiết xuất và tiêu chuẩn Fine Robusta tại Việt Nam.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Từ điển Thuật ngữ Cà phê",
   description: PAGE_DESC,
-  alternates: { canonical: "/tu-dien/" },
-  openGraph: {
-    title: `Từ điển Thuật ngữ Cà phê | ${SITE_NAME}`,
-    description: PAGE_DESC,
-    url: `${SITE_URL}/tu-dien/`,
-    images: [
-      {
-        url: DEFAULT_OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: `Từ điển Thuật ngữ Cà phê | ${SITE_NAME}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Từ điển Thuật ngữ Cà phê | ${SITE_NAME}`,
-    description: PAGE_DESC,
-    images: [DEFAULT_OG_IMAGE],
-  },
-};
+  path: "/tu-dien/",
+});
 
 export default function GlossaryPage() {
   const breadcrumbSchema = buildBreadcrumbSchema([

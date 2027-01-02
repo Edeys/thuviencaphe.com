@@ -74,6 +74,7 @@ export default function TermPopover({
         id={panelId}
         popover="auto"
         role="dialog"
+        data-no-prose=""
         aria-label={term.term}
         ref={panel}
         onToggle={(event) => setOpen(event.newState === "open")}

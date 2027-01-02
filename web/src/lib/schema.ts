@@ -3,12 +3,12 @@ import type {
   Article,
   BreadcrumbList,
   CollectionPage,
+  ContactPage,
   DefinedTermSet,
   FAQPage,
   ImageObject,
   Organization,
   Person,
-  WebApplication,
   WebSite,
   WithContext,
 } from "schema-dts";
@@ -51,8 +51,13 @@ export function buildImageObject(
   const entry = Object.hasOwn(MANIFEST, pathOrUrl) ? MANIFEST[pathOrUrl] : undefined;
   return {
     "@type": "ImageObject",
-    url: toAbsoluteUrl(pathOrUrl),
-    ...(entry ? { width: `${entry.width}`, height: `${entry.height}` } : {}),
+    url: toAbsoluteUrl(entry?.defaultSrc ?? pathOrUrl),
+    ...(entry
+      ? {
+          width: entry.width as unknown as string,
+          height: entry.height as unknown as string,
+        }
+      : {}),
     ...(caption ? { caption } : {}),
   };
 }
@@ -63,8 +68,8 @@ export function buildOrganizationSchema(): WithContext<Organization> {
     "@id": LOGO_ID,
     url: toAbsoluteUrl(SITE_LOGO_URL),
     contentUrl: toAbsoluteUrl(SITE_LOGO_URL),
-    width: "512",
-    height: "512",
+    width: 512 as unknown as string,
+    height: 512 as unknown as string,
     caption: SITE_NAME,
   };
 
@@ -77,6 +82,7 @@ export function buildOrganizationSchema(): WithContext<Organization> {
     description: SITE_DESCRIPTION,
     logo,
     image: { "@id": LOGO_ID },
+    founder: { "@id": AUTHORS["xuan-loi"].url },
     publishingPrinciples: `${SITE_URL}/tac-gia/`,
     contactPoint: {
       "@type": "ContactPoint",
@@ -120,6 +126,12 @@ export function buildBreadcrumbSchema(
   };
 }
 
+function toIsoDate(dateStr: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(dateStr)
+    ? `${dateStr}T00:00:00+07:00`
+    : dateStr;
+}
+
 export function buildArticleSchema(
   article: ArticleRecord,
   pillar?: ValueChainPillar
@@ -132,7 +144,7 @@ export function buildArticleSchema(
     .split(/\s+/)
     .filter(Boolean).length;
 
-  const authorNode: Person | Organization =
+  const authorNode: Person | Organization | { "@id": string } =
     authorProfile.type === "Person"
       ? {
           "@type": "Person",
@@ -140,14 +152,19 @@ export function buildArticleSchema(
           name: authorProfile.name,
           jobTitle: authorProfile.role,
           url: authorProfile.url,
+          worksFor: { "@id": ORG_ID },
           ...(authorProfile.sameAs?.length ? { sameAs: authorProfile.sameAs } : {}),
         }
-      : {
-          "@type": "Organization",
-          "@id": authorProfile.url,
-          name: authorProfile.name,
-          url: authorProfile.url,
-        };
+      : { "@id": ORG_ID };
+
+  const keywordSet = new Set<string>();
+  if (article.primaryKeyword?.trim()) {
+    keywordSet.add(article.primaryKeyword.trim());
+  }
+  if (article.category?.trim()) {
+    keywordSet.add(article.category.trim());
+  }
+  const keywords = Array.from(keywordSet).join(", ");
 
   return {
     "@context": "https://schema.org",
@@ -156,8 +173,8 @@ export function buildArticleSchema(
     headline: article.title,
     description: article.seoDescription ?? article.excerpt,
     image: buildImageObject(article.coverImage, article.coverAlt),
-    datePublished: article.date,
-    dateModified: article.updatedAt,
+    datePublished: toIsoDate(article.date),
+    dateModified: toIsoDate(article.updatedAt),
     inLanguage: "vi-VN",
     wordCount,
     articleSection: pillar ? pillar.name : article.category,
@@ -168,9 +185,7 @@ export function buildArticleSchema(
       "@type": "WebPage",
       "@id": url,
     },
-    ...(pillar?.focusKeywords.length
-      ? { keywords: pillar.focusKeywords.join(", ") }
-      : {}),
+    ...(keywords ? { keywords } : {}),
     ...(article.references.length > 0
       ? {
           citation: article.references.map((ref) =>
@@ -263,9 +278,23 @@ export function buildAboutPageSchema(): WithContext<AboutPage> {
     primaryImageOfPage: {
       "@type": "ImageObject",
       url: toAbsoluteUrl(DEFAULT_OG_IMAGE),
-      width: "1200",
-      height: "630",
+      width: 1200 as unknown as string,
+      height: 630 as unknown as string,
     },
+    mainEntity: { "@id": ORG_ID },
+  };
+}
+
+export function buildContactPageSchema(): WithContext<ContactPage> {
+  const url = `${SITE_URL}/chinh-sach/`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${url}#page`,
+    name: `Chính sách, Đính chính & Liên hệ — ${SITE_NAME}`,
+    url,
+    inLanguage: "vi-VN",
+    isPartOf: { "@id": WEBSITE_ID },
     mainEntity: { "@id": ORG_ID },
   };
 }
@@ -282,32 +311,6 @@ export function buildFounderPersonSchema(): WithContext<Person> {
     url: founder.url,
     knowsAbout: founder.knowsAbout,
     worksFor: { "@id": ORG_ID },
-  };
-}
-
-export function buildWebApplicationSchema(opts: {
-  name: string;
-  description: string;
-  path: string;
-  applicationCategory?: string;
-}): WithContext<WebApplication> {
-  const url = toAbsoluteUrl(opts.path);
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "@id": `${url}#app`,
-    name: opts.name,
-    description: opts.description,
-    url,
-    inLanguage: "vi-VN",
-    applicationCategory: opts.applicationCategory ?? "UtilitiesApplication",
-    operatingSystem: "Any",
-    isAccessibleForFree: true,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "VND",
-    },
-    publisher: { "@id": ORG_ID },
+    ...(founder.sameAs?.length ? { sameAs: founder.sameAs } : {}),
   };
 }
