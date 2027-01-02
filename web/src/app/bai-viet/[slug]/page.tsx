@@ -10,8 +10,9 @@ import {
   getAllArticles,
   getArticleBySlug,
   getClusterReadingPath,
-  getRelatedArticlesDetailed,
+  getMagazineRelatedArticles,
   slugifyHeading,
+  stripStageKicker,
 } from "@/lib/articles";
 import { GLOSSARY_TERMS } from "@/data/glossary";
 import { getPillarBySlug } from "@/data/pillars";
@@ -133,60 +134,47 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   const pillar = getPillarBySlug(article.pillarSlug);
-  const clusterPath = getClusterReadingPath(article, 6);
+  const clusterPath = getClusterReadingPath(article, 8);
   const authorProfile = resolveAuthor(article.authorId, article.author);
   const { prev, next } = getAdjacentArticles(article.slug);
 
-  // Deduplicate Tier 2 photo cards against Tier 1 cluster path items
-  const clusterSlugs = new Set(clusterPath?.items.map((i) => i.slug) ?? []);
-  const relatedDetailed = getRelatedArticlesDetailed(article, 3, clusterSlugs);
-  const fallbackRelated =
-    relatedDetailed.length >= 3
-      ? relatedDetailed
-      : getRelatedArticlesDetailed(article, 3);
+  // Magazine-first related cards: 6 visual cards with strictly unique covers (never repeating hero image)
+  const magazineRelated = getMagazineRelatedArticles(article, 6);
+  const relatedSlugSet = new Set(magazineRelated.map((r) => r.article.slug));
 
-  // Sidebar quick reads: next article in cluster (if any) + top cross-cluster reads
-  const railSeen = new Set<string>([article.slug]);
-  const railRelated: { slug: string; title: string }[] = [];
-  if (clusterPath) {
-    const curIdx = clusterPath.items.findIndex((item) => item.isCurrent);
-    const nextInCluster =
-      curIdx >= 0 && curIdx + 1 < clusterPath.items.length
-        ? clusterPath.items[curIdx + 1]
-        : clusterPath.items.find((item) => !item.isCurrent);
-    if (nextInCluster && !railSeen.has(nextInCluster.slug)) {
-      railSeen.add(nextInCluster.slug);
-      railRelated.push({
-        slug: nextInCluster.slug,
-        title: nextInCluster.title,
-      });
-    }
-  }
-  for (const item of fallbackRelated) {
-    if (railRelated.length >= 3) break;
-    if (!railSeen.has(item.article.slug)) {
-      railSeen.add(item.article.slug);
-      railRelated.push({
-        slug: item.article.slug,
-        title: item.article.title,
-      });
-    }
-  }
+  // Compact unnumbered same-topic list below visual cards (excluding current article & deduplicated)
+  const clusterOtherItems = clusterPath
+    ? clusterPath.items.filter((item) => !item.isCurrent)
+    : [];
+  const dedupedClusterItems = clusterOtherItems.filter(
+    (item) => !relatedSlugSet.has(item.slug)
+  );
+  const sameTopicItems = (
+    dedupedClusterItems.length >= 2 ? dedupedClusterItems : clusterOtherItems
+  ).slice(0, 5);
+
+  // Sidebar quick reads ("Có thể bạn sẽ thích")
+  const railRelated = magazineRelated.slice(0, 3).map((item) => ({
+    slug: item.article.slug,
+    title: item.article.title,
+  }));
 
   const hasVerifiedReview = Boolean(
     article.reviewer && !/^chờ rà soát/i.test(article.reviewer.trim())
   );
   const caption = formatEditorialCaption(article.coverAlt, article.coverCaption);
+  const topicDisplayName =
+    pillar?.name ?? stripStageKicker(article.kicker) ?? article.category;
 
   const path = `/bai-viet/${article.slug}/`;
   const articleSchema = buildArticleSchema(article, pillar);
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Trang chủ", path: "/" },
-    { name: "Kiến thức", path: "/kien-thuc/" },
+    { name: "Khám phá", path: "/kien-thuc/" },
     ...(pillar
       ? [
           {
-            name: `Chặng ${pillar.stage}: ${pillar.name}`,
+            name: pillar.name,
             path: `/chuyen-muc/${pillar.slug}/`,
           },
         ]
@@ -206,11 +194,11 @@ export default async function ArticlePage({
         currentIsLast={false}
         items={[
           { label: "Trang chủ", href: "/" },
-          { label: "Kiến thức", href: "/kien-thuc/" },
+          { label: "Khám phá", href: "/kien-thuc/" },
           ...(pillar
             ? [
                 {
-                  label: `Chặng ${pillar.stage}: ${pillar.name}`,
+                  label: pillar.name,
                   href: `/chuyen-muc/${pillar.slug}/`,
                 },
               ]
@@ -219,15 +207,25 @@ export default async function ArticlePage({
       />
 
       <article className="mt-6">
-        {/* Quiet Monograph Header — trustworthy byline + visible update date */}
+        {/* Editorial Magazine Header — natural sapo + clean byline */}
         <header className="max-w-3xl">
           <p className="t-meta tabular-nums">
-            <span
-              className="font-heading font-semibold"
-              style={{ color: "var(--forest-ink)" }}
-            >
-              {pillar ? pillar.name : article.category}
-            </span>
+            {pillar ? (
+              <Link
+                href={`/chuyen-muc/${pillar.slug}/`}
+                className="font-heading font-semibold uppercase tracking-[0.12em] underline-offset-4 hover:underline"
+                style={{ color: "var(--forest-ink)" }}
+              >
+                {topicDisplayName}
+              </Link>
+            ) : (
+              <span
+                className="font-heading font-semibold uppercase tracking-[0.12em]"
+                style={{ color: "var(--forest-ink)" }}
+              >
+                {topicDisplayName}
+              </span>
+            )}
             <span aria-hidden="true"> · </span>
             <span>{article.readTime}</span>
           </p>
@@ -236,8 +234,9 @@ export default async function ArticlePage({
             {article.title}
           </h1>
 
+          {/* Natural editorial sapo/lead deck (keeps story curiosity intact) */}
           <p className="mt-4 text-[16px] leading-[1.68] text-[var(--muted)]">
-            {article.quickAnswer}
+            {article.excerpt}
           </p>
 
           <div
@@ -251,7 +250,10 @@ export default async function ArticlePage({
               {authorProfile.name}
             </Link>
             <span aria-hidden="true">·</span>
-            <time dateTime={article.updatedAt} className="whitespace-nowrap tabular-nums">
+            <time
+              dateTime={article.updatedAt}
+              className="whitespace-nowrap tabular-nums"
+            >
               Cập nhật {article.updatedAt}
             </time>
             {hasVerifiedReview && (
@@ -267,12 +269,6 @@ export default async function ArticlePage({
                 </span>
               </>
             )}
-            <a
-              href="#mach-doc-lien-quan"
-              className="font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline sm:ml-auto"
-            >
-              Mạch đọc tiếp ↓
-            </a>
           </div>
         </header>
 
@@ -295,23 +291,37 @@ export default async function ArticlePage({
               <figcaption className="t-meta mt-2">{caption.text}</figcaption>
             </figure>
 
-            {/* Single collapsible 30-second summary strip below hero */}
-            {article.takeaways.length > 0 && (
+            {/* Single collapsible Quick Summary strip housing quickAnswer + takeaways */}
+            {(article.quickAnswer || article.takeaways.length > 0) && (
               <details
                 className="tvcp-disclosure mt-6 border-y py-3"
                 style={{ borderColor: "var(--line)" }}
               >
                 <summary className="tvcp-disclosure-trigger font-heading text-[13.5px] font-semibold text-[var(--fg)]">
-                  <span>Tóm tắt 30 giây</span>
-                  <span className="t-meta ml-auto tabular-nums">
-                    {article.takeaways.length} ý chính
-                  </span>
+                  <span>Tóm tắt nhanh</span>
+                  {article.takeaways.length > 0 && (
+                    <span className="t-meta ml-auto tabular-nums">
+                      {article.takeaways.length} điểm chính
+                    </span>
+                  )}
                 </summary>
-                <ol className="mt-3 list-decimal space-y-1.5 pl-6 text-[14.5px] leading-relaxed text-[var(--fg)] marker:font-semibold marker:tabular-nums marker:text-[var(--forest-ink)]">
-                  {article.takeaways.map((item, i) => (
-                    <li key={i}>{item}</li>
-                  ))}
-                </ol>
+                <div className="mt-3 space-y-3 pl-6">
+                  {article.quickAnswer && (
+                    <p
+                      className="border-l-2 pl-3.5 text-[14.5px] leading-relaxed text-[var(--fg)]"
+                      style={{ borderColor: "var(--forest-ink)" }}
+                    >
+                      {article.quickAnswer}
+                    </p>
+                  )}
+                  {article.takeaways.length > 0 && (
+                    <ol className="list-decimal space-y-1.5 pl-4 text-[14.5px] leading-relaxed text-[var(--muted)] marker:font-semibold marker:tabular-nums marker:text-[var(--forest-ink)]">
+                      {article.takeaways.map((item, i) => (
+                        <li key={i}>{item}</li>
+                      ))}
+                    </ol>
+                  )}
+                </div>
               </details>
             )}
 
@@ -348,15 +358,20 @@ export default async function ArticlePage({
         </div>
       </article>
 
-      {/* Immediately after content: Deduplicated Next-Read Flow */}
+      {/* Magazine-First Discovery: Visual Cards FIRST + Unnumbered Same-Topic List + Prev/Next */}
       <RelatedDiscovery
-        pillar={
-          pillar
-            ? { slug: pillar.slug, stage: pillar.stage, name: pillar.name }
-            : undefined
+        pillar={pillar ? { slug: pillar.slug, name: pillar.name } : undefined}
+        relatedDetailed={magazineRelated}
+        sameTopic={
+          clusterPath && sameTopicItems.length > 0
+            ? {
+                clusterId: clusterPath.cluster.id,
+                clusterName: clusterPath.cluster.name,
+                totalCount: clusterPath.totalCount,
+                items: sameTopicItems,
+              }
+            : null
         }
-        clusterPath={clusterPath}
-        relatedDetailed={fallbackRelated}
         prev={prev}
         next={next}
       />
@@ -469,7 +484,7 @@ export default async function ArticlePage({
                   href={`/tac-gia/#${authorProfile.id}`}
                   className="font-medium text-[var(--accent)] hover:underline"
                 >
-                  Nguyên tắc biên tập
+                  Về dự án &amp; nguyên tắc biên tập
                 </Link>{" "}
                 ·{" "}
                 <Link

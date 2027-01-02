@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PILLARS } from "@/data/pillars";
+import { getTopicNavLabel } from "@/lib/editorial";
 
 export default function ValueChainStepper({
   activeSlug,
@@ -17,7 +18,7 @@ export default function ValueChainStepper({
     >
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4">
         <span className="hidden shrink-0 font-heading text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)] lg:inline">
-          Chuỗi 01–06
+          Chủ đề
         </span>
         <span
           aria-hidden="true"
@@ -26,54 +27,30 @@ export default function ValueChainStepper({
         />
 
         <nav
-          aria-label="6 chặng chuỗi giá trị"
-          className="tvcp-stepper-scroll flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-2.5 [scrollbar-width:none]"
+          aria-label="Chủ đề cà phê"
+          className="tvcp-stepper-scroll flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto py-2.5 [scrollbar-width:none]"
         >
-          {PILLARS.map((pillar, idx) => {
+          {PILLARS.map((pillar) => {
             const isActive = pillar.slug === activeSlug;
+            const label = getTopicNavLabel(pillar.slug, pillar.shortName);
             return (
-              <div
+              <Link
                 key={pillar.slug}
-                className="flex shrink-0 snap-start items-center gap-1"
+                href={`/chuyen-muc/${pillar.slug}/`}
+                aria-current={isActive ? "page" : undefined}
+                className={
+                  isActive
+                    ? "inline-flex shrink-0 snap-start items-center whitespace-nowrap rounded-full px-3 py-1 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                    : "inline-flex shrink-0 snap-start items-center whitespace-nowrap rounded-full px-3 py-1 text-[13px] font-medium transition-colors hover:bg-[var(--surface)] hover:text-[var(--fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                }
+                style={
+                  isActive
+                    ? { background: "var(--forest)", color: "#ffffff" }
+                    : { color: "var(--fg)" }
+                }
               >
-                <Link
-                  href={`/chuyen-muc/${pillar.slug}/`}
-                  aria-current={isActive ? "page" : undefined}
-                  className={
-                    isActive
-                      ? "inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                      : "inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors hover:bg-[var(--surface)] hover:text-[var(--fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                  }
-                  style={
-                    isActive
-                      ? { background: "var(--forest)", color: "#ffffff" }
-                      : { color: "var(--muted)" }
-                  }
-                >
-                  <span
-                    className="text-[11.5px] font-semibold tabular-nums"
-                    style={{
-                      color: isActive
-                        ? "var(--on-forest-muted)"
-                        : "var(--forest-ink)",
-                    }}
-                  >
-                    {pillar.stage}
-                  </span>
-                  <span style={{ color: isActive ? "#ffffff" : "var(--fg)" }}>
-                    {pillar.shortName}
-                  </span>
-                </Link>
-                {idx < PILLARS.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className="select-none px-0.5 text-[11px]"
-                    style={{ color: "var(--line)" }}
-                  >
-                    /
-                  </span>
-                )}
-              </div>
+                {label}
+              </Link>
             );
           })}
         </nav>
@@ -81,9 +58,11 @@ export default function ValueChainStepper({
         {!hideIndexLink && (
           <Link
             href="/kien-thuc/"
-            className="ml-auto hidden shrink-0 items-center whitespace-nowrap font-heading text-[12.5px] font-medium text-[var(--muted)] transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:inline-flex"
+            className="ml-auto hidden shrink-0 items-center whitespace-nowrap font-heading text-[12.5px] font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:inline-flex"
           >
-            {totalArticles ? `Mục lục ${totalArticles} bài →` : "Mục lục bài viết →"}
+            {totalArticles
+              ? `Khám phá ${totalArticles} bài →`
+              : "Khám phá bài viết →"}
           </Link>
         )}
       </div>

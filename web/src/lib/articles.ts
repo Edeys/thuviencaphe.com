@@ -2,6 +2,41 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { getClusterById, type SeoTopicCluster } from "@/data/clusters";
+import {
+  compactReadTime,
+  getCleanTopicBadge,
+  getSearchIntentLabel,
+  getTopicNavLabel,
+  pickUniquePillarCover,
+  SEARCH_INTENT_LIST,
+  SEARCH_INTENT_MAP,
+  selectUniqueCoverArticles,
+  stripStageKicker,
+  TOPIC_NAV_LABELS,
+  type CoverSelectable,
+  type SearchIntent,
+  type SearchIntentInfo,
+  type UniqueCoverSelectOptions,
+} from "@/lib/editorial";
+
+export {
+  compactReadTime,
+  getCleanTopicBadge,
+  getSearchIntentLabel,
+  getTopicNavLabel,
+  pickUniquePillarCover,
+  SEARCH_INTENT_LIST,
+  SEARCH_INTENT_MAP,
+  selectUniqueCoverArticles,
+  stripStageKicker,
+  TOPIC_NAV_LABELS,
+};
+export type {
+  CoverSelectable,
+  SearchIntent,
+  SearchIntentInfo,
+  UniqueCoverSelectOptions,
+};
 
 export interface ArticleHeading {
   id: string;
@@ -19,14 +54,6 @@ export interface ArticleFaq {
   q: string;
   a: string;
 }
-
-export type SearchIntent =
-  | "informational"
-  | "definition"
-  | "how-to"
-  | "comparison"
-  | "troubleshooting"
-  | "commercial-investigation";
 
 export type ArticleRole = "hub" | "spoke" | "glossary-deep" | "tool";
 export type ReadingLevel = "basic" | "intermediate" | "advanced";
@@ -338,21 +365,19 @@ export function getRelatedArticlesDetailed(
 
     let reason: string;
     if (sameCluster && currentCluster) {
-      reason = `Cùng chuyên đề · ${currentCluster.name}`;
+      reason = `Cùng chủ đề · ${currentCluster.name}`;
     } else if (isHubInSamePillar) {
-      reason = "Bài nền tảng cùng chặng";
+      reason = "Bài tổng quan cùng chủ đề";
     } else if (sameDomain) {
       reason = "Cùng nhóm nghiên cứu";
     } else if (sharedCount > 0) {
-      reason = "Cùng phương pháp / đối tượng";
+      reason = "Cùng phương pháp";
     } else if (isExplicit) {
-      reason = "Đọc nối tiếp gợi ý";
+      reason = "Đọc tiếp gợi ý";
     } else if (samePillar) {
-      reason = `Cùng Chặng ${current.stage}`;
-    } else if (adjacentStage) {
-      reason = `Chặng kế tiếp · Chặng ${candidate.stage}`;
+      reason = getTopicNavLabel(current.pillarSlug, current.category);
     } else {
-      reason = `Chặng ${candidate.stage}`;
+      reason = getTopicNavLabel(candidate.pillarSlug, candidate.category);
     }
 
     return { article: candidate, reason, score };
@@ -366,6 +391,82 @@ export function getRelatedArticlesDetailed(
       return a.article.title.localeCompare(b.article.title, "vi");
     })
     .slice(0, limit);
+}
+
+/**
+ * Selects magazine-style related cards blending same-topic depth with
+ * curiosity-sparking cross-topic reads, strictly deduplicating `coverImage`
+ * values (and avoiding repeating the current article's own hero photo).
+ */
+export function getMagazineRelatedArticles(
+  current: ArticleMeta,
+  limit = 6,
+  excludeSlugs?: Set<string>
+): RelatedArticleWithReason[] {
+  if (limit <= 0) return [];
+  const allScored = getRelatedArticlesDetailed(current, 168, excludeSlugs);
+  const usedCovers = new Set<string>([current.coverImage]);
+  const usedSlugs = new Set<string>([current.slug, ...(excludeSlugs ?? [])]);
+
+  const sameTopicPool = allScored.filter(
+    (item) => item.article.pillarSlug === current.pillarSlug
+  );
+  const crossTopicPool = allScored.filter(
+    (item) => item.article.pillarSlug !== current.pillarSlug
+  );
+
+  // Rank cross-topic pool to prefer intriguing hubs/featured/different pillars
+  const rankedCross = [...crossTopicPool].sort((a, b) => {
+    const aBoost =
+      (a.article.featured ? 40 : 0) +
+      (a.article.articleRole === "hub" ? 20 : 0);
+    const bBoost =
+      (b.article.featured ? 40 : 0) +
+      (b.article.articleRole === "hub" ? 20 : 0);
+    const diff = b.score + bBoost - (a.score + aBoost);
+    if (diff !== 0) return diff;
+    return b.article.updatedAt.localeCompare(a.article.updatedAt);
+  });
+
+  const picked: RelatedArticleWithReason[] = [];
+  const tryTake = (item: RelatedArticleWithReason) => {
+    if (picked.length >= limit) return false;
+    if (
+      usedSlugs.has(item.article.slug) ||
+      usedCovers.has(item.article.coverImage)
+    ) {
+      return false;
+    }
+    usedSlugs.add(item.article.slug);
+    usedCovers.add(item.article.coverImage);
+    picked.push(item);
+    return true;
+  };
+
+  // Blend half same-topic reads and half intriguing cross-topic reads
+  const targetSame = Math.ceil(limit / 2);
+  for (const item of sameTopicPool) {
+    if (picked.length >= targetSame) break;
+    tryTake(item);
+  }
+
+  // Spread cross-topic reads across distinct pillars first
+  const usedCrossPillars = new Set<string>();
+  for (const item of rankedCross) {
+    if (picked.length >= limit) break;
+    if (usedCrossPillars.has(item.article.pillarSlug)) continue;
+    if (tryTake(item)) {
+      usedCrossPillars.add(item.article.pillarSlug);
+    }
+  }
+
+  // Fill any remaining slots deterministically with strict cover uniqueness
+  for (const item of [...sameTopicPool, ...rankedCross]) {
+    if (picked.length >= limit) break;
+    tryTake(item);
+  }
+
+  return picked;
 }
 
 /**

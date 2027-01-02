@@ -23,7 +23,7 @@ export default function NotFound() {
               Trang bạn tìm không tồn tại hoặc đã di chuyển
             </h1>
             <p className="mt-3 text-[15.5px] leading-relaxed text-[var(--muted)]">
-              Quay lại trang chủ, tra cứu trong từ điển thuật ngữ hoặc chọn trực tiếp một trong 6 chặng của chuỗi giá trị cà phê bên dưới.
+              Quay lại trang chủ, tra cứu trong từ điển thuật ngữ hoặc chọn trực tiếp một chủ đề cà phê bên dưới.
             </p>
           </div>
 
@@ -36,7 +36,7 @@ export default function NotFound() {
               Về trang chủ
             </Link>
             <Link href="/kien-thuc/" className="chip-pill font-medium">
-              Mục lục bài viết
+              Khám phá bài viết
             </Link>
             <Link href="/tu-dien/" className="chip-pill font-medium">
               Từ điển cà phê
@@ -46,9 +46,9 @@ export default function NotFound() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-10 pb-16">
-        <p className="t-eyebrow">Điều hướng nhanh</p>
+        <p className="t-eyebrow">Khám phá nhanh</p>
         <h2 className="mt-1 font-display text-[20px] font-semibold text-[var(--fg)] md:text-[24px]">
-          6 chặng chuỗi giá trị cà phê
+          Khám phá theo chủ đề
         </h2>
         <div className="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
           {PILLARS.map((pillar) => (
@@ -58,22 +58,16 @@ export default function NotFound() {
               className="group block border-t pt-4"
               style={{ borderColor: "var(--fg)" }}
             >
-              <div className="flex items-baseline justify-between">
-                <span
-                  className="font-display text-[24px] font-medium leading-none tabular-nums"
-                  style={{ color: "var(--forest-ink)" }}
-                >
-                  {pillar.stage}
-                </span>
+              <div className="flex items-baseline justify-between gap-3">
+                <p className="font-display text-[17px] font-semibold text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+                  {pillar.name}
+                </p>
                 <ArrowUpRight
-                  className="size-4 text-[var(--muted)] transition-colors group-hover:text-[var(--accent)]"
+                  className="size-4 shrink-0 text-[var(--muted)] transition-colors group-hover:text-[var(--accent)]"
                   aria-hidden="true"
                 />
               </div>
-              <p className="mt-2 font-display text-[17px] font-semibold text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
-                {pillar.name}
-              </p>
-              <p className="mt-1 text-[14px] leading-relaxed text-[var(--muted)]">
+              <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--muted)]">
                 {pillar.tagline}
               </p>
             </Link>

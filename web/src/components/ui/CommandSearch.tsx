@@ -12,7 +12,7 @@ const FILTER_OPTIONS: { key: SearchKind; label: string }[] = [
   { key: "all", label: "Tất cả" },
   { key: "article", label: "Bài viết" },
   { key: "glossary", label: "Từ điển" },
-  { key: "pillar", label: "Chặng" },
+  { key: "pillar", label: "Chủ đề" },
 ];
 
 type ArticleItem = {
@@ -65,8 +65,8 @@ function indexItems(items: ArticleItem[]) {
       kind: "pillar" as const,
       stage: pillar.stage,
       href: `/chuyen-muc/${pillar.slug}/`,
-      title: `Chặng ${pillar.stage}: ${pillar.name}`,
-      label: "Chuỗi giá trị",
+      title: pillar.name,
+      label: "Chủ đề cà phê",
       excerpt: pillar.description,
       keywords: pillar.focusKeywords.join(" "),
       icon: Layers,
@@ -76,7 +76,7 @@ function indexItems(items: ArticleItem[]) {
       stage: item.stage,
       href: `/bai-viet/${item.slug}/`,
       title: item.title,
-      label: `Chặng ${item.stage} · ${item.category}`,
+      label: item.category,
       excerpt: item.excerpt,
       keywords: item.keywords ?? item.category,
       icon: FileText,
@@ -389,7 +389,7 @@ export default function CommandSearch() {
               aria-activedescendant={
                 results.length ? `${listId}-${active}` : undefined
               }
-              aria-label="Tìm kiếm bài viết, chặng chuỗi giá trị và thuật ngữ"
+              aria-label="Tìm kiếm bài viết, chủ đề cà phê và thuật ngữ"
               placeholder="Tìm Fine Robusta, cà phê mộc, Maillard, pha phin…"
               value={query}
               onChange={(event) => {

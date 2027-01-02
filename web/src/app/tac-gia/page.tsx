@@ -41,7 +41,7 @@ export default function EditorialPage() {
           <EditorialBreadcrumb
             items={[
               { label: "Trang chủ", href: "/" },
-              { label: "Nguyên tắc biên tập", href: "/tac-gia/" },
+              { label: "Về dự án", href: "/tac-gia/" },
             ]}
           />
 
@@ -154,7 +154,7 @@ export default function EditorialPage() {
               Khám phá thư viện
             </p>
             <h2 className="mt-2 font-display text-[20px] font-semibold leading-snug text-white md:text-[24px]">
-              Đọc tuần tự theo 6 chặng của chuỗi giá trị cà phê
+              Khám phá tri thức cà phê Việt Nam theo chủ đề bạn quan tâm
             </h2>
             <p
               className="mt-2 text-[14.5px] leading-relaxed"
@@ -168,14 +168,14 @@ export default function EditorialPage() {
               href="/#chuoi-gia-tri"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--cta)] px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[var(--cta-hover)]"
             >
-              Chuỗi giá trị 01 → 06
+              Khám phá theo chủ đề
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <Link
               href="/kien-thuc/"
               className="inline-flex items-center justify-center rounded-full border border-white/30 px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-white/10"
             >
-              Tất cả bài viết
+              Khám phá bài viết
             </Link>
           </div>
         </div>

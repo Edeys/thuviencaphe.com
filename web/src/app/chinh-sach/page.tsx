@@ -102,11 +102,11 @@ export default function PolicyPage() {
           {[
             {
               href: "/tac-gia/",
-              label: "Nguyên tắc biên tập & người xây dựng thư viện",
+              label: "Về dự án, tác giả & nguyên tắc biên tập",
             },
             {
               href: "/kien-thuc/",
-              label: "Mục lục chuyên mục & toàn bộ bài viết",
+              label: "Khám phá toàn bộ kho bài viết",
             },
             {
               href: "/tu-dien/",

@@ -776,6 +776,9 @@ details.tvcp-disclosure:not([open])::details-content {
 
 @supports (animation-timeline: scroll()) {
   @keyframes tvcp-reveal-fade-start {
+    from {
+      --tvcp-fade-start: 0px;
+    }
     to {
       --tvcp-fade-start: var(--tvcp-fade-size);
     }
@@ -785,17 +788,20 @@ details.tvcp-disclosure:not([open])::details-content {
     from {
       --tvcp-fade-end: var(--tvcp-fade-size);
     }
+    to {
+      --tvcp-fade-end: 0px;
+    }
   }
 
   .tvcp-stepper-scroll {
-    --tvcp-fade-size: 2.25rem;
+    --tvcp-fade-size: 2rem;
     mask:
       linear-gradient(black, black) no-clip subtract,
       linear-gradient(to right, black, transparent) 0 0 / var(--tvcp-fade-start) 100% no-repeat no-clip,
       linear-gradient(to right, transparent, black) 100% 0 / var(--tvcp-fade-end) 100% no-repeat no-clip;
-    animation: tvcp-reveal-fade-start linear both, tvcp-hide-fade-end linear both;
-    animation-timeline: scroll(self inline);
-    animation-range: 0 var(--tvcp-fade-size), calc(100% - var(--tvcp-fade-size)) 100%;
+    animation: tvcp-reveal-fade-start auto linear both, tvcp-hide-fade-end auto linear both;
+    animation-timeline: scroll(self inline), scroll(self inline);
+    animation-range: 0% 15%, 85% 100%;
   }
 }
 
