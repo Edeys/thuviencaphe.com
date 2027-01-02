@@ -14,10 +14,10 @@ level: "intermediate"
 species: ["robusta","arabica"]
 methods: ["natural","honey","washed"]
 excerpt: "Cách theo dõi pH, độ Brix và nhiệt độ khối ủ trong lên men cà phê. Xem vì sao không có mốc giờ chung cho mọi lô và cách lập nhật ký tại xưởng."
-quickAnswer: "Lên men cà phê là quá trình vi sinh vật phân giải lớp nhầy giàu pectin và đường quanh hạt, tạo axit hữu cơ cùng tiền chất hương. Đo pH, độ Brix và nhiệt độ giúp theo dõi nhịp biến đổi của từng mẻ, nhưng không thể đặt mốc giờ chung cho mọi lô."
+quickAnswer: "Lên men cà phê là quá trình vi sinh vật chuyển hóa các chất trong quả và lớp nhầy. Để theo dõi một mẻ, đo pH và độ Brix trên cùng loại dịch, ghi nhiệt độ khối ủ cùng nhiệt độ phòng rồi đối chiếu với mục tiêu sơ chế."
 date: "2026-12-31"
-updatedAt: "2026-12-31"
-readTime: "6 phút đọc"
+updatedAt: "2027-01-02"
+readTime: "8 phút đọc"
 coverImage: "/images/harvest.webp"
 coverAlt: "Quả cà phê chín đỏ trên cành trước khi thu hoạch và đưa vào công đoạn sơ chế lên men."
 author: "Ban biên tập Thư Viện Cà Phê"
@@ -32,102 +32,85 @@ faq:
   - q: "Lên men cà phê bao nhiêu giờ là đạt?"
     a: "Không có một mốc giờ chung đúng cho mọi lô. Thời gian phụ thuộc nhiệt độ môi trường, khối lượng mẻ, độ chín nguyên liệu, loài Arabica hay Robusta và điều kiện ủ hở hay kín khí."
   - q: "Đo pH xuống một mốc cố định có bảo đảm cốc sạch và ngon không?"
-    a: "Không. Bút pH chỉ phản ánh mức axit tổng tại thời điểm đo, không phân biệt được loại axit hay mùi lạ phát sinh. Cần kết hợp cảm nhận lớp nhầy, mùi khối ủ, nhiệt độ và kết quả nếm đối chứng."
+    a: "Một giá trị pH cho biết tính axit của mẫu dịch tại lúc đo. Nó không định danh axit, đo tổng lượng axit hay dự báo trực tiếp vị cốc sau rang. Cần đối chiếu diễn biến cả mẻ và nếm mẫu cùng mã lô."
   - q: "Sơ chế Natural hay Honey có diễn ra quá trình lên men không?"
-    a: "Có. Dù không ngâm trong bể như chế biến ướt, vi sinh vật vẫn hoạt động trên lớp thịt quả hoặc lớp nhầy suốt thời gian chờ xát và những ngày đầu làm khô trên giàn."
+    a: "Có. Ngay cả khi xưởng bỏ qua bước ủ trong bể, vi sinh vật vẫn hoạt động trên lớp thịt quả hoặc lớp nhầy suốt thời gian chờ xát và những ngày đầu làm khô trên giàn."
 references:
   - title: "Cocoa and Coffee Fermentations"
     source: "Rosane F. Schwan & Graham H. Fleet (chủ biên), CRC Press (2015)"
     url: "https://www.routledge.com/Cocoa-and-Coffee-Fermentations/Schwan-Fleet/p/book/9781439847916"
-  - title: "The Craft and Science of Coffee"
-    source: "Britta Folmer (chủ biên), Academic Press (2017)"
-    url: "https://shop.elsevier.com/books/the-craft-and-science-of-coffee/folmer/978-0-12-803520-7"
-  - title: "Sổ tay hướng dẫn sản xuất cà phê vối bền vững tại Việt Nam"
-    source: "Trung tâm Khuyến nông Quốc gia (2022)"
-    url: "https://khuyennongvn.gov.vn/data/documents/0/2022/10/11/host/caphevoi-sanxuat.pdf"
+  - title: "Influence of Various Processing Parameters on the Microbial Community Dynamics, Metabolomic Profiles, and Cup Quality During Wet Coffee Processing"
+    source: "Zhang và cộng sự, Frontiers in Microbiology (2019)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6863779/"
+  - title: "Understanding the Effects of Self-Induced Anaerobic Fermentation on Coffee Beans Quality: Microbiological, Metabolic, and Sensory Studies"
+    source: "Foods 12(1), 37 (2023)"
+    url: "https://www.mdpi.com/2304-8158/12/1/37"
 ---
 
-Hai xưởng cùng áp một công thức "ủ 48 giờ" cho hai mẻ quả chín. Một nơi ở vùng cao có đêm lạnh, nơi kia đổ đầy bồn lớn giữa buổi chiều nắng gắt. Đến giờ thứ 48, một mẻ vẫn còn trơn dính, mẻ kia đã bốc mùi chua gắt. Đồng hồ chỉ đếm thời gian trôi qua, không đo được tốc độ vi sinh vật hoạt động bên trong khối ủ.
+## Theo dõi lên men cà phê bắt đầu từ mẫu nào?
 
-## Lên men làm gì trong quá trình sơ chế?
+Bắt đầu bằng một mẫu có thể lấy lại theo cùng cách ở lần đo sau. Trong lên men cà phê, dịch ép từ quả vừa hái, dịch nhầy sau xát và nước ở đáy bể là ba mẫu khác nhau. Nếu đầu ca đo nước ép quả rồi cuối ca đo nước bể, đường Brix nối hai điểm có thể dốc đứng chỉ vì xưởng đã thêm nước. Đặt tên mẫu ngay bên cạnh con số giúp người đọc sổ biết mình đang theo dõi biến đổi nào.
 
-Sau khi [thu hoạch và đánh giá độ chín](/bai-viet/thu-hoach-ca-phe-do-chin-va-brix/), bề mặt quả và vỏ trấu mang theo hệ vi sinh tự nhiên gồm nấm men và nhiều nhóm vi khuẩn. Khi tiếp xúc với <Term id="mucilage">lớp nhầy</Term> giàu nước, pectin và đường hòa tan, vi sinh vật phân giải cơ chất này để tăng sinh và tạo sản phẩm chuyển hóa.
+Ở khâu [đánh giá độ chín khi thu hoạch](/bai-viet/thu-hoach-ca-phe-do-chin-va-brix/), câu hỏi là các quả trong lô có đồng đều hay không. Khi thóc vào bể, câu hỏi chuyển sang trạng thái của <Term id="mucilage">lớp nhầy</Term> quanh vỏ trấu. Trong lớp này, vi sinh vật sử dụng đường và tạo ra các chất chuyển hóa như axit hữu cơ và cồn. Hoạt động của enzyme làm thay đổi cấu trúc giàu pectin, giúp phần nhầy dễ rời khỏi thóc khi rửa.
 
-Quá trình này giữ hai vai trò chính trong [các phương pháp sơ chế](/bai-viet/giai-phau-qua-ca-phe-va-co-che-so-che/):
+Với [chế biến ướt](/bai-viet/so-che-washed-che-bien-uot-ca-phe/), người phụ trách có thể rửa thử một phần thóc để xem đã dễ tách nhầy chưa. Với Honey, xưởng chủ ý giữ nhầy khi phơi. Đem tiêu chí “rửa sạch nhầy” sang mẻ Honey sẽ làm mất chính đặc điểm mà người mua yêu cầu. Hãy viết mục tiêu của mẻ ở đầu sổ, trước cả dòng số đo đầu tiên.
 
-- **Phân giải lớp nhầy:** Trong chế biến <Term id="washed">Washed</Term> truyền thống, enzyme giúp bẻ gãy cấu trúc pectin để dễ rửa sạch lớp nhầy quanh vỏ trấu trước khi phơi.
-- **Tạo axit hữu cơ và tiền chất hương:** Axit hữu cơ, cồn bậc thấp và este hình thành trong lúc ủ góp phần định hình vị chua, độ ngọt và hương thơm sau khi rang.
+<FermentationControlDiagram />
 
-Lên men không chỉ diễn ra trong bể nước của Washed. Ở <Term id="natural">Natural</Term> hay [quy trình cà phê Honey](/bai-viet/ca-phe-honey-la-gi-quy-trinh-so-che/), vi sinh vật vẫn hoạt động trên thịt quả hoặc lớp nhầy cho tới khi hạt đủ khô để chúng ngừng phát triển.
+## pH giảm cho biết điều gì về dịch lên men?
 
-## Vì sao không có một mốc số giờ chung cho mọi lô?
+<Term id="ph-len-men">pH dịch lên men</Term> giảm nghĩa là hoạt độ ion hydro trong mẫu tăng. Thang pH là thang logarit. Nếu cùng loại dịch chuyển từ pH 5,0 xuống 4,0 thì hoạt độ ion hydro tăng khoảng mười lần. Ví dụ này minh họa cách đọc thang đo. Nó không có nghĩa lượng axit tăng mười lần, cốc sẽ chua gấp mười hoặc người vận hành phải dừng ngay ở con số thứ hai.
 
-Sao chép số giờ ủ từ xưởng khác rất dễ cho kết quả lệch nhau vì năm nhóm biến số ít khi trùng khớp:
+Hãy hình dung hai mẫu có cùng pH. Khi phòng kiểm nghiệm thêm dung dịch kiềm chuẩn để đưa cả hai đến cùng điểm cuối quy định, lượng kiềm cần dùng có thể khác nhau. Đó là cơ sở của phép đo độ axit chuẩn độ. Khả năng đệm của từng mẫu ảnh hưởng đến mức pH thay đổi khi có thêm axit. Một cây bút pH cũng không tách riêng được axit lactic và axit acetic trong hỗn hợp.
 
-- **Nhiệt độ môi trường và khối lượng mẻ:** Khối ủ lớn giữ nhiệt sinh học tốt hơn thùng nhỏ; mẻ đổ đầy vào ngày nắng ấm tăng nhiệt và sinh axit nhanh hơn nhiều so với mẻ để trong nhà mát.
-- **Loài và độ chín của quả:** Arabica và Robusta khác nhau về độ dày lớp nhầy và lượng đường; lô lẫn nhiều quả xanh hoặc quả dập làm nguồn cơ chất không đồng đều.
-- **Trạng thái nguyên liệu:** Quả nguyên vỏ, thóc còn nguyên nhầy hay thóc đã chà bớt nhầy tạo ra mật độ dịch và độ thoáng khí khác hẳn nhau.
-- **Điều kiện hở hay kín khí:** Bồn hở cho oxy khuếch tán nhiều hơn thùng kín gắn van một chiều, làm thay đổi nhóm vi sinh ưu thế và tốc độ phản ứng.
-- **Vệ sinh thiết bị và nguồn nước:** Dư lượng dịch từ mẻ trước trên máy xát hay thành thùng làm biến đổi mật độ vi sinh ngay từ giờ đầu tiên.
+Để kiểm tra một số đọc bất thường, hãy xem lại ba chi tiết trước khi giải thích bằng hoạt động vi sinh.
 
-## Đọc pH, độ Brix và nhiệt độ: mỗi số đo biết gì?
+- Bút đã được kiểm tra bằng dung dịch đệm phù hợp với khoảng đo theo hướng dẫn của hãng chưa? Ghi kết quả kiểm tra và ngày thực hiện.
+- Điện cực có bám nhầy hoặc còn dính dịch từ mẫu trước không? Làm sạch đúng cách, lấy phần mẫu mới và chờ số đọc ổn định.
+- Mẫu vừa đo có cùng nguồn và nhiệt độ tương đương lần trước không? Ghi nhiệt độ dịch riêng nếu khác nhiệt độ khối ủ.
 
-Nhật ký đo tại xưởng giúp theo dõi nhịp biến đổi của mẻ ủ, nhưng từng chỉ số đều có giới hạn suy luận:
+Nếu lần đo lại cho kết quả khác, giữ cả hai dòng cùng ghi chú. Người đọc sau đó sẽ biết vì sao một điểm bị loại khỏi đường theo dõi.
 
-- **<Term id="ph-len-men">pH dịch lên men</Term>:** Cho biết mức axit tổng đang tăng lên (pH giảm dần). Tuy nhiên, bút pH không phân biệt được loại axit tạo mùi sạch với axit gây mùi giấm hay mùi thối, và không có một điểm dừng pH chung cho mọi loài hay mọi kiểu ủ.
-- **<Term id="brix">Độ Brix</Term>:** Ước lượng chất hòa tan trong dịch theo thang dung dịch sucrose. Vì dịch nhầy còn chứa pectin và các chất mới sinh, xu hướng Brix giảm dần trong cùng một mẻ hữu ích hơn việc coi một số đọc đơn lẻ là phần trăm đường thật.
-- **Nhiệt độ khối ủ:** Phản ánh cường độ hoạt động vi sinh và nguy cơ quá nhiệt cục bộ. Tâm khối ủ thường nóng hơn sát thành bồn, nên cần cắm đầu dò ở vị trí cố định và ghi kèm nhiệt độ môi trường.
+## Vì sao Brix có thể tăng trong khi đường đang được sử dụng?
 
-## Lập sổ theo dõi tại xưởng (ví dụ minh họa)
+Khúc xạ kế đo cách ánh sáng đổi hướng qua dịch rồi biểu thị kết quả trên thang quy chiếu dung dịch sucrose. Khi quả tiết thêm dịch hoặc chất hòa tan đi từ thịt quả vào phần nước đang lấy mẫu, số đọc có thể tăng dù vi sinh vật vẫn tiêu thụ một phần đường. Trong hỗn hợp đã lên men, axit, cồn và các chất hòa tan khác cũng ảnh hưởng đến phép đo. Vì vậy, hãy ghi <Term id="brix">độ Brix</Term> biểu kiến cùng tên dịch.
 
-Bảng dưới đây chỉ là **mẫu nhật ký minh họa** cách ghép các chỉ số theo mốc thời gian cho một mẻ giả định, không phải số liệu từ lô thực tế và không dùng làm định mức dừng mẻ.
+Ví dụ đầu mẻ, người vận hành ép nhầy từ thóc và đo được 16 °Bx. Sau đó một người khác lấy nước rỉ ở van dưới và đọc 12 °Bx. Chênh lệch bốn đơn vị chưa đủ để tính số gam đường đã mất. Ngay cả khi cùng lấy ở van dưới, việc bổ sung nước giữa hai lần cũng làm thay đổi nồng độ.
+
+Khi bàn giao ca, ghi cách lấy phần dịch, cách loại cặn thô và thời điểm có thêm nước. Kiểm tra điểm chuẩn của khúc xạ kế theo hướng dẫn máy, làm sạch lăng kính và dùng mẫu mới cho lần lặp. Nếu không đủ dịch để đo, ghi “thiếu mẫu”. Điền số 0 sẽ khiến người xem đồ thị hiểu rằng máy đã đo được 0 °Bx.
+
+Nếu cần biết riêng lượng glucose hoặc fructose còn lại, phải chọn phép phân tích dành cho từng chất. Trong [nghiên cứu về men trên Robusta](/bai-viet/bang-chung-nghien-cuu-men-tren-robusta/), hãy xem tác giả dùng khúc xạ kế hay phân tích thành phần đường trước khi so kết quả với sổ xưởng.
+
+## Nhiệt độ khối ủ khác nhiệt độ phòng bao nhiêu?
+
+Ghi hai nhiệt độ tại cùng thời điểm rồi lấy nhiệt độ khối trừ nhiệt độ không khí gần bồn. Khoảng chênh ấy giúp phát hiện lúc khối ủ và phòng thay đổi khác nhịp. Một đầu dò gần vách hứng nắng có thể tăng nhanh dù phần giữa còn mát. Một bồn lớn cũng có thể nguội chậm hơn không khí lúc chiều xuống. Chỉ từ chênh lệch nhiệt độ, ta chưa tách được phần nhiệt do chuyển hóa với phần do trao đổi nhiệt qua thành bồn.
+
+Ví dụ buổi sáng phòng ở 23 °C, khối ở 24 °C. Đến trưa phòng lên 28 °C và khối lên 29 °C. Cả hai cùng tăng 5 °C, chênh lệch vẫn là 1 °C. Nếu đến chiều phòng về 25 °C mà khối vẫn ở 29 °C, mức chênh đã thành 4 °C dù nhiệt độ khối đứng yên. Nhìn mỗi cột chênh lệch dễ làm người đọc tưởng khối vừa nóng thêm.
+
+Một nghiên cứu trên *Foods* lấy mẫu ở ba tầng của cùng bồn thóc Arabica đã xát và theo dõi riêng các biến đổi hóa học. Cách bố trí ấy nhắc người đọc kiểm tra vị trí đo. Nếu thiết bị chỉ ghi sát thành, hãy ghi “sát thành” trong sổ. Khi đọc về [SIAF và Carbonic Maceration](/bai-viet/len-men-yem-khi-siaf-va-carbonic-maceration/), lưu ý thêm điều kiện khí của bồn. Nhiệt kế không cho biết nồng độ oxy.
+
+## Ghi sổ thế nào để ca sau quyết định được việc cần làm?
+
+Một dòng sổ dùng được cần có giờ thực, vị trí, loại mẫu, các số đọc và sự kiện có thể làm đổi kết quả. Đầu trang ghi mã lô, giống, tình trạng quả, khối lượng, bồn và mục tiêu sau ủ. Bảng dưới đây minh họa cách ghi cho thóc dự kiến rửa sạch nhầy. Các con số được đặt ra để tập đọc dữ liệu, không phải kết quả sản xuất hay khoảng vận hành khuyến nghị.
 
 <div className="table-wrap">
   <table>
     <thead>
-      <tr>
-        <th>Mốc ghi nhận</th>
-        <th>Nhiệt độ phòng / tâm khối</th>
-        <th>pH dịch nhầy</th>
-        <th>Độ Brix dịch</th>
-        <th>Quan sát vật lý và mùi</th>
-      </tr>
+      <tr><th>Giờ và mẫu</th><th>Phòng / khối</th><th>pH / °Bx</th><th>Ghi chú bàn giao</th></tr>
     </thead>
     <tbody>
-      <tr>
-        <td>Đầu mẻ (giờ 0)</td>
-        <td>Ghi nhiệt độ môi trường và tâm khối vừa đổ</td>
-        <td>Mốc khởi đầu sau khi hiệu chuẩn bút</td>
-        <td>Mẫu dịch gộp từ nhiều vị trí</td>
-        <td>Mùi quả chín tươi, vỏ trấu trơn dính</td>
-      </tr>
-      <tr>
-        <td>Giữa mẻ (mốc 1)</td>
-        <td>Theo dõi mức tăng nhiệt so với giờ 0</td>
-        <td>Ghi tốc độ hạ pH theo khoảng giờ đều</td>
-        <td>Theo dõi nhịp giảm chất hòa tan</td>
-        <td>Xuất hiện bọt khí nhẹ, mùi lên men dịu</td>
-      </tr>
-      <tr>
-        <td>Sát điểm dự kiến</td>
-        <td>Kiểm tra tâm khối có tăng nhiệt đột ngột</td>
-        <td>Xem pH giảm chậm lại hay tụt gấp</td>
-        <td>So sánh với lần đọc trước đó</td>
-        <td>Kiểm tra độ nhám vỏ trấu và mùi lạ</td>
-      </tr>
-      <tr>
-        <td>Lúc dừng mẻ</td>
-        <td>Ghi tổng giờ và cách rửa hoặc trải phơi</td>
-        <td>Lưu số đọc cuối trước khi xả mẻ</td>
-        <td>Lưu số đọc cuối nếu còn đủ dịch</td>
-        <td>Ghi rõ căn cứ quyết định dừng mẻ</td>
-      </tr>
+      <tr><td>08 giờ, dịch van giữa</td><td>23 / 24 °C</td><td>5,2 / 12</td><td>Đầu dò cố định giữa bồn. Mẫu rửa thử còn trơn.</td></tr>
+      <tr><td>12 giờ, dịch van giữa</td><td>28 / 29 °C</td><td>4,9 / 11</td><td>Không thêm nước. Bề mặt thóc vẫn còn nhầy sau rửa thử.</td></tr>
+      <tr><td>16 giờ, dịch van dưới</td><td>25 / 29 °C</td><td>4,6 / 13</td><td>Lấy nhầm van. Giữ kết quả riêng, lấy lại ở van giữa.</td></tr>
+      <tr><td>16 giờ 05, dịch van giữa</td><td>25 / 29 °C</td><td>4,7 / 10</td><td>Kiểm tra mức sạch nhầy trên các mẫu thóc trước khi quyết định rửa.</td></tr>
     </tbody>
   </table>
 </div>
 
-Một dòng đầu sổ tối thiểu giúp hai người khác nhau đọc lại vẫn hiểu đúng bối cảnh của mẻ:
+Đọc riêng cột Brix theo thứ tự thời gian sẽ thấy số đo nhảy từ 11 lên 13 rồi xuống 10. Lọc theo van giữa, chuỗi còn 12, 11 và 10. Dòng đo nhầm vẫn có ích vì gợi ý cần xem xét khác biệt giữa các vị trí. Một lần lấy ở van dưới chưa đủ kết luận đáy bồn luôn có nhiều chất hòa tan hơn.
 
-> Mã lô ___ · loài và giống ___ · tỷ lệ chín ___ · khối lượng mẻ ___ · kiểu ủ (nguyên quả / thóc, hở / kín) ___ · ngày hiệu chuẩn dụng cụ ___ · giờ bắt đầu và kết thúc ___.
+Khi quyết định chuyển công đoạn, ghi căn cứ quan sát được, giờ bắt đầu xả, giờ rửa xong và mã giàn. Hai bể cùng ghi giờ xả vẫn có thể khác nhau đáng kể về thời gian thóc ướt chờ phơi. Giữ mã ấy đến lúc rang mẫu và [thử nếm đối chiếu](/bai-viet/cupping-va-ban-do-huong-vi-ca-phe/).
 
-Nhật ký đo pH, độ Brix và nhiệt độ chỉ có giá trị khi giữ nguyên mã lô sang bước rang mẫu và [thử nếm cupping](/bai-viet/cupping-va-ban-do-huong-vi-ca-phe/). Nếu xưởng áp dụng thùng kín có van một chiều hoặc nạp khí CO₂, xem thêm bài [phân biệt lên men yếm khí, SIAF và Carbonic Maceration](/bai-viet/len-men-yem-khi-siaf-va-carbonic-maceration/) để ghi đúng điều kiện khí của mẻ. Sau nhiều mẻ trên cùng vùng nguyên liệu, đối chiếu sổ lên men với phiếu cảm quan sẽ giúp xưởng tự hiệu chỉnh điểm dừng cho khí hậu của mình thay vì vay mượn một mốc giờ có sẵn.
+Nếu vài mẻ sau cho kết quả khác, đặt cạnh nhau các lô có nguyên liệu và cách phơi gần nhất. Kiểm tra cả những mẻ không đạt mong muốn. Bài [đọc nghiên cứu hương vị sau sơ chế](/bai-viet/doc-nghien-cuu-huong-vi-sau-so-che/) gợi ý cách tìm yếu tố bị thay đổi cùng lúc, để một dòng nhật ký đẹp không vô tình trở thành công thức chung cho cả vụ.
+
+Để nối liền mạch kiến thức liên quan trong chuỗi giá trị cà phê, bạn đọc có thể đối chiếu thêm [mặt cắt quả cà phê và cơ chế các phương pháp sơ chế](/bai-viet/giai-phau-qua-ca-phe-va-co-che-so-che/) và [quy trình sơ chế cà phê Honey và cách đọc màu lớp nhầy](/bai-viet/ca-phe-honey-la-gi-quy-trinh-so-che/).

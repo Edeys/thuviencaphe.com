@@ -1,0 +1,127 @@
+---
+title: "Đọc một biểu đồ rang từ lúc nạp hạt đến khi xả mẻ"
+seoTitle: "Cách đọc biểu đồ rang cà phê và RoR"
+kicker: "CHẶNG 04 · KHOA HỌC RANG"
+category: "Khoa học Rang"
+pillarSlug: "khoa-hoc-rang"
+stage: "04"
+clusterId: "ky-thuat-loi-rang"
+primaryTopic: "D06.05"
+primaryKeyword: "cách đọc biểu đồ rang cà phê"
+searchIntent: "informational"
+articleRole: "hub"
+level: "basic"
+species: ["robusta","arabica"]
+methods: []
+excerpt: "Theo dõi điểm quay đầu, lúc hạt vàng, tiếng nổ đầu và nhiệt xả. Tự tính RoR, DTR rồi so hai mẻ rang có cùng tỷ lệ thời gian phát triển."
+quickAnswer: "Đọc biểu đồ rang từ trái sang phải theo thời gian. Xác định đường nhiệt đầu dò hạt, đánh dấu lúc nạp, điểm quay đầu, chuyển vàng, nổ đầu và xả. Dùng RoR để xem nhiệt tăng nhanh hay chậm, rồi đối chiếu thời gian phát triển với màu và vị."
+date: "2027-01-02"
+updatedAt: "2027-01-02"
+readTime: "7 phút đọc"
+coverImage: "/images/coffee-roast-curve-desk.webp"
+coverAlt: "Minh họa biên tập bằng AI: bốn khay hạt chuyển màu từ xanh đến nâu đậm cạnh bàn theo dõi mẻ rang."
+author: "Ban biên tập Thư Viện Cà Phê"
+reviewer: "Chờ rà soát chuyên môn đọc hồ sơ rang và đo nhiệt"
+featured: false
+relatedSlugs: ["nguyen-ly-may-rang-ca-phe","hoa-hoc-rang-ca-phe-maillard-va-first-crack","cac-muc-do-rang-ca-phe-light-medium-dark","loi-rang-fine-robusta"]
+takeaways:
+  - "Điểm quay đầu phản ánh cách đầu dò nóng đáp ứng khi gặp nhân xanh mát hơn."
+  - "RoR dương đang giảm nghĩa là số đo nhiệt vẫn tăng, với tốc độ chậm dần."
+  - "Hai mẻ cùng DTR có thể cách nhau nhiều giây sau nổ đầu và khác màu khi xả."
+faq:
+  - q: "Vì sao nhiệt độ hạt trên biểu đồ giảm ngay sau khi nạp?"
+    a: "Trước lúc nạp, đầu dò đã nóng trong buồng rang. Khi nhân xanh mát hơn bao quanh nó, số đo đi xuống trong lúc hạt nhận nhiệt. Điểm thấp nhất của đường ghi chịu ảnh hưởng của cảm biến và tải mẻ."
+  - q: "RoR đi xuống có phải mẻ rang đang nguội?"
+    a: "Hãy nhìn dấu của RoR trên đúng trục. Khi RoR vẫn dương, nhiệt độ ghi nhận còn tăng. Chỉ khi RoR âm thì số đo nhiệt giảm trong khoảng tính, và lúc đó vẫn cần kiểm tra nhiễu hoặc thay đổi luồng khí."
+  - q: "Có thể dùng DTR để chọn mức rang sáng hay đậm không?"
+    a: "DTR chỉ diễn tả phần thời gian từ lúc bắt đầu nổ đầu đến khi xả so với tổng thời gian. Hãy xem thêm màu nguyên hạt, màu bột xay, nhiệt xả trên cùng máy và kết quả nếm để mô tả mức rang."
+references:
+  - title: "Artisan 1.3 Release Notes – Curves Dialog Box Simplification"
+    source: "Artisan, tài liệu về bộ lọc đường nhiệt và tốc độ tăng nhiệt, 2018"
+    url: "https://artisan-scope.org/assets/docs/Artisan%201-3%20Release%20Notes.pdf#page=6"
+  - title: "Roasting Conditions and Coffee Flavor: A Multi-Study Empirical Investigation"
+    source: "Morten Münchow và cộng sự, Beverages, 2020"
+    url: "https://www.mdpi.com/2306-5710/6/2/29"
+  - title: "Coffee bean particle motion in a rotating drum measured using Positron Emission Particle Tracking (PEPT)"
+    source: "Mark Al-Shemmeri và cộng sự, Food Research International, 2023"
+    url: "https://www.sciencedirect.com/science/article/pii/S0963996922013114"
+---
+
+Hai đường cùng chạy về phía bên phải màn hình. Đường nhiệt hạt đi lên, đường RoR đi xuống. Người mới theo mẻ đầu tiên thường muốn tăng công suất vì tưởng hạt sắp nguội. Chỉ cần nhìn lại đơn vị ở hai mép biểu đồ là có thể tránh được lần chỉnh vội ấy.
+
+## Đâu là đường nhiệt và đâu là thao tác của người rang?
+
+Trước tiên hãy tìm trục thời gian, thường nằm ngang, rồi đọc chú giải của từng đường. BT (*bean temperature*) là số đo từ đầu dò đặt ở vùng hạt đi qua. ET (*environment temperature*) thường là số đo nhiệt môi trường rang. Vị trí cụ thể của đầu dò ET tùy máy, có thể ở trong buồng hoặc trên đường khí ra. Ghi vị trí đó vào hồ sơ sẽ hữu ích hơn chỉ ghi hai chữ ET.
+
+Trên biểu đồ còn có các đường hình bậc thang ghi mức công suất, quạt hoặc tốc độ trống. Một bậc đi xuống có thể là lúc người rang giảm công suất từ mức này sang mức khác. Khí trong buồng, kim loại và hạt đều có quán tính nhiệt nên đường BT chưa chắc đổi hướng ngay tại bậc đó.
+
+Nếu phần mềm cho ẩn từng đường, lần đọc đầu chỉ để lại BT và các mốc sự kiện. Lần thứ hai bật đường tốc độ tăng nhiệt. Cuối cùng mới hiện thao tác điều khiển để truy ngược chuyện gì xảy ra trước một biến động. Bài [nguyên lý máy rang cà phê](/bai-viet/nguyen-ly-may-rang-ca-phe/) giúp xác định nút nào làm đổi cả lượng nhiệt lẫn chuyển động của hạt.
+
+## Từ khi nạp đến lúc hạt vàng, nhìn vào đâu?
+
+Đặt mốc nạp hạt (*charge*) ở thời điểm thực sự đưa nhân xanh vào máy. Đầu dò đang nóng gặp lớp hạt mát hơn nên số đo thường giảm mạnh. Điểm thấp nhất trước khi đường BT đi lên trở lại là <Term id="turning-point">điểm quay đầu</Term>, thường viết tắt TP.
+
+Trong khoảng đó, hạt đã nhận nhiệt từ buồng rang. Đường đi xuống chủ yếu cho thấy đầu dò đang thích nghi với môi trường vừa thay đổi. Một đầu dò dày hơn, một mẻ nhỏ hơn hoặc vị trí lắp khác có thể làm đáy đường cong dịch đi. Vì thế, khi TP muộn hơn hôm qua, xem lại khối lượng nạp và trạng thái máy trước khi nghĩ hạt cần thêm nhiệt.
+
+Tiếp theo là mốc chuyển vàng (*yellowing*). Hạt trong cùng mẻ thường đổi màu dần. Hãy chọn một quy ước quan sát có thể lặp lại, chẳng hạn khi phần lớn mẫu quan sát đã chuyển từ xanh sang vàng dưới cùng nguồn sáng. Ghi kèm mùi nhận được để người rang ca sau hiểu bạn đã nhìn và ngửi thấy gì.
+
+Mốc này giúp chia biểu đồ thành các đoạn thuận tiện để so. Nước vẫn tiếp tục thoát và nhiều phản ứng có thể diễn ra chồng lấn. Xem thêm [hóa học rang từ Maillard đến nổ đầu](/bai-viet/hoa-hoc-rang-ca-phe-maillard-va-first-crack/) nếu muốn hiểu giới hạn của việc chia các pha chỉ bằng màu.
+
+## RoR giảm trong lúc BT tăng nghĩa là gì?
+
+<Term id="ror">RoR</Term> (*rate of rise*) mô tả tốc độ thay đổi của nhiệt độ theo thời gian, thường hiển thị bằng độ C mỗi phút. Khi RoR dương và giảm dần, đường BT vẫn đi lên nhưng bớt dốc. Để kiểm tra bằng mắt, lấy hai khoảng thời gian dài bằng nhau và xem BT tăng thêm bao nhiêu ở mỗi khoảng.
+
+Ví dụ giả định dưới đây dùng chênh lệch giữa hai đầu khoảng để tính tốc độ trung bình. Các con số minh họa cách đọc trục, không quy định tốc độ cần đạt.
+
+<div className="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Khoảng trên biểu đồ</th><th>Thay đổi BT</th><th>RoR trung bình</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Phút 5 đến 5 phút 30 giây</td><td>Tăng 6 °C</td><td>12 °C/phút</td></tr>
+      <tr><td>5 phút 30 giây đến phút 6</td><td>Tăng 4 °C</td><td>8 °C/phút</td></tr>
+      <tr><td>Phút 6 đến 6 phút 30 giây</td><td>Tăng 3 °C</td><td>6 °C/phút</td></tr>
+    </tbody>
+  </table>
+</div>
+
+Ở hàng đầu, 30 giây bằng nửa phút nên lấy 6 chia 0,5 được 12. Trong cả ba khoảng, nhiệt độ ghi nhận đã tăng tổng cộng 13 °C. Nếu nhìn riêng đường RoR từ 12 xuống 6, bạn dễ bỏ qua phần tăng này.
+
+Phần mềm có thể dùng khoảng tính ngắn hơn hoặc làm mượt qua nhiều điểm. Chỉ cần số đo lệch 1 °C trong một khoảng 5 giây, phép tính đơn giản đã quy đổi độ lệch đó thành 12 °C/phút. Đó là lý do một gợn nhỏ trên BT có thể hiện thành gai rất cao trên RoR.
+
+## Đánh dấu tiếng nổ đầu và nhiệt xả thế nào?
+
+Đánh dấu <Term id="first-crack">first crack</Term> theo cùng một quy ước nghe giữa các mẻ. Có người bấm ngay ở tiếng lẻ đầu tiên, có người đợi một cụm tiếng nổ rõ và liên tiếp. Chênh lệch giữa hai cách bấm đi thẳng vào phép tính thời gian phát triển.
+
+Nếu tiếng quạt che lấp hoặc lô hạt nổ rất khẽ, hãy ghi mốc ước chừng với chú thích độ tin cậy. Đừng lấy một nhiệt độ BT quen thuộc để tự điền thời điểm nổ đầu cho lô khác. Nếu không nhận ra mốc, có thể để trống tỷ lệ phát triển và so những dữ liệu quan sát được.
+
+Lúc xả (*drop*), ghi thời gian, số đo BT ngay trước khi hạt rời buồng và cách làm nguội. Khi đầu dò lộ ra sau lúc xả, đường ghi có thể nhảy mạnh vì tiếp xúc với khí. Chọn nhầm điểm sau cú nhảy sẽ làm sai nhiệt xả.
+
+Để mô tả [mức rang sáng, vừa hay đậm](/bai-viet/cac-muc-do-rang-ca-phe-light-medium-dark/), hãy giữ một mẫu hạt và so màu sau khi nguội. Nếu đo màu bột, giữ cỡ xay và cách dàn mẫu nhất quán. Nhiệt xả có ích nhất khi đối chiếu các mẻ cùng máy với cảm biến lắp ở cùng vị trí.
+
+## Hai mẻ cùng DTR có giống nhau không?
+
+<Term id="dtr">DTR</Term> là tỷ lệ thời gian từ bắt đầu nổ đầu đến xả trên tổng thời gian từ nạp đến xả. Hãy đổi tất cả mốc sang giây, lấy thời gian xả trừ thời gian bắt đầu nổ đầu, chia cho tổng số giây rang rồi nhân 100. Hai mẻ có thể cùng tỷ lệ nhưng khác hẳn số giây thực tế.
+
+<div className="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Mẻ giả định</th><th>Bắt đầu nổ</th><th>Xả mẻ</th><th>Thời gian sau nổ đầu</th><th>DTR</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>A</td><td>8 phút</td><td>10 phút</td><td>120 giây</td><td>20%</td></tr>
+      <tr><td>B</td><td>9 phút 36 giây</td><td>12 phút</td><td>144 giây</td><td>20%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+Mẻ B có thêm 24 giây sau khi bắt đầu nổ. Cũng ở mẻ A, nếu người đứng máy bấm mốc nổ muộn 12 giây, phần mềm sẽ tính 108 chia 600, tức 18%. Hạt vẫn như cũ, chỉ có cách đánh dấu đổi đi. Hai tỷ lệ trong ví dụ không phải mục tiêu cho một loại cà phê cụ thể.
+
+## So hai hồ sơ thế nào để chọn mẻ rang sau?
+
+Chồng hai đường theo mốc nạp để tìm nơi bắt đầu lệch, rồi căn lại theo mốc nổ đầu để xem riêng đoạn cuối. Trước khi so, kiểm tra cùng đơn vị, khoảng lấy dữ liệu, khoảng tính RoR và mức làm mượt. Tài liệu Artisan mô tả cả tùy chọn lọc sau mẻ, nên đường xem lại có thể khác đường đã thấy khi đứng máy.
+
+Nếu một mẻ có đoạn RoR tụt rồi bật lên, hãy xem BT gốc có đổi độ dốc tương ứng không. Kiểm tra xem người vận hành có vừa chỉnh gió, mở que lấy mẫu hay đổi công suất. Đối chiếu với các mẻ cùng tải để biết hiện tượng có lặp lại.
+
+Cuối cùng, nếm mù và so màu. Nghiên cứu nhiều thí nghiệm của Münchow và cộng sự cho thấy mức màu rang có ảnh hưởng lớn đến cảm nhận hương vị. Nếu hai mẻ khác màu rõ, chưa thể quy chênh lệch trong cốc cho một gợn RoR. Khi nghi [lỗi rang trên Fine Robusta](/bai-viet/loi-rang-fine-robusta/), hãy lưu cả mẫu hạt, ghi chú nếm và một thay đổi cụ thể để thử ở mẻ kế tiếp.

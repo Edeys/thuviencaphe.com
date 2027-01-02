@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "status": "proposed",
+  "version": "0.2.0",
+  "status": "approved-84-groups",
   "language": "vi",
   "created": "2026-12-30",
   "rule": "Domain owns each canonical concept; species, geography, reading level and method are facets, not duplicate branches. L3 labels are topic seeds, not published articles or established facts.",
@@ -585,6 +585,34 @@
             "Tác động tới vật lý",
             "Quản lý rủi ro"
           ]
+        },
+        {
+          "id": "D05.10",
+          "title": "Hóa học & cấu trúc nhân xanh",
+          "topic_seeds": [
+            "Carbohydrate",
+            "Protein và axit amin",
+            "Lipid",
+            "Alkaloid và caffeine",
+            "Axit chlorogenic",
+            "Cấu trúc tế bào",
+            "Thay đổi theo loài và sơ chế",
+            "Phương pháp phân tích thành phần"
+          ]
+        },
+        {
+          "id": "D05.11",
+          "title": "Đánh giá vật lý, phân hạng & hồ sơ chất lượng nhân xanh",
+          "topic_seeds": [
+            "Lấy mẫu thương mại đại diện",
+            "Cỡ sàng và mật độ",
+            "Khối lượng và màu nhân",
+            "Đếm lỗi theo từng chuẩn",
+            "Hồ sơ lô và COA",
+            "So sánh TCVN ISO và bộ tiêu chí phù hợp",
+            "Sai số và độ lặp lại",
+            "Điều kiện nhận hàng và kiểm phẩm"
+          ]
         }
       ]
     },
@@ -931,6 +959,20 @@
             "An toàn đồ uống",
             "SOP"
           ]
+        },
+        {
+          "id": "D08.09",
+          "title": "Cà phê chế biến quy mô công nghiệp",
+          "topic_seeds": [
+            "Chiết xuất công nghiệp",
+            "Cô đặc",
+            "Hòa tan sấy phun",
+            "Hòa tan sấy đông khô",
+            "Cà phê đóng chai RTD",
+            "Đồ uống pha sẵn",
+            "Xử lý nhiệt và đóng gói",
+            "Ổn định hương và hạn dùng"
+          ]
         }
       ]
     },
@@ -1132,6 +1174,20 @@
             "Thị hiếu",
             "Đồ uống",
             "Nhãn và minh bạch"
+          ]
+        },
+        {
+          "id": "D10.08",
+          "title": "Cà phê, dinh dưỡng & sức khỏe",
+          "topic_seeds": [
+            "Caffeine và chuyển hóa",
+            "Thành phần đồ uống",
+            "Định lượng caffeine",
+            "Độ nhạy cá nhân",
+            "Giấc ngủ",
+            "Tổng quan bằng chứng về sức khỏe",
+            "Nhóm đặc biệt",
+            "Phân biệt quan sát và thử nghiệm"
           ]
         }
       ]

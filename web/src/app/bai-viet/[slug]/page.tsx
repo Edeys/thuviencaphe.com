@@ -17,7 +17,13 @@ import { GLOSSARY_TERMS } from "@/data/glossary";
 import { getPillarBySlug } from "@/data/pillars";
 import { resolveAuthor } from "@/data/authors";
 import {
+  BrewExtractionChartDiagram,
   CoffeeAnatomyDiagram,
+  CoffeeSpeciesTreeDiagram,
+  CoffeeValueChainCostDiagram,
+  DryingAndAwDiagram,
+  FermentationControlDiagram,
+  GreenGradingSieveDiagram,
   RoastStagesDiagram,
 } from "@/components/diagrams/CoffeeDiagrams";
 import TermPopover from "@/components/ui/TermPopover";
@@ -100,6 +106,12 @@ function formatEditorialCaption(coverAlt: string, coverCaption?: string): {
 const mdxComponents = {
   CoffeeAnatomyDiagram,
   RoastStagesDiagram,
+  CoffeeSpeciesTreeDiagram,
+  FermentationControlDiagram,
+  DryingAndAwDiagram,
+  GreenGradingSieveDiagram,
+  BrewExtractionChartDiagram,
+  CoffeeValueChainCostDiagram,
   Term: TermPopover,
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => {
     const text = getTextFromNode(props.children);

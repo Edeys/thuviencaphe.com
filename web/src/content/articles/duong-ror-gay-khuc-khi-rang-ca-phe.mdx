@@ -1,0 +1,112 @@
+---
+title: "Đường RoR đột ngột gãy khúc, mẻ rang có thực sự đổi nhịp?"
+seoTitle: "Đường RoR gãy khúc khi rang cà phê"
+kicker: "CHẶNG 04 · KHOA HỌC RANG"
+category: "Khoa học Rang"
+pillarSlug: "khoa-hoc-rang"
+stage: "04"
+clusterId: "ky-thuat-loi-rang"
+primaryTopic: "D06.05"
+primaryKeyword: "đường ror gãy khúc khi rang cà phê"
+searchIntent: "troubleshooting"
+articleRole: "spoke"
+level: "intermediate"
+species: ["robusta","arabica"]
+methods: []
+excerpt: "Kiểm tra nhiệt độ gốc, cách tính RoR và vị trí đầu dò trước khi chỉnh lửa. Dùng mẫu hạt và chén nếm để xác định mẻ rang có thay đổi."
+quickAnswer: "Đường RoR gãy khúc có thể do một số đo bất thường dù nhiệt độ ghi nhận vẫn tăng đều về dài hạn. Hãy xem các điểm nhiệt gốc, đối chiếu thời điểm chỉnh gió và kiểm tra đầu dò. Dùng mẫu hạt để xét ảnh hưởng lên chất lượng."
+date: "2027-01-02"
+updatedAt: "2027-01-02"
+readTime: "7 phút đọc"
+coverImage: "/images/coffee-roast-curve-desk.webp"
+coverAlt: "Minh họa biên tập bằng AI: bốn khay hạt từ xanh đến nâu đậm đặt cạnh bàn theo dõi đường cong rang."
+author: "Ban biên tập Thư Viện Cà Phê"
+reviewer: "Chờ rà soát chuyên môn đo nhiệt và vận hành máy rang"
+featured: false
+relatedSlugs: ["cach-doc-bieu-do-va-ho-so-rang-ca-phe","nhat-ky-van-hanh-lap-lai-me-rang","loi-rang-fine-robusta"]
+takeaways:
+  - "Một điểm nhiệt lệch làm thay đổi cả hai khoảng tính tốc độ liền kề, có thể tạo một cặp đỉnh và đáy."
+  - "Khi đổi cỡ mẻ, kiểm tra xem khối hạt còn phủ đầu dò như lúc lập hồ sơ chuẩn hay không."
+  - "Giữ mẫu cùng lô để so màu bột và nếm mù trước khi gán lỗi vị cho đoạn gãy."
+faq:
+  - q: "RoR tụt xuống thì hạt có đang nguội đi không?"
+    a: "Nếu RoR còn dương, nhiệt độ trên kênh đang theo dõi vẫn tăng trong khoảng tính, chỉ tăng chậm hơn. Khi thấy số âm, hãy kiểm tra các điểm nhiệt và thời gian tương ứng trước khi suy ra diễn biến trong hạt."
+  - q: "Có nên tăng mức làm mượt đến khi hết gãy khúc?"
+    a: "Hãy giữ bản gốc và thử vài mức trên cùng tệp đã lưu. Làm mượt có thể che cả những thay đổi bạn cần theo dõi. Chọn cách hiển thị còn cho thấy phản ứng quen thuộc sau một lần chỉnh máy có ghi giờ."
+  - q: "Sau khi thay đầu dò có dùng lại đường chuẩn cũ được không?"
+    a: "Bạn vẫn có thể dùng hồ sơ cũ để tham khảo thứ tự thao tác và mốc cảm quan. Hãy ghi lại kiểu đầu dò, vị trí và kết quả kiểm tra mới, rồi rang đối chiếu cùng lô trước khi lấy đường mới làm chuẩn."
+references:
+  - title: "Quick-Start Guide"
+    source: "Artisan, hướng dẫn cài đặt phần mềm ghi dữ liệu rang"
+    url: "https://artisan-scope.org/docs/quick-start-guide/"
+  - title: "How to Read a Roast Curve"
+    source: "Mill City Roasters, tài liệu kỹ thuật của nhà sản xuất"
+    url: "https://millcityroasters.com/blogs/blog/how-to-read-a-roast-curve"
+  - title: "Roasting Conditions and Coffee Flavor: A Multi-Study Empirical Investigation"
+    source: "Münchow và cộng sự, Beverages, 2020"
+    url: "https://doi.org/10.3390/beverages6020029"
+---
+
+Vừa mở gió, người rang nhìn thấy đường RoR lao xuống rồi bật lên. Tay đã đặt lên núm lửa thì đường cong trở về gần vị trí cũ. Nếu vặn núm ngay lúc đó, người rang sẽ có thêm một thay đổi phải giải thích khi xem lại mẻ.
+
+Khi đường RoR gãy khúc, hãy đánh dấu thời điểm và giữ lại tệp ghi nhiệt. Một ảnh chụp màn hình chỉ cho thấy phần mềm đã vẽ gì. Những con số phía sau đoạn gãy mới giúp bạn quyết định nên kiểm tra máy đo, xem lại thao tác hay lấy mẫu để nếm.
+
+## Vì sao một điểm nhiệt lại tạo ra hai chỗ gãy?
+
+<Term id="ror">RoR</Term> cho biết nhiệt độ đo được thay đổi nhanh đến đâu, thường biểu diễn bằng độ C mỗi phút. Khi tính trên hai khoảng liền nhau, số đo cuối khoảng trước cũng là số đo đầu khoảng sau. Một điểm cao bất thường sẽ làm độ dốc trước nó tăng và độ dốc sau nó giảm.
+
+Giả sử đầu dò trong khối hạt, thường ghi là BT, báo bốn giá trị cách đều nhau. Bảng dưới dùng phép trừ hai điểm liên tiếp rồi quy về một phút để minh họa. Đây là dữ liệu giả định, không phải các mốc nhiệt cần đạt khi rang.
+
+<div className="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Thời gian từ đầu đoạn</th><th>BT ghi được</th><th>BT tăng trong 10 giây</th><th>RoR tính tay</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0 giây</td><td>170 °C</td><td>Chưa có điểm trước</td><td>Chưa tính</td></tr>
+      <tr><td>10 giây</td><td>171 °C</td><td>1 °C</td><td>6 °C/phút</td></tr>
+      <tr><td>20 giây</td><td>173 °C</td><td>2 °C</td><td>12 °C/phút</td></tr>
+      <tr><td>30 giây</td><td>173 °C</td><td>0 °C</td><td>0 °C/phút</td></tr>
+    </tbody>
+  </table>
+</div>
+
+Tính trên cả đoạn, nhiệt tăng 3 °C trong nửa phút, tức trung bình 6 °C mỗi phút. Nếu điểm thứ ba là 172 °C, cả ba khoảng đều cho cùng tốc độ ấy. Chỉ một độ chênh đủ tạo ra hình rất khác. Ta vẫn chưa biết điểm thứ ba có sai hay đầu dò thực sự gặp một luồng khí nóng hơn.
+
+Khi [đọc biểu đồ và hồ sơ rang](/bai-viet/cach-doc-bieu-do-va-ho-so-rang-ca-phe/), kiểm tra cả tên kênh. Tốc độ thay đổi nhiệt khí thải và tốc độ thay đổi BT có thể cùng hiện trên màn hình với màu gần giống nhau.
+
+## Tệp nhiệt gốc cho biết điều gì mà ảnh chụp bỏ sót?
+
+Hãy mở bảng dữ liệu và đọc cột thời gian trước cột nhiệt. Tìm các dòng bị thiếu, thời điểm lặp lại và chuỗi giá trị đứng yên rồi nhảy bậc. Nếu hai số đo cách nhau lâu gấp đôi thường lệ, phép chia theo khoảng thời gian quen dùng sẽ cho tốc độ sai.
+
+Kế tiếp, xem phần mềm lấy bao nhiêu giây để tính độ dốc và có làm mượt đường hiển thị hay không. Trong Artisan, mục Delta Span cho biết khoảng thời gian dùng để tính mức thay đổi. Khoảng lấy mẫu lại cho biết bao lâu phần mềm nhận một giá trị. Hai cài đặt này làm những việc khác nhau.
+
+Thử mở bản sao của cùng mẻ, giữ nguyên dữ liệu rồi thay riêng khoảng tính. Nếu cặp đỉnh và đáy thu nhỏ đáng kể, hãy ghi nhận hình dạng đó nhạy với cách tính. Cũng có thể một thay đổi nhiệt ngắn đã bị san phẳng khi lấy trung bình dài hơn. Giữ cả hai hình để người trực ca sau thấy được sự khác biệt.
+
+Có phần mềm chỉ xuất dãy số đã lọc. Nếu tệp thiếu dữ liệu trước lọc, ghi rõ giới hạn này vào [nhật ký vận hành để lặp lại mẻ rang](/bai-viet/nhat-ky-van-hanh-lap-lai-me-rang/). Lần tới, lưu cả cấu hình ghi và phiên bản phần mềm cùng mã mẻ.
+
+## Khi nào cần kiểm tra vị trí đầu dò và lần bảo dưỡng gần nhất?
+
+Ưu tiên kiểm tra đầu dò nếu đoạn gãy mới xuất hiện sau khi đổi cỡ mẻ, tháo vệ sinh hoặc thay cảm biến. Ở máy trống, đầu dò BT thường nằm trong vùng hạt đảo qua. Khi giảm lượng nạp, phần đầu cảm biến có thể tiếp xúc với khí nóng nhiều hơn trong mỗi vòng đảo.
+
+Hãy tìm ảnh lắp đặt hoặc dấu vị trí đã ghi khi máy hoạt động ổn định. Đối chiếu độ sâu, kiểu đầu dò, đường kính vỏ và ngày kiểm tra gần nhất. Một cảm biến mới có thể báo cùng nhiệt độ khi đứng yên nhưng đáp ứng nhanh hơn khi môi trường thay đổi. Phiếu kiểm tra ở trạng thái ổn định chỉ trả lời được một phần câu hỏi.
+
+Nếu nghi đầu dò xê dịch, để kỹ thuật viên kiểm tra theo hướng dẫn của hãng khi máy đã nguội và được cô lập nguồn năng lượng. Ghi lại phương tiện đối chiếu, kết quả và việc đã chỉnh. Nếu thiếu phiếu cũ, đánh dấu ngày bắt đầu theo dõi với cấu hình hiện tại.
+
+Trường hợp đường gãy chỉ xuất hiện ở các mẻ nhỏ, hãy so riêng những mẻ cùng lượng nạp. Đổi lượng hạt cũng làm thay đổi cách máy truyền nhiệt. Muốn tách hai khả năng này, cần xem thêm các dấu hiệu trên hạt.
+
+## Dấu hiệu nào khiến ta nghi mẻ rang thực sự đổi nhịp?
+
+Đáng chú ý nhất là một thay đổi độ dốc kéo dài qua nhiều số đo, lặp lại sau cùng một thao tác và đi kèm thay đổi ở mốc quan sát được. Chẳng hạn, sau lần giảm lửa, BT tăng chậm hơn suốt phần còn lại của đoạn và hạt chuyển vàng muộn hơn những mẻ đối chứng.
+
+Đặt hai hồ sơ cạnh nhau, căn theo lúc nạp và ghi khoảng cách từ lần chỉnh máy đến lúc đường nhiệt đổi hướng. Xem cả nhiệt khí vào hoặc khí ra nếu có. Một kênh khí đổi trước rồi BT đổi sau giúp đặt giả thuyết về truyền nhiệt. Thời gian trễ cần rút ra từ chính máy đang dùng.
+
+Gần <Term id="first-crack">lần nổ đầu</Term>, người trực có thể đánh dấu ngay tiếng lẻ đầu tiên hoặc chờ đến khi nghe một chuỗi rõ. Hỏi lại người ghi trước khi căn hai đường theo mốc này. Bài về [biến đổi trong hạt và tiếng nổ đầu](/bai-viet/hoa-hoc-rang-ca-phe-maillard-va-first-crack/) giải thích vì sao các hạt trong mẻ có thể nổ rải rác.
+
+## Bao giờ cần lấy mẫu để quyết định chỉnh lửa?
+
+Cần mẫu đối chứng khi câu hỏi chuyển sang chất lượng mẻ hàng. Lấy hạt ở nhiều vị trí trên khay sau khi làm nguội, trộn đều và chia mẫu. Chọn một mẻ đã đạt yêu cầu từ cùng lô nhân, cùng cỡ mẻ và có thời gian nghỉ tương đương để so.
+
+Quan sát màu nguyên hạt, rồi xay hai phần ở cùng cỡ để so màu bột. Nếu nghi cháy cục bộ, trải thêm một lớp hạt mỏng và kiểm tra mặt phẳng, đầu hạt theo [cách nhận diện lỗi rang Fine Robusta](/bai-viet/loi-rang-fine-robusta/). Ghi riêng tỷ lệ hạt có vết trong mẫu đã đếm, tránh suy rộng từ vài hạt nhặt bằng mắt.
+
+Nhờ người khác mã hóa hai mẫu, pha cùng nước và nếm khi còn ấm lẫn khi nguội. Nếu chén có đoạn RoR gãy vẫn đạt mục tiêu và người nếm chưa phân biệt được hai mẫu khi đổi thứ tự, giữ công thức hiện tại và theo dõi thêm. Nếu vị lệch lặp lại cùng thay đổi nhiệt kéo dài, thử điều chỉnh riêng thao tác nghi ngờ trên mẻ nhỏ tiếp theo. Giữ mẫu cũ để kiểm tra xem lần chỉnh đó có đưa vị trở lại hay không.
