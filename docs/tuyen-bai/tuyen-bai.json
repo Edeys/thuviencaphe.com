@@ -1,0 +1,3724 @@
+{
+  "date": "2027-01-01",
+  "version": "Đề xuất để duyệt",
+  "snapshot": "70cec05",
+  "stages": {
+    "01": "Cây & Vùng trồng",
+    "02": "Sơ chế & Lên men",
+    "03": "Hạt & Fine Robusta",
+    "04": "Khoa học Rang",
+    "05": "Pha chế & Chiết xuất",
+    "06": "Cảm quan & Thị trường"
+  },
+  "groups": {
+    "D01.01": "Lịch sử và phân loại",
+    "D01.02": "Giải phẫu thực vật",
+    "D01.03": "Sinh lý cây",
+    "D01.04": "Di truyền và cải tiến giống",
+    "D01.05": "Hồ sơ giống",
+    "D01.06": "Terroir và sinh thái",
+    "D01.07": "Atlas vùng trồng",
+    "D01.08": "Danh mục hồ sơ vùng",
+    "D02.01": "Vườn ươm và kiến lập vườn",
+    "D02.02": "Khoa học đất",
+    "D02.03": "Dinh dưỡng",
+    "D02.04": "Tưới và quản lý nước",
+    "D02.05": "Quản lý tán và năng suất",
+    "D02.06": "Cây che bóng và nông lâm kết hợp",
+    "D02.07": "Sâu bệnh và quản lý tích hợp",
+    "D02.08": "Thời tiết và thích ứng",
+    "D02.09": "Quản lý farm",
+    "D03.01": "Quá trình chín và chất lượng quả",
+    "D03.02": "Thu hái",
+    "D03.03": "Phân loại quả",
+    "D03.04": "Tiếp nhận và vận chuyển",
+    "D03.05": "Đo kiểm nguyên liệu",
+    "D03.06": "Chuẩn bị sơ chế",
+    "D04.01": "Các phương pháp nền",
+    "D04.02": "Vi sinh vật cà phê",
+    "D04.03": "Hóa sinh và tiền chất hương",
+    "D04.04": "Môi trường lên men",
+    "D04.05": "Kỹ thuật có kiểm soát",
+    "D04.06": "Kiểm soát và đo lường",
+    "D04.07": "Starter và tài nguyên vi sinh",
+    "D04.08": "Lỗi và khắc phục",
+    "D04.09": "Nghiên cứu thực nghiệm",
+    "D04.10": "Môi trường và minh bạch",
+    "D05.01": "Khoa học làm khô",
+    "D05.02": "Phơi nắng",
+    "D05.03": "Sấy cơ giới và kết hợp",
+    "D05.04": "Kiểm định điểm kết thúc",
+    "D05.05": "Dry mill",
+    "D05.06": "Khuyết tật nhân xanh",
+    "D05.07": "Bảo quản và logistics",
+    "D05.08": "An toàn thực phẩm",
+    "D05.09": "Khử caffeine và chế biến nhân",
+    "D05.10": "Hóa học & cấu trúc nhân xanh",
+    "D05.11": "Đánh giá vật lý, phân hạng & hồ sơ chất lượng nhân xanh",
+    "D06.01": "Nguyên liệu rang",
+    "D06.02": "Vật lý rang",
+    "D06.03": "Hóa học rang",
+    "D06.04": "Thiết bị rang",
+    "D06.05": "Hồ sơ rang",
+    "D06.06": "Vận hành lặp lại",
+    "D06.07": "Lỗi rang",
+    "D06.08": "Rang theo mục tiêu",
+    "D06.09": "Sau rang",
+    "D07.01": "Vật lý xay",
+    "D07.02": "Nước pha",
+    "D07.03": "Cơ chế chiết xuất",
+    "D07.04": "Các biến chiết xuất",
+    "D07.05": "Nguyên lý percolation và immersion",
+    "D07.06": "Định lượng và đo lường",
+    "D07.07": "Động học hương vị và lỗi",
+    "D08.01": "Barista nền",
+    "D08.02": "Espresso",
+    "D08.03": "Pha lọc thủ công",
+    "D08.04": "Pha ngâm và kết hợp",
+    "D08.05": "Phin Việt Nam",
+    "D08.06": "Sữa và đồ uống",
+    "D08.07": "Thiết bị pha",
+    "D08.08": "Chẩn đoán và chuẩn hóa quầy",
+    "D08.09": "Cà phê chế biến quy mô công nghiệp",
+    "D09.01": "Sinh lý cảm giác",
+    "D09.02": "Ngôn ngữ cảm quan",
+    "D09.03": "Cupping và chuẩn bị mẫu",
+    "D09.04": "Hệ thống đánh giá",
+    "D09.05": "Phân tích lỗi cốc",
+    "D09.06": "Thí nghiệm cảm quan",
+    "D09.07": "Dữ liệu chất lượng và phản hồi",
+    "D10.01": "Chuỗi giá trị",
+    "D10.02": "Thị trường và thương mại",
+    "D10.03": "Chi phí và hiệu quả farm/xưởng",
+    "D10.04": "Vận hành quán và kinh doanh",
+    "D10.05": "Bền vững và trách nhiệm",
+    "D10.06": "Văn hóa và lịch sử uống",
+    "D10.07": "Cà phê và người tiêu dùng",
+    "D10.08": "Cà phê, dinh dưỡng & sức khỏe"
+  },
+  "newGroups": [
+    "D05.10",
+    "D05.11",
+    "D08.09",
+    "D10.08"
+  ],
+  "clusters": {
+    "01A": "Giống cà phê",
+    "01B": "Canh tác",
+    "01C": "Vùng trồng",
+    "02A": "Thu hoạch và sơ chế",
+    "02B": "Lên men",
+    "02C": "Phơi sấy và bảo quản",
+    "03A": "Cà phê mộc và nhãn túi",
+    "03B": "Fine Robusta và Specialty",
+    "03C": "Nhân xanh, lỗi hạt và decaf",
+    "04A": "Hóa học và mức rang",
+    "04B": "Hồ sơ và lỗi rang",
+    "04C": "Thiết bị và rang mẫu",
+    "05A": "Phin và đồ uống Việt",
+    "05B": "Cold Brew và pha thủ công",
+    "05C": "Espresso và thiết bị",
+    "05D": "Nước pha và chiết xuất",
+    "06A": "Thử nếm và cảm quan",
+    "06B": "Chi phí và thị trường"
+  },
+  "tools": {
+    "52": {
+      "title": "Tra cứu giống cà phê",
+      "status": "Đã có"
+    },
+    "13": {
+      "title": "Tính tỷ lệ pha và quy đổi quả tươi",
+      "status": "Đã có"
+    },
+    "53": {
+      "title": "Chẩn đoán lỗi chiết xuất",
+      "status": "Đã có"
+    },
+    "54": {
+      "title": "Máy tính giá vốn rang và pha",
+      "status": "Chờ W4"
+    }
+  },
+  "reserved": 1,
+  "tracks": [
+    {
+      "id": "01.1",
+      "stage": "01",
+      "title": "Lần theo nguồn gốc một giống cà phê",
+      "reader": "Người mới tìm hiểu và nhà rang",
+      "question": "Một cái tên trên bao cho biết loài, giống hay nguồn gốc của cây?",
+      "ref": [
+        "01A"
+      ],
+      "next": "01.2",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Từ Coffea đến Liberica, đọc tên khoa học của cây cà phê thế nào?",
+          "angle": "Dùng một sơ đồ chi và loài để tra những tên ít gặp. Dẫn sang bài so sánh Arabica với Robusta khi người đọc muốn chọn hạt.",
+          "primary": "D01.01",
+          "subjects": {
+            "D01.01": [
+              "Nguồn gốc Coffea",
+              "Phân loại thực vật",
+              "Liberica và loài ít phổ biến"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Hồ sơ",
+          "status": "Đề xuất",
+          "title": "Cây cà phê đến Việt Nam theo những con đường nào?",
+          "angle": "Lập dòng thời gian từ tư liệu về cây trồng, phân biệt mốc ghi nhận đầu tiên với thời điểm mở rộng vùng sản xuất.",
+          "primary": "D01.01",
+          "subjects": {
+            "D01.01": [
+              "Lịch sử lan truyền",
+              "Cà phê Việt Nam"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Giải thích",
+          "status": "Đề xuất",
+          "title": "Conilon, Robusta và Canephora là ba cách gọi ở cấp nào?",
+          "angle": "Đặt tên trên nhãn Brazil cạnh tên trong hồ sơ vật liệu giống. Chỉ rõ khi nào cần hỏi thêm nguồn cây.",
+          "primary": "D01.05",
+          "subjects": {
+            "D01.05": [
+              "Canephora Conilon"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Typica, Bourbon, Caturra và Catuaí liên hệ với nhau ra sao?",
+          "angle": "Đọc từng nhánh phả hệ Arabica qua hồ sơ giống, ghi rõ nguồn của mỗi quan hệ.",
+          "primary": "D01.05",
+          "subjects": {
+            "D01.05": [
+              "Typica",
+              "Bourbon",
+              "Caturra",
+              "Catuai"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Hồ sơ",
+          "status": "Đề xuất",
+          "title": "Ghi Catimor trên phiếu lô đã đủ xác định giống chưa?",
+          "angle": "Lần theo một hồ sơ lai tạo đến tên dòng cụ thể. Dùng một ví dụ Việt Nam khi có chứng từ.",
+          "primary": "D01.05",
+          "subjects": {
+            "D01.05": [
+              "Catimor",
+              "Giống lai"
+            ],
+            "D01.04": [
+              "Lai tạo"
+            ]
+          }
+        },
+        {
+          "pos": 6,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Hai lô cùng ghi Gesha, làm sao đối chiếu nguồn giống?",
+          "angle": "So giấy tờ về nguồn cây và lịch sử nhân giống. Chỉ ra giới hạn của tên thương mại khi nhận diện vật liệu di truyền.",
+          "primary": "D01.05",
+          "subjects": {
+            "D01.05": [
+              "Gesha"
+            ],
+            "D01.04": [
+              "Đa dạng di truyền"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "01.2",
+      "stage": "01",
+      "title": "Kiểm tra cây giống trước khi trồng",
+      "reader": "Nông hộ và người phụ trách vườn ươm",
+      "question": "Từ lời chào bán đến lúc nhận cây, cần kiểm tra những gì để chọn giống phù hợp với vườn?",
+      "ref": [
+        "01A",
+        "01B"
+      ],
+      "next": "01.5",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "8",
+          "cluster": "giong-ca-phe-vn",
+          "path": "/bai-viet/giong-ca-phe-robusta-va-vung-trong-tay-nguyen/",
+          "review": "Chờ rà soát nông học và nguồn giống",
+          "status": "Đã có bản thảo",
+          "title": "Cà phê vối ở Tây Nguyên, đọc tên giống TR4, TR9 và TRS1",
+          "angle": "Đọc tên loài, tên giống và vùng trồng trên một báo giá. Dành bảng so sánh từng dòng cho bài kế tiếp.",
+          "primary": "D01.05",
+          "subjects": {
+            "D01.05": [
+              "Robusta TR Việt Nam"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "So sánh",
+          "planId": "29",
+          "cluster": "giong-ca-phe-vn",
+          "path": "/bai-viet/giong-ca-phe-tr4-tr9-trs1-wasi/",
+          "review": "Chờ rà soát nông học về các dòng TR và khảo nghiệm vùng",
+          "status": "Đã có bản thảo",
+          "title": "Giống cà phê TR4, TR9 và TRS1 của WASI khác nhau ở điểm nào?",
+          "angle": "So nguồn vật liệu, cách nhân và phạm vi khảo nghiệm của ba giống theo cùng tiêu chí.",
+          "primary": "D01.05",
+          "subjects": {
+            "D01.04": [
+              "Dòng vô tính",
+              "Nhân giống hữu tính",
+              "Nhân giống vô tính"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Tình huống",
+          "planId": "28",
+          "cluster": "giong-ca-phe-vn",
+          "path": "/bai-viet/giong-ca-phe-xanh-lun/",
+          "review": "Chờ rà soát nông học về hồ sơ công nhận giống TS5 và nguồn chồi địa phương",
+          "status": "Đã có bản thảo",
+          "title": "Giống cà phê Xanh lùn là gì? Cách tách tên dân gian và hồ sơ giống",
+          "angle": "Khi hai vườn ươm cùng chào Xanh lùn, cần kiểm tên ghi trong hồ sơ và nguồn chồi giống.",
+          "primary": "D01.05",
+          "subjects": {
+            "D02.01": [
+              "Hạt giống/chồi giống"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Giống cho năng suất cao ở nơi khác có hợp với vườn mình?",
+          "angle": "Đọc địa điểm, số vụ và điều kiện của khảo nghiệm. Tách kết quả đã đo khỏi dự báo thích nghi khi khí hậu thay đổi.",
+          "primary": "D01.04",
+          "subjects": {
+            "D01.04": [
+              "Nguồn gen và thích nghi"
+            ],
+            "D01.06": [
+              "Tương tác giống-môi trường"
+            ],
+            "D02.08": [
+              "Khí hậu thay đổi",
+              "Giống thích nghi"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Nhận một lô cây ghép ở vườn ươm, cần ghi lại những gì?",
+          "angle": "Làm mẫu phiếu nhận cây gồm lô bầu, giá thể, gốc ghép, nguồn chồi và ngày bàn giao để lần lại khi có sai khác.",
+          "primary": "D02.01",
+          "subjects": {
+            "D02.01": [
+              "Giá thể",
+              "Ghép",
+              "Vườn ươm"
+            ]
+          }
+        },
+        {
+          "pos": 6,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Vườn cà phê già nên ghép cải tạo hay trồng lại?",
+          "angle": "Đặt hai hồ sơ vườn cạnh nhau theo tình trạng gốc, mật độ và thời gian gián đoạn thu hoạch. Nêu phần cần chuyên gia xem tại vườn.",
+          "primary": "D02.01",
+          "subjects": {
+            "D02.01": [
+              "Mật độ",
+              "Tái canh"
+            ],
+            "D02.05": [
+              "Cưa đốn"
+            ]
+          }
+        }
+      ],
+      "tool": "52"
+    },
+    {
+      "id": "01.3",
+      "stage": "01",
+      "title": "Đọc hồ sơ vùng trồng Việt Nam",
+      "reader": "Người mua nhân xanh và nhà rang",
+      "question": "Từ một tên vùng trên bao, làm sao lần về đúng vườn và niên vụ?",
+      "ref": [
+        "01C"
+      ],
+      "next": "01.4",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Một hồ sơ vùng trồng cà phê cần những thông tin gì?",
+          "angle": "Làm mẫu phiếu tách thông tin chung của vùng khỏi giống, ngày hái và cách sơ chế của riêng lô hàng.",
+          "primary": "D01.08",
+          "subjects": {
+            "D01.08": [
+              "Giống chính",
+              "Mùa vụ",
+              "Phương pháp phổ biến"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Hồ sơ",
+          "planId": "33",
+          "cluster": "atlas-vung-trong",
+          "path": "/bai-viet/vung-ca-phe-dak-nong/",
+          "review": "Chờ rà soát thực địa về hồ sơ vùng trồng Nam Tây Nguyên và địa danh mới",
+          "status": "Đã có bản thảo",
+          "title": "Cà phê Đắk Nông: đọc hồ sơ vùng Robusta, địa danh cũ và mới",
+          "angle": "Đối chiếu địa danh cũ và mới theo ngày lập phiếu lô. Phân biệt mô tả đất của vùng với dữ liệu từng thửa.",
+          "primary": "D01.07",
+          "subjects": {
+            "D01.07": [
+              "Tây Nguyên"
+            ],
+            "D01.06": [
+              "Đất địa chất"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Hồ sơ",
+          "planId": "32",
+          "cluster": "atlas-vung-trong",
+          "path": "/bai-viet/arabica-cau-dat/",
+          "review": "Chờ rà soát thực địa về giống Arabica và bản đồ vùng bảo hộ Lâm Đồng",
+          "status": "Đã có bản thảo",
+          "title": "Cà phê Cầu Đất: hồ sơ vùng nguyên liệu Arabica và CDĐL Lâm Đồng",
+          "angle": "Đọc tên Cầu Đất trên bao cạnh hồ sơ nhãn hiệu và chỉ dẫn địa lý. Nêu giấy tờ còn cần để xác minh lô.",
+          "primary": "D01.07",
+          "subjects": {
+            "D01.08": [
+              "Chỉ dẫn địa lý và giới hạn dữ liệu"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Hồ sơ",
+          "planId": "34",
+          "cluster": "atlas-vung-trong",
+          "path": "/bai-viet/ca-phe-son-la-va-tay-bac/",
+          "review": "Chờ rà soát thực địa về giống Arabica, sơ chế ướt và canh tác Tây Bắc",
+          "status": "Đã có bản thảo",
+          "title": "Cà phê Sơn La và vùng Arabica Tây Bắc: đọc hồ sơ CDĐL 00058",
+          "angle": "Đối chiếu tên bản và bản đồ vùng bảo hộ khi tên xã thay đổi. Ghi rõ mốc của từng bản đồ.",
+          "primary": "D01.07",
+          "subjects": {
+            "D01.07": [
+              "Tây Bắc"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "So hai lô Arabica Cầu Đất và Sơn La, khi nào mới bàn được về độ cao?",
+          "angle": "Xếp dữ liệu khí hậu, mùa mưa, bóng râm, giống, sơ chế và rang mẫu cạnh phiếu nếm. Nêu những khác biệt chưa thể quy cho địa hình.",
+          "primary": "D01.06",
+          "subjects": {
+            "D01.06": [
+              "Khí hậu",
+              "Độ cao",
+              "Nhiệt độ",
+              "Mưa và mùa",
+              "Bóng râm"
+            ],
+            "D01.08": [
+              "Đặc tính chất lượng"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "01.4",
+      "stage": "01",
+      "title": "Tra vùng trồng trên thế giới",
+      "reader": "Nhà rang tìm nguồn hàng và người đọc nhãn",
+      "question": "Cần đọc bản đồ và số liệu nước sản xuất thế nào để hiểu một lô hàng cụ thể?",
+      "ref": [
+        "01C"
+      ],
+      "next": "03.1",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Cách tra một vùng cà phê chưa quen trên bản đồ thế giới",
+          "angle": "Đi từ quốc gia đến vùng rồi tới nơi thu mua. Đọc số liệu sản lượng đúng năm, đơn vị và phạm vi thống kê.",
+          "primary": "D01.07",
+          "subjects": {
+            "D01.07": [
+              "Các vùng khác"
+            ],
+            "D01.08": [
+              "Sản lượng theo năm"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Đọc nhãn Ethiopia và Kenya, đâu là tên vùng, đâu là tên trạm?",
+          "angle": "Chú giải hai nhãn có hồ sơ đối chiếu, đánh dấu cấp địa danh và đơn vị tiếp nhận quả.",
+          "primary": "D01.07",
+          "subjects": {
+            "D01.07": [
+              "Ethiopia",
+              "Kenya"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Một lô Robusta từ Uganda và một lô từ Ấn Độ có thể so ở những điểm nào?",
+          "angle": "Ghi cùng trường xuất xứ, vụ thu hoạch và phương pháp cho hai mẫu. Để trống phần thiếu chứng từ.",
+          "primary": "D01.07",
+          "subjects": {
+            "D01.07": [
+              "Uganda",
+              "Ấn Độ"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Hồ sơ",
+          "status": "Đề xuất",
+          "title": "Tên vùng và tên trang trại Brazil được ghi ở đâu trên phiếu lô?",
+          "angle": "Đọc một bộ hồ sơ từ địa danh đến mã lô cụ thể. Dẫn người muốn tra tên Conilon về tuyến giống.",
+          "primary": "D01.07",
+          "subjects": {
+            "D01.07": [
+              "Brazil"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "So lịch thu hoạch ở Colombia và Trung Mỹ cần chú ý điều gì?",
+          "angle": "Đối chiếu lịch của hai tiểu vùng theo cùng niên vụ. Tách tháng hái, thời điểm xuất hàng và ngày nhận mẫu.",
+          "primary": "D01.07",
+          "subjects": {
+            "D01.07": [
+              "Colombia",
+              "Trung Mỹ"
+            ]
+          }
+        },
+        {
+          "pos": 6,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Trên bao cà phê Indonesia, tên đảo đã cho biết nơi trồng đến đâu?",
+          "angle": "Theo một lô từ tên đảo đến địa điểm sản xuất và xưởng chế biến. Chỉ rõ nơi thông tin bị đứt đoạn.",
+          "primary": "D01.07",
+          "subjects": {
+            "D01.07": [
+              "Indonesia"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "01.5",
+      "stage": "01",
+      "title": "Theo dõi cây từ lúc ra hoa đến khi quả chín",
+      "reader": "Nông hộ và kỹ thuật viên vùng trồng",
+      "question": "Cần có những quan sát và kết quả đo nào trước khi bàn chuyện tưới hay bón phân?",
+      "ref": [
+        "01B"
+      ],
+      "next": "02.1",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Cây cà phê nuôi cành, lá và quả cùng lúc như thế nào?",
+          "angle": "Dùng sơ đồ một cành mang quả để nối vai trò của rễ, thân và lá với thay đổi sinh trưởng qua mùa.",
+          "primary": "D01.02",
+          "subjects": {
+            "D01.02": [
+              "Rễ",
+              "Thân cành lá"
+            ],
+            "D01.03": [
+              "Quang hợp",
+              "Hô hấp và phân bổ carbon",
+              "Động học sinh trưởng"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Giải thích",
+          "status": "Đề xuất",
+          "title": "Từ một chùm hoa đến quả cà phê chín, những gì đã thay đổi?",
+          "angle": "Theo một cành qua các mốc thụ phấn, đậu quả và phát triển hạt. Dành việc đánh giá độ chín lúc giao quả cho tuyến thu hoạch.",
+          "primary": "D01.02",
+          "subjects": {
+            "D01.02": [
+              "Hoa",
+              "Quả và lớp vỏ",
+              "Hạt và nội nhũ"
+            ],
+            "D01.03": [
+              "Ra hoa và đậu quả",
+              "Chín quả"
+            ],
+            "D02.05": [
+              "Thụ phấn"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Phiếu xét nghiệm đất đại diện cho phần nào của vườn cà phê?",
+          "angle": "Đặt vị trí lấy mẫu cạnh kết cấu đất, pH, chất hữu cơ và khả năng trao đổi cation. Ghi rõ giới hạn khi suy ra độ phì của cả vườn.",
+          "primary": "D02.02",
+          "subjects": {
+            "D02.02": [
+              "Kết cấu đất",
+              "Chất hữu cơ",
+              "Độ pH đất",
+              "Khả năng exchange",
+              "Độ phì",
+              "Lấy mẫu đất"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Lá cà phê vàng, cần đối chiếu gì trước khi kết luận thiếu chất?",
+          "angle": "So vị trí lá, phiếu đất và lá, lịch dùng phân khoáng và phân hữu cơ. Phân biệt dấu hiệu quan sát với kết quả phân tích.",
+          "primary": "D02.03",
+          "subjects": {
+            "D02.03": [
+              "Đạm",
+              "Kali",
+              "Canxi magiê",
+              "Vi lượng",
+              "Phân hữu cơ",
+              "Chuẩn đoán thiếu dinh dưỡng"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Đọc dữ liệu",
+          "planId": "31",
+          "cluster": "canh-tac-tay-nguyen",
+          "condition": "Tập trung câu hỏi thời điểm. Yêu cầu nguồn nông học đúng vùng và điều kiện. Tránh lịch áp dụng chung cho mọi vườn.",
+          "status": "Chờ W4",
+          "title": "Bón lân cho cà phê vào thời điểm nào trong vụ?",
+          "angle": "Chờ tài liệu nông học đúng vùng và người duyệt. Đối chiếu giai đoạn sinh trưởng với điều kiện đất của vườn cụ thể.",
+          "primary": "D02.03",
+          "subjects": {
+            "D02.03": [
+              "Lân",
+              "Bón theo giai đoạn"
+            ]
+          }
+        },
+        {
+          "pos": 6,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Ghi nước tưới, mưa và độ ẩm đất thế nào để theo dõi đợt ra hoa?",
+          "angle": "Lập một trang nhật ký có nguồn nước, vị trí đo, đợt tưới và ngày hoa nở. Ghi rõ phần chưa biết về nhu cầu nước.",
+          "primary": "D02.04",
+          "subjects": {
+            "D02.04": [
+              "Nhu cầu nước",
+              "Độ ẩm đất",
+              "Kích thích ra hoa",
+              "Chất lượng nước"
+            ]
+          }
+        },
+        {
+          "pos": 7,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Tưới béc hay nhỏ giọt, hai vườn cần đo gì để so lượng nước dùng?",
+          "angle": "Đối chiếu lượng nước thực đo trên cùng diện tích và thời gian, kèm lượng mưa và sản lượng trước khi bàn về hiệu quả.",
+          "primary": "D02.04",
+          "subjects": {
+            "D02.04": [
+              "Tưới nhỏ giọt",
+              "Tưới béc",
+              "Hiệu quả sử dụng nước"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "01.6",
+      "stage": "01",
+      "title": "Đọc nhật ký vườn để giải thích chênh lệch năng suất",
+      "reader": "Chủ vườn và tổ trưởng hợp tác xã",
+      "question": "Hai thửa cho sản lượng khác nhau, cần kiểm tra tán cây, thời tiết, sâu bệnh và chi phí theo thứ tự nào?",
+      "ref": [
+        "01B"
+      ],
+      "next": "06.4",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Hai thửa thu được lượng quả khác nhau, bắt đầu so từ đâu?",
+          "angle": "Chuẩn hóa diện tích, số cây đang cho quả, kỳ cân và đơn vị sản lượng. Đặt lịch chăm sóc cạnh sổ đầu vào của từng thửa.",
+          "primary": "D02.09",
+          "subjects": {
+            "D02.09": [
+              "Lịch chăm sóc",
+              "Nhật ký đầu vào",
+              "Đo năng suất"
+            ],
+            "D02.05": [
+              "Năng suất và chất lượng"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Tình huống",
+          "planId": "30",
+          "cluster": "canh-tac-tay-nguyen",
+          "condition": "Xác định thuật ngữ địa phương, điều kiện vườn và mục tiêu trước khi so sánh. Chỉ hướng dẫn sau khi có hồ sơ và chuyên gia nông học kiểm tra.",
+          "status": "Chờ W4",
+          "title": "Trồng cà phê đa thân thả đọt, hai nhà vườn có đang nói cùng một kiểu tán?",
+          "angle": "Chờ hồ sơ và chuyên gia nông học xác minh cách gọi tại chỗ. Đối chiếu số thân, lịch tỉa và tải quả của từng cây.",
+          "primary": "D02.05",
+          "subjects": {
+            "D02.05": [
+              "Tạo hình",
+              "Tỉa cành",
+              "Điều tiết tải quả"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Vườn trồng xen và vườn thuần, ngoài năng suất cà phê còn gì đáng đo?",
+          "angle": "Lập bảng theo dõi tán che, vi khí hậu, cạnh tranh và đa dạng sinh học. Chỉ rõ dữ liệu còn thiếu nếu muốn tính lượng carbon.",
+          "primary": "D02.06",
+          "subjects": {
+            "D02.06": [
+              "Bóng râm",
+              "Trồng xen",
+              "Đa dạng sinh học",
+              "Vi khí hậu",
+              "Cân bằng cạnh tranh",
+              "Carbon"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Sau một mùa hạn hoặc mưa lớn, đọc lại dự báo năng suất thế nào?",
+          "angle": "Đặt mốc dự báo cạnh dữ liệu mưa, gió, nắng nóng, dấu hiệu cây bị stress và xói mòn tại từng thửa.",
+          "primary": "D01.03",
+          "subjects": {
+            "D01.03": [
+              "Stress sinh lý"
+            ],
+            "D02.02": [
+              "Xói mòn"
+            ],
+            "D02.08": [
+              "Nóng hạn",
+              "Mưa cực đoan",
+              "Gió",
+              "Dự báo mùa vụ"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Đi thăm vườn cà phê, cần ghi gì trên lá, quả và rễ?",
+          "angle": "Dùng bộ ảnh có nguồn để tách mô tả ban đầu khỏi kết luận về gỉ sắt, mọt, tuyến trùng hay bệnh rễ.",
+          "primary": "D02.07",
+          "subjects": {
+            "D02.07": [
+              "Gỉ sắt",
+              "Mọt đục quả",
+              "Tuyến trùng",
+              "Bệnh rễ"
+            ]
+          }
+        },
+        {
+          "pos": 6,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Từ vài cây có dấu hiệu sâu bệnh đến bản đồ theo dõi cả vườn",
+          "angle": "Đọc số cây đã khảo sát, vị trí và ngày quan sát trong sổ quản lý dịch hại tổng hợp. Nêu thông tin cần chuyển cho cán bộ chuyên môn.",
+          "primary": "D02.07",
+          "subjects": {
+            "D02.07": [
+              "Quản lý dịch hại IPM",
+              "Giám sát",
+              "An toàn biện pháp"
+            ]
+          }
+        },
+        {
+          "pos": 7,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Thửa thu nhiều quả hơn có bù được số công tăng thêm?",
+          "angle": "Đối chiếu sổ công, điều kiện lao động và chi phí trên hai thửa. Phân biệt kết quả ghi nhận một vụ với bằng chứng từ thí nghiệm đồng ruộng.",
+          "primary": "D02.09",
+          "subjects": {
+            "D02.09": [
+              "Chi phí cây trồng",
+              "Thu hái và lao động",
+              "An toàn lao động",
+              "Thí nghiệm đồng ruộng"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "02.1",
+      "stage": "02",
+      "title": "Từ ngày hái đến lúc nhận quả",
+      "reader": "Nông hộ và người nhận hàng tại trạm",
+      "question": "Làm sao biết một phiếu giao quả mô tả đúng chuyến vừa cân?",
+      "ref": [
+        "02A"
+      ],
+      "next": "02.2",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "55",
+          "cluster": "so-che-natural-honey-washed",
+          "path": "/bai-viet/thu-hoach-ca-phe-do-chin-va-brix/",
+          "review": "Chờ rà soát thực địa về thu hoạch và đo Brix",
+          "status": "Đã có bản thảo",
+          "title": "Thu hoạch cà phê, nhìn màu quả và đọc độ Brix thế nào?",
+          "angle": "Giữ bài hướng dẫn đếm quả và đọc Brix. Bổ sung ảnh đối chiếu các mức chín nếu có mẫu rõ nguồn.",
+          "primary": "D03.01",
+          "subjects": {
+            "D03.01": [
+              "Chín sinh lý",
+              "Màu sắc",
+              "Đường trong quả",
+              "Brix và giới hạn",
+              "Quả xanh",
+              "Quả quá chín",
+              "Quả khô cây"
+            ],
+            "D03.02": [
+              "Hái chọn",
+              "Tuốt quả",
+              "Tỷ lệ chín"
+            ],
+            "D03.05": [
+              "Brix",
+              "Chỉ số quả chín"
+            ]
+          },
+          "pilot": [
+            "K-0001",
+            "K-0002",
+            "K-0003"
+          ]
+        },
+        {
+          "pos": 2,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Hái một lượt hay nhiều đợt khi quả chín không đều?",
+          "angle": "Dùng nhật ký một vườn để so công hái, lượng quả đạt yêu cầu và hàng phải phân loại lại. Phần nhận biết quả chín đã có bài riêng.",
+          "primary": "D03.02",
+          "subjects": {
+            "D03.02": [
+              "Thu hoạch cơ giới",
+              "Lịch mùa vụ",
+              "Tổ chức nhân công"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Hai chuyến quả nhập chung một bể, giữ dấu từng chuyến thế nào?",
+          "angle": "Dựng một phiếu tiếp nhận có hai lần cân và một lần gộp. Thử lần ngược về giờ hái, cách vận chuyển và mã từng chuyến.",
+          "primary": "D03.04",
+          "subjects": {
+            "D03.04": [
+              "Thời gian từ hái đến xử lý",
+              "Nhiệt khối",
+              "Bao chứa",
+              "Chống nhiễm bẩn",
+              "Cân và ghi lô"
+            ],
+            "D04.10": [
+              "Truy xuất lô"
+            ]
+          },
+          "pilot": [
+            "K-0005",
+            "K-0006"
+          ]
+        },
+        {
+          "pos": 4,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Một rổ quả có đại diện cho cả xe cà phê?",
+          "angle": "Đặt sơ đồ vị trí lấy mẫu cạnh hai phiếu nhận hàng. Chỉ ra câu hỏi nào cần lấy thêm mẫu trước khi chia lô.",
+          "primary": "D03.05",
+          "subjects": {
+            "D03.05": [
+              "Lấy mẫu đại diện",
+              "Nhiệt",
+              "Tỷ lệ lỗi",
+              "Độ ẩm quả",
+              "Đánh giá khả năng chế biến"
+            ]
+          },
+          "pilot": [
+            "K-0007"
+          ]
+        },
+        {
+          "pos": 5,
+          "role": "Giải thích",
+          "status": "Đề xuất",
+          "title": "Quả nổi trong bể tuyển cho biết điều gì?",
+          "angle": "Theo hai nhóm nổi và chìm qua kiểm tra từng quả. Đặt kết quả cạnh phân loại bằng tay hoặc máy, tách tạp chất khỏi lỗi quả.",
+          "primary": "D03.03",
+          "subjects": {
+            "D03.03": [
+              "Tỷ trọng và tuyển nổi",
+              "Tách rác",
+              "Phân loại tay/máy",
+              "Độ đồng đều",
+              "Khuyết tật quả"
+            ]
+          },
+          "pilot": [
+            "K-0004"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02.2",
+      "stage": "02",
+      "title": "Đọc tên phương pháp sơ chế trên bao cà phê",
+      "reader": "Người mua hạt và chủ xưởng",
+      "question": "Từ tên ghi trên bao, có thể biết phần nào của quả được giữ lại khi phơi?",
+      "ref": [
+        "02A"
+      ],
+      "next": "02.3",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "9",
+          "cluster": "so-che-natural-honey-washed",
+          "path": "/bai-viet/giai-phau-qua-ca-phe-va-co-che-so-che/",
+          "review": "Chờ rà soát thực địa về sơ chế",
+          "status": "Đã có bản thảo",
+          "title": "Các phương pháp sơ chế cà phê qua mặt cắt một quả chín",
+          "angle": "Dùng mặt cắt quả làm điểm xuất phát. Dẫn riêng đến từng phương pháp và bài về điều kiện khí.",
+          "primary": "D04.01",
+          "subjects": {
+            "D04.01": [
+              "Phân biệt phương pháp với kỹ thuật điều chỉnh"
+            ]
+          },
+          "pilot": [
+            "K-0008"
+          ]
+        },
+        {
+          "pos": 2,
+          "role": "Giải thích",
+          "planId": "22",
+          "cluster": "so-che-natural-honey-washed",
+          "path": "/bai-viet/so-che-natural-ca-phe-kho-nguyen-qua/",
+          "review": "Chờ rà soát thực địa về quy trình phơi nguyên quả Natural và giàn phơi",
+          "status": "Đã có bản thảo",
+          "title": "Cà phê Natural là gì? Quy trình sơ chế khô nguyên quả và kiểm soát rủi ro",
+          "angle": "Giữ phần vỏ đã khô nhưng nhân còn ẩm ngay trong bài Natural. Chỉ sang bài độ ẩm khi cần đọc số đo.",
+          "primary": "D04.01",
+          "subjects": {
+            "D04.01": [
+              "Natural"
+            ],
+            "D05.01": [
+              "Gradient ẩm",
+              "Case hardening"
+            ]
+          },
+          "pilot": [
+            "K-0009",
+            "K-0038"
+          ]
+        },
+        {
+          "pos": 3,
+          "role": "So sánh",
+          "planId": "21",
+          "cluster": "so-che-natural-honey-washed",
+          "path": "/bai-viet/ca-phe-honey-la-gi-quy-trinh-so-che/",
+          "review": "Chờ rà soát thực địa về sơ chế Honey và phơi giàn",
+          "status": "Đã có bản thảo",
+          "title": "Cà phê Honey là gì? Quy trình sơ chế và cách đọc màu Honey",
+          "angle": "So màu Honey và cách gọi Pulped Natural qua mô tả lớp nhầy của từng xưởng.",
+          "primary": "D04.01",
+          "subjects": {
+            "D04.01": [
+              "Honey/pulped natural"
+            ],
+            "D03.06": [
+              "Chất nhầy"
+            ]
+          },
+          "pilot": [
+            "K-0011"
+          ]
+        },
+        {
+          "pos": 4,
+          "role": "Giải thích",
+          "planId": "23",
+          "cluster": "so-che-natural-honey-washed",
+          "path": "/bai-viet/so-che-washed-che-bien-uot-ca-phe/",
+          "review": "Chờ rà soát thực địa về vận hành tách nhầy cơ học và xử lý nước thải trạm chế biến ướt",
+          "status": "Đã có bản thảo",
+          "title": "Chế biến ướt cà phê (Washed) là gì? Quy trình tách nhầy và kiểm soát nước",
+          "angle": "Giữ sơ đồ Washed. Kiểm tra nguồn về Fermaestro trước khi bổ sung vào mục tách nhầy.",
+          "primary": "D04.01",
+          "subjects": {
+            "D04.01": [
+              "Washed"
+            ],
+            "D03.06": [
+              "Rửa và ráo",
+              "Thiết bị xát vỏ",
+              "Quản lý nước dùng"
+            ],
+            "D04.10": [
+              "Nước thải"
+            ]
+          },
+          "pilot": [
+            "K-0010",
+            "K-0025"
+          ]
+        },
+        {
+          "pos": 5,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Wet-hulled và semi-washed khác nhau ở bước nào?",
+          "angle": "Đặt hai mô tả có xuất xứ cạnh nhau, đánh dấu lúc xát vỏ thóc và trạng thái hạt. Chỉ tách bài khi tìm được hai hồ sơ có thể kiểm lại.",
+          "primary": "D04.01",
+          "subjects": {
+            "D04.01": [
+              "Wet-hulled",
+              "Semi-washed"
+            ]
+          }
+        },
+        {
+          "pos": 6,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Đã có quả chín, còn thiếu gì để chọn cách sơ chế?",
+          "angle": "Đặt một lô trước ba phương án. So diện tích phơi, nước, công, cách quản lý vỏ và bã. Dẫn lại các bài quy trình thay vì kể lại từng bước.",
+          "primary": "D03.06",
+          "subjects": {
+            "D03.06": [
+              "Chọn phương pháp"
+            ],
+            "D04.10": [
+              "Bã/vỏ"
+            ]
+          },
+          "pilot": [
+            "K-0012"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02.3",
+      "stage": "02",
+      "title": "Đọc nhật ký lên men và thông tin trên nhãn",
+      "reader": "Người mua lô và quản lý xưởng",
+      "question": "Thông tin nào do xưởng đo, thông tin nào chỉ là tên gọi?",
+      "ref": [
+        "02B"
+      ],
+      "next": "02.4",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "24",
+          "cluster": "khoa-hoc-len-men-vi-sinh",
+          "path": "/bai-viet/len-men-ca-phe-ph-brix-nhiet-do/",
+          "review": "Chờ rà soát thực địa về lên men và ghi chép pH, nhiệt độ",
+          "status": "Đã có bản thảo",
+          "title": "Lên men cà phê: đọc pH, độ Brix và nhiệt độ khối ủ thế nào?",
+          "angle": "Giữ ví dụ nhật ký. Rà lại cách diễn đạt về pH và độ axit, thêm vị trí đo và căn cứ ghi thời điểm kết thúc.",
+          "primary": "D04.04",
+          "subjects": {
+            "D04.04": [
+              "Nhiệt",
+              "Thời gian",
+              "pH",
+              "Độ Brix"
+            ],
+            "D04.06": [
+              "Cảm biến nhiệt",
+              "Phương pháp đo pH",
+              "Lấy mẫu dịch",
+              "Khúc xạ kế",
+              "Nhật ký",
+              "Chỉ báo dừng"
+            ]
+          },
+          "pilot": [
+            "K-0020",
+            "K-0021",
+            "K-0022",
+            "K-0023",
+            "K-0024"
+          ]
+        },
+        {
+          "pos": 2,
+          "role": "So sánh",
+          "planId": "25",
+          "cluster": "khoa-hoc-len-men-vi-sinh",
+          "path": "/bai-viet/len-men-yem-khi-siaf-va-carbonic-maceration/",
+          "review": "Chờ rà soát vi sinh và thực nghiệm lên men thùng kín trên Robusta",
+          "status": "Đã có bản thảo",
+          "title": "Lên men yếm khí cà phê là gì? Phân biệt Anaerobic, SIAF và Carbonic Maceration",
+          "angle": "Tra tên mô tả môi trường khí. Giữ ví dụ Natural đi cùng Anaerobic để tách hai lớp thông tin trên nhãn.",
+          "primary": "D04.05",
+          "subjects": {
+            "D04.04": [
+              "Oxy",
+              "CO2"
+            ],
+            "D04.05": [
+              "Lên men ít oxy",
+              "Self-induced anaerobiosis",
+              "Carbonic maceration"
+            ]
+          },
+          "pilot": [
+            "K-0019",
+            "K-0029"
+          ]
+        },
+        {
+          "pos": 3,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Hai lô ghi cùng thời gian lên men, có so được với nhau?",
+          "angle": "Dùng hai phiếu minh họa. Đánh dấu trạng thái nguyên liệu, lượng nước và khoảng thời gian mà từng xưởng ghi.",
+          "primary": "D04.04",
+          "subjects": {
+            "D04.04": [
+              "Hoạt độ nước",
+              "Tỷ lệ nước-quả"
+            ],
+            "D04.05": [
+              "Lên men ngâm",
+              "Lên men khô"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Giải thích",
+          "status": "Đề xuất",
+          "title": "Đọc mô tả sơ chế nhiều giai đoạn trên một túi cà phê",
+          "angle": "Tách các lần chuyển vật liệu và xử lý nhiệt được ghi trong hồ sơ. Nêu phần còn thiếu khi xưởng chỉ cung cấp tên thương mại.",
+          "primary": "D04.05",
+          "subjects": {
+            "D04.05": [
+              "Lên men nhiều giai đoạn",
+              "Thermal shock"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Co-fermentation và infusion trên nhãn cà phê có nghĩa gì?",
+          "angle": "Đối chiếu cách hai nhà sản xuất khai báo thành phần bổ sung và thời điểm sử dụng. Giữ rõ phần nào là lời công bố của họ.",
+          "primary": "D04.10",
+          "subjects": {
+            "D04.10": [
+              "Co-fermentation và infusion",
+              "Mô tả quy trình chính xác"
+            ]
+          }
+        },
+        {
+          "pos": 6,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Mùi lạ trong một lô cà phê, cần hỏi xưởng những gì?",
+          "angle": "Lập danh sách dữ kiện cần xin về lô liên quan, thiết bị, vệ sinh và việc cách ly. Chỉ mô tả dấu hiệu và đầu mối xác minh, chờ chuyên môn an toàn thực phẩm.",
+          "primary": "D04.08",
+          "subjects": {
+            "D04.08": [
+              "Mùi giấm",
+              "Thối/mốc",
+              "Dung môi",
+              "Overfermentation",
+              "Bết dính",
+              "Oxy lọt",
+              "Nhiệt tích tụ",
+              "Cách ly lô"
+            ],
+            "D04.06": [
+              "Vệ sinh tank",
+              "Cảnh báo an toàn"
+            ],
+            "D03.06": [
+              "Vệ sinh"
+            ],
+            "D04.10": [
+              "Quản lý vệ sinh"
+            ]
+          },
+          "pilot": [
+            "K-0026",
+            "K-0032"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02.4",
+      "stage": "02",
+      "title": "Đọc nghiên cứu về hương vị sau sơ chế",
+      "reader": "Người sơ chế và người thử nếm",
+      "question": "Từ một kết quả nghiên cứu, có thể nói gì về hương của cà phê trong cốc?",
+      "ref": [
+        "02B"
+      ],
+      "next": "03.3",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Hương trái cây được ghi nhận ở quả, ở hạt hay trong cốc?",
+          "angle": "Đặt ba loại mẫu cạnh nhau để đọc phạm vi kết luận. Dẫn về bài cấu tạo quả và đi tiếp sang hóa học nhân xanh.",
+          "primary": "D04.03",
+          "subjects": {
+            "D04.03": [
+              "Hô hấp/nảy mầm",
+              "Ảnh hưởng đến nhân"
+            ]
+          },
+          "pilot": [
+            "K-0017"
+          ]
+        },
+        {
+          "pos": 2,
+          "role": "Giải thích",
+          "status": "Đề xuất",
+          "title": "Những tên vi sinh vật trong báo cáo sơ chế cho biết điều gì?",
+          "angle": "Lập bảng thuật ngữ để đọc kết quả đã công bố. Tách bằng chứng về sự hiện diện khỏi bằng chứng về vai trò của từng nhóm.",
+          "primary": "D04.02",
+          "subjects": {
+            "D04.02": [
+              "Hệ vi sinh tự nhiên",
+              "Nấm men",
+              "Vi khuẩn lactic",
+              "Vi khuẩn acetic",
+              "Nấm sợi",
+              "Tương tác và diễn thế",
+              "Sự định cư"
+            ]
+          },
+          "pilot": [
+            "K-0013",
+            "K-0014",
+            "K-0015"
+          ]
+        },
+        {
+          "pos": 3,
+          "role": "Giải thích",
+          "status": "Đề xuất",
+          "title": "Từ đường và pectin trong quả đến mùi trong cốc còn thiếu bằng chứng gì?",
+          "angle": "Đặt kết quả phân tích thành phần cạnh mô tả cảm quan của cùng mẫu. Tách tên hợp chất khỏi từ mô tả mùi.",
+          "primary": "D04.03",
+          "subjects": {
+            "D04.03": [
+              "Đường và pectin",
+              "Chuyển hóa carbohydrate",
+              "Cồn",
+              "Axit hữu cơ",
+              "Ester",
+              "Chuyển hóa acid amin"
+            ]
+          },
+          "pilot": [
+            "K-0016",
+            "K-0018"
+          ]
+        },
+        {
+          "pos": 4,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Nếm năm cốc từ một mẻ có được tính là năm lần thử?",
+          "angle": "Phân biệt số cốc, số mẫu và số mẻ trong báo cáo đã công bố. Kiểm tra cách tác giả mô tả nhóm so sánh và giới hạn suy rộng.",
+          "primary": "D04.09",
+          "subjects": {
+            "D04.09": [
+              "Biến độc lập",
+              "Lô đối chứng",
+              "Ngẫu nhiên",
+              "Lặp độc lập",
+              "Ghi dữ liệu",
+              "Chỉ số kết quả",
+              "Blind cup",
+              "Chi phí/rủi ro"
+            ]
+          },
+          "pilot": [
+            "K-0030",
+            "K-0031"
+          ]
+        },
+        {
+          "pos": 5,
+          "role": "Đọc dữ liệu",
+          "planId": "26",
+          "cluster": "khoa-hoc-len-men-vi-sinh",
+          "condition": "Chỉ viết tổng quan bằng chứng khi kiểm được nghiên cứu gốc, loài cà phê, đối chứng và giới hạn suy rộng. Không trình bày dự tính của xưởng như kết quả có thật.",
+          "status": "Chờ W4",
+          "title": "Các nghiên cứu về men bổ sung trên Robusta cho phép kết luận gì về chất lượng cốc?",
+          "angle": "Chỉ tổng quan chứng cứ đã công bố. Chờ nghiên cứu gốc và người rà soát, giữ riêng nhật ký nội bộ.",
+          "primary": "D04.07",
+          "subjects": {
+            "D04.07": [
+              "Saccharomyces",
+              "Pichia",
+              "Hanseniaspora",
+              "LAB",
+              "Starter thương mại",
+              "Nguồn địa phương",
+              "Đối chứng không men",
+              "Sai số cấy"
+            ],
+            "D04.02": [
+              "Men starter"
+            ],
+            "D04.05": [
+              "Inoculation"
+            ]
+          },
+          "pilot": [
+            "K-0027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02.5",
+      "stage": "02",
+      "title": "Theo dõi một lô cà phê từ giàn phơi đến kho",
+      "reader": "Nông hộ và người phụ trách sân phơi",
+      "question": "Số cân và số đo độ ẩm có đang mô tả cùng một mẫu qua các ngày?",
+      "ref": [
+        "02C"
+      ],
+      "next": "03.4",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "27",
+          "cluster": "phoi-say-bao-quan-ota",
+          "path": "/bai-viet/do-am-ca-phe-nhan/",
+          "review": "Chờ rà soát kỹ thuật phơi sấy, bảo quản và an toàn thực phẩm",
+          "status": "Đã có bản thảo",
+          "title": "Độ ẩm cà phê nhân: cách đo, hoạt độ nước và phòng ngừa OTA",
+          "angle": "Giữ phần đọc độ ẩm và hoạt độ nước. Rà chú thích loại mẫu, cơ sở tính, chế độ máy và điều kiện lấy mẫu.",
+          "primary": "D05.04",
+          "subjects": {
+            "D05.04": [
+              "Đo độ ẩm nguyên quả",
+              "Đo parchment",
+              "Đo nhân xanh",
+              "Hiệu chuẩn",
+              "Đo aw",
+              "Lấy mẫu lô",
+              "Ổn định ẩm"
+            ],
+            "D05.01": [
+              "Độ ẩm wet basis/dry basis",
+              "Hoạt độ nước"
+            ]
+          },
+          "pilot": [
+            "K-0033"
+          ]
+        },
+        {
+          "pos": 2,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Cà phê khô nhanh hay chậm? Đọc lại sổ cân từng ngày phơi",
+          "angle": "Cho người đọc thử nối các lần cân của một khay có mã riêng. Đánh dấu lần thay khay, mất mẫu và khoảng trống do bỏ cân.",
+          "primary": "D05.01",
+          "subjects": {
+            "D05.01": [
+              "Đường cong làm khô"
+            ],
+            "D05.02": [
+              "Cân mẫu theo thời gian"
+            ]
+          },
+          "pilot": [
+            "K-0034"
+          ]
+        },
+        {
+          "pos": 3,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Cùng một lô, vì sao hai giàn phơi có số cân khác nhau?",
+          "angle": "Đặt sơ đồ sân và giàn cạnh nhật ký phủ bóng, đảo, độ dày và gió. Nêu dữ liệu còn thiếu trước khi quy nguyên nhân.",
+          "primary": "D05.02",
+          "subjects": {
+            "D05.02": [
+              "Sân phơi",
+              "Giàn nâng",
+              "Độ dày",
+              "Đảo",
+              "Che nắng",
+              "Gió"
+            ]
+          },
+          "pilot": [
+            "K-0035"
+          ]
+        },
+        {
+          "pos": 4,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Sau đêm có sương, khay cà phê nặng hơn vì đâu?",
+          "angle": "Thử kiểm lại bì, thời điểm cân và nhật ký thời tiết trước khi kết luận quả hút ẩm trở lại.",
+          "primary": "D05.01",
+          "subjects": {
+            "D05.01": [
+              "Hút ẩm lại"
+            ],
+            "D05.02": [
+              "Mưa và sương"
+            ]
+          },
+          "pilot": [
+            "K-0036"
+          ]
+        },
+        {
+          "pos": 5,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Từ giàn phơi sang máy sấy, nên so nhiệt độ ở đâu?",
+          "angle": "Đối chiếu vị trí cảm biến, nhiệt của vật liệu và luồng khí trên các dạng thiết bị. Để thông số vận hành cho tài liệu của từng máy.",
+          "primary": "D05.03",
+          "subjects": {
+            "D05.03": [
+              "Máy sấy trống",
+              "Tầng tĩnh",
+              "Solar tunnel",
+              "Nhiệt khối",
+              "Lưu lượng",
+              "Điều chỉnh các giai đoạn"
+            ],
+            "D05.01": [
+              "Truyền nhiệt-khối"
+            ]
+          },
+          "pilot": [
+            "K-0037"
+          ]
+        },
+        {
+          "pos": 6,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Một mẻ sấy tốn bao nhiêu năng lượng cho mỗi ký nước tách ra?",
+          "angle": "Dùng nhật ký khối lượng và đồng hồ năng lượng của cùng một mẻ. Tách chi phí sấy khỏi bài giá vốn toàn lô.",
+          "primary": "D05.03",
+          "subjects": {
+            "D05.03": [
+              "Chi phí năng lượng"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "03.1",
+      "stage": "03",
+      "title": "Chọn túi hạt từ thông tin trên nhãn",
+      "reader": "Người mua cà phê pha tại nhà",
+      "question": "Từ chữ in trên túi, mình chọn hạt cho kiểu pha và khẩu vị của mình thế nào?",
+      "ref": [
+        "03A",
+        "03C"
+      ],
+      "next": "03.2",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "16",
+          "cluster": "ca-phe-moc-nguyen-chat",
+          "path": "/bai-viet/doc-nhan-tui-ca-phe-hat/",
+          "review": "Chờ rà soát biên tập với ảnh đối chiếu nhãn túi thực tế trên thị trường",
+          "status": "Đã có bản thảo",
+          "title": "Cách đọc nhãn túi cà phê hạt nguyên chất để chọn đúng túi hợp kiểu pha",
+          "angle": "Giữ bảng đọc nhãn theo kiểu pha. Dẫn sang bài riêng khi người mua cần kiểm tra thành phần hoặc so hai loài.",
+          "primary": "D10.07",
+          "subjects": {
+            "D10.07": [
+              "Thị hiếu",
+              "Đồ uống",
+              "Nhãn và minh bạch"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Giải thích",
+          "planId": "1",
+          "cluster": "ca-phe-moc-nguyen-chat",
+          "path": "/bai-viet/ca-phe-moc-va-cach-phan-biet/",
+          "review": "Chờ rà soát kỹ thuật rang",
+          "status": "Đã có bản thảo",
+          "title": "Cà phê mộc là gì? Hạt bóng dầu có phải đã tẩm bơ?",
+          "angle": "Đọc thành phần và kiểm tra giới hạn của dấu hiệu bóng dầu. Giữ các ví dụ nhãn ở bài này.",
+          "primary": "D10.07",
+          "subjects": {
+            "D10.07": [
+              "Thành phần"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "So sánh",
+          "planId": "14",
+          "cluster": "hat-nhan-xanh-decaf",
+          "path": "/bai-viet/so-sanh-arabica-va-robusta/",
+          "review": "Chờ rà soát nông học và cảm quan hai loài",
+          "status": "Đã có bản thảo",
+          "title": "So sánh Arabica và Robusta: Khác ở loài, hay khác ở cách rang?",
+          "angle": "Đọc khác biệt ở cấp loài. Dẫn sang tuyến nhân xanh khi câu hỏi chuyển sang thành phần của một mẫu cụ thể.",
+          "primary": "D01.01",
+          "subjects": {
+            "D01.01": [
+              "Arabica và Canephora"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Giải thích",
+          "planId": "20",
+          "cluster": "hat-nhan-xanh-decaf",
+          "path": "/bai-viet/decaf-la-gi-quy-trinh-khu-caffeine/",
+          "review": "Chờ rà soát kỹ thuật nhân xanh và khử caffeine",
+          "status": "Đã có bản thảo",
+          "title": "Decaf là gì? Bốn cách khử caffeine và giới hạn cần biết",
+          "angle": "Giải thích cách đọc tên phương pháp khử caffeine và giới hạn của nhãn Decaf. Dẫn tiếp sang bài về lượng caffeine theo khẩu phần khi được duyệt.",
+          "primary": "D05.09",
+          "subjects": {
+            "D05.09": [
+              "Dung môi công nghiệp",
+              "Nước",
+              "CO2",
+              "Quy trình và nhãn",
+              "Tác động tới vật lý",
+              "Quản lý rủi ro"
+            ],
+            "D10.07": [
+              "Caffeine"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Giải thích",
+          "planId": "43",
+          "cluster": "hat-nhan-xanh-decaf",
+          "condition": "Tách Culi và cà phê chồn. Một bài trả lời về hình thái hạt, bài kia cần nguồn về quy trình và truy xuất. Ưu tiên Culi trong nhóm kiến thức hạt.",
+          "status": "Chờ W4",
+          "title": "Vì sao hạt cà phê Culi có hình tròn?",
+          "angle": "Cần ảnh mặt cắt quả và hạt đối chiếu. Tách câu hỏi về hình dạng khỏi nhận xét về vị và tên thương mại.",
+          "primary": "D01.02",
+          "subjects": {
+            "D01.02": [
+              "Hạt peaberry"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "03.2",
+      "stage": "03",
+      "title": "Kiểm tra lời giới thiệu về chất lượng lô",
+      "reader": "Người mua hạt và chủ quán",
+      "question": "Cần xem tài liệu nào khi một túi hạt được giới thiệu là cà phê đặc sản?",
+      "ref": [
+        "03B"
+      ],
+      "next": "03.5",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "2",
+          "cluster": "fine-robusta-specialty",
+          "path": "/bai-viet/fine-robusta-la-gi/",
+          "review": "Chờ rà soát chuyên môn về đánh giá Robusta",
+          "status": "Đã có bản thảo",
+          "title": "Fine Robusta là gì? Đọc một hồ sơ lô trước khi nhìn điểm",
+          "angle": "Từ một điểm số trên túi Robusta, truy về phiếu, người chấm và đúng mẫu của lô. Phần nhân xanh dẫn sang tuyến kiểm phẩm.",
+          "primary": "D09.04",
+          "subjects": {
+            "D09.04": [
+              "Fine Robusta protocols"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "So sánh",
+          "planId": "3",
+          "cluster": "fine-robusta-specialty",
+          "path": "/bai-viet/specialty-coffee-la-gi-chuan-sca/",
+          "review": "Chờ rà soát chuyên môn tiêu chuẩn SCA và CVA",
+          "status": "Đã có bản thảo",
+          "title": "Specialty Coffee là gì? Đọc chuẩn SCA, CVA và chữ trên bao bì",
+          "angle": "Làm rõ phạm vi chữ Specialty và các loại thông tin trên phiếu. Dẫn sang bài đọc biểu mẫu chi tiết ở chặng 06.",
+          "primary": "D09.04",
+          "subjects": {
+            "D09.04": [
+              "CVA extrinsic"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Hồ sơ",
+          "status": "Đề xuất",
+          "title": "Một lô đạt giải Cup of Excellence được nhận diện bằng những thông tin nào?",
+          "angle": "Đọc hồ sơ một lô có kết quả công khai. So năm, tên nhà sản xuất và mã lô với lời giới thiệu của người bán.",
+          "primary": "D09.04",
+          "subjects": {
+            "D09.04": [
+              "COE"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "03.3",
+      "stage": "03",
+      "title": "Bên trong hạt cà phê trước khi rang",
+      "reader": "Người rang và người mua nhân",
+      "question": "Trước khi rang, hạt chứa những gì và điều đó giải thích được bao nhiêu về cốc cà phê?",
+      "ref": [
+        "03C"
+      ],
+      "next": "04.1",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Bên trong một hạt cà phê nhân xanh có gì?",
+          "angle": "Dùng một lát cắt để định vị tế bào và các nhóm chất. Kết ở hạt chưa rang, dành phản ứng do nhiệt cho chặng 04.",
+          "primary": "D05.10",
+          "subjects": {
+            "D05.10": [
+              "Carbohydrate",
+              "Protein và acid amin",
+              "Lipid",
+              "Cấu trúc tế bào"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Giải thích",
+          "status": "Đề xuất",
+          "title": "Caffeine và axit chlorogenic trên phiếu phân tích nhân xanh",
+          "angle": "Đọc tên chất, đơn vị và cơ sở tính trên hai phiếu mẫu. Dẫn riêng sang bài về lượng caffeine trong cốc.",
+          "primary": "D05.10",
+          "subjects": {
+            "D05.10": [
+              "Alkaloid và caffeine",
+              "Chlorogenic acids"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Hai lô cùng giống, khác sơ chế, so thành phần thế nào?",
+          "angle": "Đặt thông tin về vùng, vụ và nền mẫu cạnh nhau để chỉ ra phần khác biệt chưa thể quy cho sơ chế.",
+          "primary": "D05.10",
+          "subjects": {
+            "D05.10": [
+              "Thay đổi thành phần theo loài và sơ chế"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Một bảng phân tích đường trong nhân có dự đoán được vị ngọt của cốc?",
+          "angle": "Đối chiếu phương pháp phân tích trên hạt với kết quả nếm đúng mã mẫu. Chỉ rõ hai phép đo trả lời hai câu hỏi nào.",
+          "primary": "D05.10",
+          "subjects": {
+            "D05.10": [
+              "Phương pháp phân tích thành phần"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "03.4",
+      "stage": "03",
+      "title": "Theo dấu một lô nhân qua xưởng và kho",
+      "reader": "Xưởng xay xát và người quản lý kho",
+      "question": "Sau khi xát và phân loại, khối lượng và mã lô thay đổi ra sao?",
+      "ref": [
+        "03C"
+      ],
+      "next": "03.5",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Từ cà phê khô đến bao nhân xanh, hạt đi qua những máy nào?",
+          "angle": "Theo một sơ đồ xưởng khô để phân biệt xát vỏ, tách đá, sàng, tuyển theo tỷ trọng và màu. Dẫn sang phiếu lỗi khi đánh giá thành phẩm.",
+          "primary": "D05.05",
+          "subjects": {
+            "D05.05": [
+              "Xay vỏ",
+              "Sàng kích thước",
+              "Tỷ trọng",
+              "Tách màu",
+              "Destoner"
+            ]
+          },
+          "pilot": [
+            "K-0039"
+          ]
+        },
+        {
+          "pos": 2,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Một lô tách thành ba cỡ sàng, khối lượng còn lại nằm ở đâu?",
+          "angle": "Đối chiếu phiếu cân đầu vào với các dòng nhân, vỏ và phần loại. Bài giá vốn dùng kết quả ấy cho bước tính chi phí.",
+          "primary": "D05.05",
+          "subjects": {
+            "D05.05": [
+              "Tỷ lệ thu hồi",
+              "Lô và xuất kho"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Theo dõi tuổi nhân xanh từ ngày nhập kho đến lúc xuất hàng",
+          "angle": "Dùng sơ đồ vị trí bao và nhật ký kho. Theo dấu lần sang bao, di chuyển và điều kiện lưu giữa hai lần kiểm.",
+          "primary": "D05.07",
+          "subjects": {
+            "D05.07": [
+              "Bao đay",
+              "Bao kín",
+              "Kho nhiệt ẩm",
+              "Pallet",
+              "Contamination",
+              "Vận chuyển",
+              "Tuổi xanh"
+            ]
+          },
+          "pilot": [
+            "K-0040"
+          ]
+        },
+        {
+          "pos": 4,
+          "role": "Hồ sơ",
+          "status": "Đề xuất",
+          "title": "Phiếu kiểm nghiệm này áp dụng cho lô nhân nào?",
+          "angle": "Gắn chỉ tiêu kiểm nghiệm với mã mẫu, phạm vi thử và nơi lưu hồ sơ. Phần an toàn cần chuyên gia rà soát. Bài độ ẩm đã có phần phòng ngừa rủi ro trong kho.",
+          "primary": "D05.08",
+          "subjects": {
+            "D05.08": [
+              "Vi sinh và nấm mốc",
+              "OTA",
+              "Tồn dư",
+              "Vật lạ",
+              "Kiểm nghiệm",
+              "Cách ly",
+              "Truy xuất",
+              "Cảnh báo giới hạn"
+            ]
+          },
+          "pilot": [
+            "K-0041"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03.5",
+      "stage": "03",
+      "title": "Kiểm phẩm nhân xanh trước khi nhận hàng",
+      "reader": "Người mua nhân và nhà rang",
+      "question": "Mẫu chào, phiếu phân tích và bao hàng nhận về có cùng mô tả một lô?",
+      "ref": [
+        "03C",
+        "03B"
+      ],
+      "next": "04.3",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "49",
+          "cluster": "hat-nhan-xanh-decaf",
+          "path": "/bai-viet/phan-loai-loi-nhan-xanh-tcvn-va-cqi/",
+          "review": "Chờ rà soát phân loại nhân xanh",
+          "status": "Đã có bản thảo",
+          "title": "Cà phê nhân xanh và cách đọc phiếu lỗi của một lô Robusta",
+          "angle": "Giữ ví dụ phiếu lỗi Robusta và phần đọc số đếm, lỗi quy đổi. Bổ sung đường dẫn sang hồ sơ mẫu và phiếu phân tích khi có bài.",
+          "primary": "D05.06",
+          "subjects": {
+            "D05.06": [
+              "Phân cấp"
+            ],
+            "D05.11": [
+              "Đếm lỗi theo từng chuẩn",
+              "So sánh tiêu chuẩn phù hợp"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Mẫu chào hàng, mẫu giao và mẫu lưu khác nhau ở đâu?",
+          "angle": "Dùng ba nhãn mẫu của cùng một thương vụ để truy về bao nguồn, ngày lấy, người giữ và phần hàng mà mỗi mẫu đại diện.",
+          "primary": "D05.11",
+          "subjects": {
+            "D05.11": [
+              "Lấy mẫu thương mại đại diện"
+            ],
+            "D05.07": [
+              "Bảo quản mẫu"
+            ]
+          },
+          "brief": {
+            "order": 1,
+            "question": "Từ một túi mẫu nhỏ, người mua biết được điều gì về cả lô?",
+            "need": "Ba nhãn mẫu cùng một thương vụ, kèm phiếu bàn giao đã ẩn thông tin hoặc ví dụ ghi rõ là giả định.",
+            "outline": "Đặt ba nhãn cạnh nhau → lần về ngày lấy và bao nguồn → thử một trường hợp thiếu mã liên kết.",
+            "result": "Người đọc chỉ ra mẫu nào dùng ở mỗi lần đối chiếu và lúc nào chưa thể kết luận về cả lô.",
+            "limit": "Bài đọc phiếu lỗi đã có phần nhận diện mẫu. Bài này cần thể hiện được quan hệ giữa ba lần lấy mẫu."
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Hồ sơ",
+          "status": "Đề xuất",
+          "title": "Cách đọc phiếu phân tích (COA) của một lô cà phê nhân xanh",
+          "angle": "Ghép phiếu với nhãn mẫu và quy cách mua. Đánh dấu trường khớp, trường còn thiếu và câu hỏi cần gửi lại.",
+          "primary": "D05.11",
+          "subjects": {
+            "D05.11": [
+              "Hồ sơ lô và COA"
+            ]
+          },
+          "brief": {
+            "order": 2,
+            "question": "Phiếu đi cùng hàng có đúng là phiếu của mẫu vừa xem?",
+            "need": "Một phiếu phân tích được phép trích, quy cách mua và nhãn mẫu tương ứng. Nếu dùng ví dụ giả định, ghi rõ trên từng phiếu.",
+            "outline": "Xác minh mã mẫu → đọc chỉ tiêu, đơn vị và phương pháp → đánh dấu dòng cần hỏi lại.",
+            "result": "Người đọc nối được từng kết quả với mẫu và yêu cầu mua, kể cả trường hợp thiếu thông tin.",
+            "limit": "Giữ cách đếm và quy đổi lỗi ở bài mở tuyến. Chỉ dùng số liệu minh họa có nguồn gốc rõ."
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Cà phê nhận về khác mẫu chào, nên kiểm lại từ đâu?",
+          "angle": "Dùng hai biên bản để tách sai khác về mã, cách lấy mẫu và độ lặp của phép đo. Kết bằng danh sách dữ kiện còn thiếu trước khi hai bên đối chiếu.",
+          "primary": "D05.11",
+          "subjects": {
+            "D05.11": [
+              "Sai số và độ lặp lại",
+              "Điều kiện nhận hàng và kiểm phẩm"
+            ]
+          },
+          "brief": {
+            "order": 3,
+            "question": "Khi hai bên đưa ra kết quả khác nhau, cần xác minh gì trước tiên?",
+            "need": "Hai biên bản cho cùng một tình huống, mã lô, phương pháp đo, số đo lặp và lịch sử giữ mẫu.",
+            "outline": "Đối chiếu mã và thời điểm → kiểm điều kiện so sánh → viết yêu cầu xác minh cho bên giao.",
+            "result": "Người đọc phân biệt được sai mã, thiếu dữ liệu lấy mẫu và sai khác còn cần kiểm tra.",
+            "limit": "Kết thúc bằng dữ kiện cần bổ sung. Quyết định tranh chấp hay quyền từ chối hàng nằm ngoài phạm vi bài."
+          }
+        },
+        {
+          "pos": 5,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Hai lô cùng cỡ sàng có thể khác nhau ở những chỉ tiêu nào?",
+          "angle": "Đặt kích thước, khối lượng, mật độ và màu cạnh nhau. Chỉ so kết quả khi biết cách đo của cả hai mẫu.",
+          "primary": "D05.11",
+          "subjects": {
+            "D05.11": [
+              "Cỡ sàng và mật độ",
+              "Khối lượng và màu nhân"
+            ]
+          }
+        },
+        {
+          "pos": 6,
+          "role": "Hồ sơ",
+          "status": "Đề xuất",
+          "title": "Nhận diện lỗi nhân xanh qua ảnh của cùng một bộ mẫu",
+          "angle": "Lập bộ ảnh có thước tỷ lệ và chú thích. Phân biệt hạt đen, chua, vỡ, non, sâu mọt và tạp chất. Dẫn lại bài mở tuyến để đọc phép quy đổi.",
+          "primary": "D05.06",
+          "subjects": {
+            "D05.06": [
+              "Hạt đen",
+              "Hạt chua",
+              "Quả khô",
+              "Hạt vỡ",
+              "Sâu mọt",
+              "Hạt non",
+              "Tạp chất"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "04.1",
+      "stage": "04",
+      "title": "Theo dõi hạt từ lúc rang đến khi mở túi",
+      "reader": "Người rang mới và người chọn hạt",
+      "question": "Màu, mùi, tiếng nổ và ngày rang cho biết những gì về hạt?",
+      "ref": [
+        "04A"
+      ],
+      "next": "05.3",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "10",
+          "cluster": "hoa-hoc-muc-do-rang",
+          "path": "/bai-viet/hoa-hoc-rang-ca-phe-maillard-va-first-crack/",
+          "review": "Chờ rà soát kỹ thuật rang",
+          "status": "Đã có bản thảo",
+          "title": "Hóa học rang cà phê qua màu hạt, mùi thơm và tiếng nổ đầu",
+          "angle": "Đi theo những dấu hiệu có thể nhìn, ngửi và nghe. Phân biệt các phản ứng có thể góp phần tạo hương với điều người rang thực sự quan sát được.",
+          "primary": "D06.03",
+          "subjects": {
+            "D06.03": [
+              "Maillard",
+              "Strecker",
+              "Caramelization",
+              "Đường",
+              "Hợp chất bay hơi"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Giải thích",
+          "status": "Đề xuất",
+          "title": "Vì sao hạt cà phê nở to mà lại nhẹ đi sau rang?",
+          "angle": "Đặt cạnh nhau ảnh hạt, thể tích và khối lượng của cùng một mẫu trước và sau rang. Phân biệt hao khối lượng với thay đổi kích thước.",
+          "primary": "D06.02",
+          "subjects": {
+            "D06.02": [
+              "Truyền khối",
+              "Hao khối lượng",
+              "Giãn nở",
+              "Áp suất nội tại"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "So sánh",
+          "planId": "35",
+          "cluster": "hoa-hoc-muc-do-rang",
+          "path": "/bai-viet/cac-muc-do-rang-ca-phe-light-medium-dark/",
+          "review": "Chờ rà soát kỹ thuật rang và đo màu hạt",
+          "status": "Đã có bản thảo",
+          "title": "Các mức độ rang cà phê: phân biệt Light, Medium và Dark",
+          "angle": "Đối chiếu màu hạt nguyên và bột xay, giải thích vì sao hai túi cùng ghi Medium vẫn có thể khác nhau.",
+          "primary": "D06.05",
+          "subjects": {
+            "D06.05": [
+              "Màu rang"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Rang đậm có nhiều caffeine hơn? Đọc kỹ đơn vị trên bảng phân tích",
+          "angle": "So kết quả tính trên một hạt và trên một gam. Đọc thêm các cột axit và lipid, giữ câu hỏi về lượng caffeine trong ly cho tuyến dinh dưỡng.",
+          "primary": "D06.03",
+          "subjects": {
+            "D06.03": [
+              "CGAs",
+              "Caffeine",
+              "Axit",
+              "Lipid"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Thực hành",
+          "planId": "37",
+          "cluster": "hoa-hoc-muc-do-rang",
+          "path": "/bai-viet/degas-va-bao-quan-ca-phe-sau-rang/",
+          "review": "Chờ rà soát kỹ thuật rang và bảo quản sau rang",
+          "status": "Đã có bản thảo",
+          "title": "Degas cà phê là gì? Nghỉ hạt và bảo quản sau khi rang",
+          "angle": "Đặt ngày mở túi vào bối cảnh thoát khí, bao bì và điều kiện bảo quản ở nhà. Kiểm tra căn cứ trước khi nhắc đến hạn dùng.",
+          "primary": "D06.09",
+          "subjects": {
+            "D06.09": [
+              "Degassing",
+              "Oxy hóa",
+              "Đóng gói",
+              "Van",
+              "Nhiệt độ lưu trữ",
+              "Hạn dùng",
+              "Kiểm soát an toàn"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "04.2",
+      "stage": "04",
+      "title": "Đọc hồ sơ rang để tìm chỗ hai mẻ bắt đầu khác nhau",
+      "reader": "Thợ rang và người phụ trách chất lượng xưởng",
+      "question": "Khi mẻ sau cho vị khác, nên đối chiếu dữ liệu máy, thao tác và mẫu hạt theo thứ tự nào?",
+      "ref": [
+        "04B",
+        "04C"
+      ],
+      "next": "06.2",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Đọc một biểu đồ rang từ lúc nạp hạt đến khi xả mẻ",
+          "angle": "Chú giải một bản ghi có nguồn, gắn từng mốc trên đồ thị với ghi chép tại máy. Chỉ rõ thời điểm đồ thị kết thúc và dữ liệu làm nguội còn thiếu.",
+          "primary": "D06.05",
+          "subjects": {
+            "D06.05": [
+              "Nhiệt nạp",
+              "Turning point",
+              "Yellowing",
+              "First crack",
+              "Development time",
+              "Drop",
+              "Làm nguội"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "So sánh",
+          "planId": "38",
+          "cluster": "may-rang-ca-phe-moc",
+          "condition": "Truy vấn rộng có yếu tố mua hàng. Đổi sang nguyên lý truyền nhiệt hoặc giữ bài thiết bị cho lúc có dữ liệu vận hành và bảo trì.",
+          "status": "Chờ W4",
+          "title": "Máy rang trống và máy rang tầng sôi đưa nhiệt đến hạt thế nào?",
+          "angle": "Dùng sơ đồ đường truyền nhiệt và tài liệu thiết bị. Tách cách cấp năng lượng khỏi cách nhiệt đến hạt, để phần chọn mua ngoài bài.",
+          "primary": "D06.04",
+          "subjects": {
+            "D06.04": [
+              "Drum",
+              "Fluid bed",
+              "Nhiệt gián tiếp",
+              "Gas/điện"
+            ],
+            "D06.02": [
+              "Dẫn nhiệt",
+              "Đối lưu",
+              "Bức xạ"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Đường RoR đột ngột gãy khúc, mẻ rang có thực sự đổi nhịp?",
+          "angle": "Đối chiếu tốc độ tăng nhiệt với dữ liệu nhiệt gốc, vị trí đầu dò và lần kiểm tra cảm biến. Chỉ ra lúc nào cần thêm bằng chứng từ mẫu hạt.",
+          "primary": "D06.05",
+          "subjects": {
+            "D06.05": [
+              "RoR"
+            ],
+            "D06.04": [
+              "Cảm biến"
+            ],
+            "D06.06": [
+              "Hiệu chỉnh probe"
+            ],
+            "D06.07": [
+              "Lỗi đo"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Mẻ đầu và mẻ thứ hai trong ca rang nên ghi gì để so được với nhau?",
+          "angle": "Lập hai trang nhật ký cùng mẫu, đối chiếu trạng thái máy, khối lượng nạp, gió, tốc độ trống và thời gian chuyển mẻ. Giữ mẫu để nếm lại.",
+          "primary": "D06.06",
+          "subjects": {
+            "D06.06": [
+              "Chuẩn bị máy",
+              "Between batch",
+              "Khối lượng mẻ",
+              "Log",
+              "Mẫu kiểm tra",
+              "Cuốn sổ rang"
+            ],
+            "D06.04": [
+              "Airflow",
+              "RPM",
+              "Vệ sinh bảo trì"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Tình huống",
+          "planId": "36",
+          "cluster": "ky-thuat-loi-rang",
+          "path": "/bai-viet/loi-rang-fine-robusta/",
+          "review": "Chờ rà soát thực nghiệm rang mẫu Fine Robusta trên nhiều dòng máy",
+          "status": "Đã có bản thảo",
+          "title": "Kỹ thuật rang Fine Robusta và cách nhận diện bốn lỗi rang phổ biến",
+          "angle": "Dùng bốn lỗi rang Fine Robusta để đối chiếu bề mặt hạt, nhật ký và vị trong cốc. Rà lại cách phân biệt mùi rang đậm với dấu hiệu cháy.",
+          "primary": "D06.07",
+          "subjects": {
+            "D06.07": [
+              "Scorching",
+              "Tipping",
+              "Baked",
+              "Underdeveloped",
+              "Roasty/burnt",
+              "Phát hiện cảm quan"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "04.3",
+      "stage": "04",
+      "title": "Chọn mục tiêu rang cho từng lô hạt",
+      "reader": "Nhà rang thử mẫu và phát triển sản phẩm",
+      "question": "Từ một mẫu nhân, cần thử những gì trước khi chọn cách rang cho khách hàng?",
+      "ref": [
+        "04C",
+        "04B"
+      ],
+      "next": "04.2",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Nhận một lô nhân mới, nhà rang cần đọc gì trước mẻ thử?",
+          "angle": "Chuyển thông tin về độ ẩm, hoạt độ nước, kích thước và cấu trúc hạt thành câu hỏi cho mẻ thử. Dẫn sang chặng 03 khi cần kiểm phẩm lô giao.",
+          "primary": "D06.01",
+          "subjects": {
+            "D06.01": [
+              "Độ ẩm",
+              "aw",
+              "Mật độ",
+              "Kích thước",
+              "Cấu trúc",
+              "Giống và chế biến",
+              "Đánh giá mẫu xanh"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Rang để chấm mẫu và rang để bán khác nhau ở điểm nào?",
+          "angle": "Đặt hai phiếu đánh giá cạnh nhau, một phiếu dùng để so lô Arabica hoặc Robusta, một phiếu ghi mục tiêu hương vị của sản phẩm.",
+          "primary": "D06.08",
+          "subjects": {
+            "D06.08": [
+              "Arabica",
+              "Robusta",
+              "Sample roasting"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Cùng một lô hạt cho phin, espresso và pha lọc, thử vị ra sao?",
+          "angle": "Đề xuất phiếu nếm theo ba cách pha với cùng lô, ghi riêng tác động của cách pha và của mẻ rang. Tránh gán mỗi dụng cụ một màu rang cố định.",
+          "primary": "D06.08",
+          "subjects": {
+            "D06.08": [
+              "Pha phin",
+              "Espresso",
+              "Filter"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Một mẻ phối trộn nên rang chung hay rang từng thành phần?",
+          "angle": "So hai cách tổ chức mẻ trên cùng tỷ lệ phối trộn. Nêu rõ hồ sơ từng thành phần và mẫu nếm cần có để kết luận.",
+          "primary": "D06.08",
+          "subjects": {
+            "D06.08": [
+              "Blend"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Màu nhân decaf ban đầu có làm lệch cách đọc màu rang?",
+          "angle": "Đặt ảnh trước rang cạnh màu bột sau rang và kết quả nếm. Phần quy trình khử caffeine đã có ở chặng 03.",
+          "primary": "D06.08",
+          "subjects": {
+            "D06.08": [
+              "Decaf"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "05.1",
+      "stage": "05",
+      "title": "Pha phin từ một ly đến cả mẻ",
+      "reader": "Người pha tại nhà và quán phin",
+      "question": "Làm sao giữ được độ đậm mong muốn khi đổi cỡ phin hoặc thêm sữa và đá?",
+      "ref": [
+        "05A"
+      ],
+      "next": "05.2",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "11",
+          "cluster": "ca-phe-phin-do-uong-viet",
+          "path": "/bai-viet/cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le/",
+          "review": "Chờ rà soát thực nghiệm pha chế",
+          "status": "Đã có bản thảo",
+          "title": "Bảng tỷ lệ pha cà phê phin và Cold Brew theo khối lượng",
+          "angle": "Phân biệt lượng nước rót, lượng cốt thu về và phần nước pha loãng. Dùng chung bảng tỷ lệ cho phin và Cold Brew.",
+          "primary": "D08.05",
+          "subjects": {
+            "D08.05": [
+              "Tỷ lệ"
+            ],
+            "D07.04": [
+              "Tỷ lệ pha"
+            ],
+            "D08.07": [
+              "Cân"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Thực hành",
+          "planId": "6",
+          "cluster": "ca-phe-phin-do-uong-viet",
+          "path": "/bai-viet/cach-pha-ca-phe-phin-ngon-chuan-ty-le/",
+          "review": "Chờ rà soát thực nghiệm pha phin",
+          "status": "Đã có bản thảo",
+          "title": "Cách pha cà phê phin và chỉnh khi nước chảy nhanh hoặc bị tắc",
+          "angle": "Theo một lần pha phin nhỏ từ chuẩn bị, rót đến cân cốt. Khoanh vùng trường hợp dòng chảy quá nhanh hoặc bị tắc.",
+          "primary": "D08.05",
+          "subjects": {
+            "D08.05": [
+              "Cấu tạo",
+              "Nắp gài/nén",
+              "Cách rót",
+              "Kiểm soát dòng"
+            ],
+            "D08.07": [
+              "Phin"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Đổi từ phin nhỏ sang phin lớn, có thể nhân thẳng công thức?",
+          "angle": "Đặt hai cỡ phin cạnh nhau, ghi độ dày lớp bột, thời gian chảy và lượng cốt trên mỗi gam bột. Chờ số liệu thử trước khi đề nghị tỷ lệ.",
+          "primary": "D08.05",
+          "subjects": {
+            "D08.05": [
+              "Phin lớn",
+              "Thử nghiệm"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Thực hành",
+          "planId": "15",
+          "cluster": "ca-phe-phin-do-uong-viet",
+          "path": "/bai-viet/ty-le-pha-ca-phe-sua-da/",
+          "review": "Chờ rà soát thực nghiệm pha cà phê sữa đá",
+          "status": "Đã có bản thảo",
+          "title": "Tỷ lệ pha cà phê sữa đá theo khối lượng cốt, sữa đặc và đá",
+          "angle": "Cân riêng cốt, sữa đặc và đá rồi so độ đậm lúc vừa pha với lúc đá tan. Giữ công thức bạc xỉu cho câu hỏi khác.",
+          "primary": "D08.06",
+          "subjects": {
+            "D08.06": [
+              "Cà phê sữa",
+              "Món lạnh"
+            ],
+            "D08.05": [
+              "Pha đá"
+            ]
+          }
+        }
+      ],
+      "tool": "13"
+    },
+    {
+      "id": "05.2",
+      "stage": "05",
+      "title": "Giữ vị cà phê trong những ly có sữa và kem",
+      "reader": "Người pha đồ uống có sữa",
+      "question": "Khi nào phần sữa hoặc kem làm thay đổi vị và kết cấu của cả ly?",
+      "ref": [
+        "05A"
+      ],
+      "next": "06.7",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Cùng một cốt cà phê, đổi sữa hay thêm kem làm ly khác đi thế nào?",
+          "angle": "Thử cùng lượng cốt với các phần sữa và kem đã cân. Đối chiếu nhãn chất béo, protein và cảm giác trong miệng trước khi đi vào từng món.",
+          "primary": "D08.06",
+          "subjects": {
+            "D08.06": [
+              "Protein/chất béo"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Thực hành",
+          "planId": "5",
+          "cluster": "ca-phe-phin-do-uong-viet",
+          "path": "/bai-viet/cach-pha-ca-phe-muoi/",
+          "review": "Chờ rà soát thực nghiệm pha chế",
+          "status": "Đã có bản thảo",
+          "title": "Cách pha cà phê muối với phin nhỏ và lớp kem mặn vừa",
+          "angle": "Tách lượng nguyên liệu cho cả mẻ kem mặn khỏi lượng trên một ly, đối chiếu khi kem lấn vị cốt.",
+          "primary": "D08.06",
+          "subjects": {
+            "D08.06": [
+              "Muối"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Thực hành",
+          "planId": "51",
+          "cluster": "ca-phe-phin-do-uong-viet",
+          "path": "/bai-viet/ca-phe-trung-ha-noi-va-van-hoa-ca-phe-viet/",
+          "review": "Chờ rà soát thực nghiệm đánh kem trứng và đối chiếu nhiệt độ cốt phin",
+          "status": "Đã có bản thảo",
+          "title": "Cách làm cà phê trứng Hà Nội: cân tỷ lệ kem trứng không tanh và lưu ý an toàn",
+          "angle": "Tập trung vào lớp kem trứng, cách chia phần và bằng chứng cho lưu ý an toàn. Chuyển lịch sử món uống sang tuyến văn hóa.",
+          "primary": "D08.06",
+          "subjects": {
+            "D08.06": [
+              "Trứng"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Vì sao bọt sữa nổi thành mảng khi rót latte?",
+          "angle": "Dùng ảnh bề mặt sữa và vệt rót của các lần thử để phân biệt vấn đề kết cấu bọt với động tác tạo hình.",
+          "primary": "D08.06",
+          "subjects": {
+            "D08.06": [
+              "Bọt sữa",
+              "Steam",
+              "Latte art"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Đổi sang sữa thực vật, nên so vị và bọt thế nào?",
+          "angle": "Chọn các sản phẩm ghi rõ thành phần, so khả năng tạo bọt và vị sau khi phối cùng cốt. Giới hạn kết luận ở sản phẩm đã thử.",
+          "primary": "D08.06",
+          "subjects": {
+            "D08.06": [
+              "Sữa thực vật"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "05.3",
+      "stage": "05",
+      "title": "Tìm nguyên nhân khi cùng túi hạt lại pha ra hai vị",
+      "reader": "Người pha muốn kiểm tra bằng phép đo",
+      "question": "Nên kiểm tra nước, bột xay và dịch pha ra sao để giải thích khác biệt giữa hai ly?",
+      "ref": [
+        "05D",
+        "05C"
+      ],
+      "next": "05.5",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "39",
+          "cluster": "nuoc-pha-chiet-xuat",
+          "path": "/bai-viet/nuoc-pha-ca-phe-tds-do-cung-do-kiem/",
+          "review": "Chờ rà soát kỹ thuật hóa học nước pha cà phê",
+          "status": "Đã có bản thảo",
+          "title": "Nước pha cà phê: phân biệt TDS, độ cứng, độ kiềm và cách đọc nhãn",
+          "angle": "Đọc nhãn nước, tách độ cứng, độ kiềm và tổng chất hòa tan của nước đầu vào. Phần đo dịch cà phê có bài riêng.",
+          "primary": "D07.02",
+          "subjects": {
+            "D07.02": [
+              "Dung môi",
+              "Độ cứng",
+              "Độ kiềm",
+              "pH",
+              "Khoáng",
+              "TDS của nước"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Đổi bộ lọc nước, cần so những gì trước và sau lọc?",
+          "angle": "Đặt kết quả đo hai mẫu nước cạnh hồ sơ bộ lọc và yêu cầu thiết bị. Phân biệt mục tiêu pha theo thành phần khoáng với kiểm soát cặn.",
+          "primary": "D07.02",
+          "subjects": {
+            "D07.02": [
+              "Lọc/RO",
+              "Tạo công thức nước",
+              "Cặn khoáng"
+            ],
+            "D08.07": [
+              "Máy lọc nước"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Thực hành",
+          "planId": "19",
+          "cluster": "espresso-thiet-bi",
+          "path": "/bai-viet/chinh-co-xay-ca-phe/",
+          "review": "Chờ rà soát thực nghiệm đối chiếu tốc độ chảy trên phin nhôm và máy espresso",
+          "status": "Đã có bản thảo",
+          "title": "Chỉnh cỡ xay cà phê thế nào cho phin, Cold Brew và Espresso?",
+          "angle": "So phân bố bột và dấu hiệu khi pha với từng dụng cụ. Đổi từng nấc để tìm cỡ xay phù hợp trên máy đang dùng.",
+          "primary": "D07.01",
+          "subjects": {
+            "D07.01": [
+              "Cỡ xay",
+              "Phân bố hạt",
+              "Fines"
+            ],
+            "D07.04": [
+              "Cỡ xay"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Cân đủ hạt mà thiếu bột, phần cà phê còn lại ở đâu?",
+          "angle": "Theo dõi khối lượng vào và ra qua nhiều lần xay, kiểm tra bột lưu và bột bám. Ghi loại cối, độ căn chỉnh và nhiệt máy để so sánh.",
+          "primary": "D07.01",
+          "subjects": {
+            "D07.01": [
+              "Cối nón/cối phẳng",
+              "Nhiệt",
+              "Tĩnh điện",
+              "Giữ bột",
+              "Căn chỉnh"
+            ],
+            "D08.07": [
+              "Máy xay"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Giải thích",
+          "status": "Đề xuất",
+          "title": "Từ lúc nước chạm bột, chất hòa tan đi vào ly như thế nào?",
+          "angle": "Lần theo một hạt bột từ lúc thấm nước đến khi dịch đi ra, phân biệt hòa tan, khuếch tán và chuyển động của dòng nước.",
+          "primary": "D07.03",
+          "subjects": {
+            "D07.03": [
+              "Wetting",
+              "Hòa tan",
+              "Khuếch tán",
+              "Đối lưu",
+              "Độ tan",
+              "Tính thấm",
+              "Gradient nồng độ"
+            ]
+          }
+        },
+        {
+          "pos": 6,
+          "role": "Đọc dữ liệu",
+          "planId": "41",
+          "cluster": "nuoc-pha-chiet-xuat",
+          "path": "/bai-viet/hieu-suat-chiet-xuat-ca-phe/",
+          "review": "Chờ rà soát thực nghiệm đo khúc xạ kế trên mẫu phin và espresso Robusta",
+          "status": "Đã có bản thảo",
+          "title": "Extraction Yield cà phê là gì? Cách phân biệt EY% với TDS và đọc biểu đồ chiết xuất",
+          "angle": "Dùng khối lượng bột, lượng dịch và TDS của cà phê để đọc hiệu suất chiết xuất. Nêu rõ mô hình tính áp dụng cho kiểu pha nào.",
+          "primary": "D07.06",
+          "subjects": {
+            "D07.06": [
+              "TDS beverage",
+              "Extraction yield",
+              "Brewing Control Chart",
+              "Mô hình đơn giản"
+            ]
+          }
+        },
+        {
+          "pos": 7,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Đo cùng một ly hai lần ra hai số TDS, nên tin số nào?",
+          "angle": "Minh họa bằng các lần đo lặp trên cùng mẫu và trên hai mẻ pha. Tách sai số phép đo khỏi biến thiên giữa các mẻ.",
+          "primary": "D07.06",
+          "subjects": {
+            "D07.06": [
+              "Đo refractometer",
+              "Sai số",
+              "Thí nghiệm"
+            ]
+          }
+        }
+      ],
+      "tool": "53"
+    },
+    {
+      "id": "05.4",
+      "stage": "05",
+      "title": "Chọn cách pha ngâm và pha lạnh",
+      "reader": "Người pha tại nhà thích uống lạnh",
+      "question": "Cách nước tiếp xúc với bột, nhiệt độ pha và cách phục vụ khác nhau ra sao?",
+      "ref": [
+        "05B"
+      ],
+      "next": "05.8",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "4",
+          "cluster": "cold-brew-pha-thu-cong",
+          "path": "/bai-viet/cold-brew-la-gi/",
+          "review": "Chờ rà soát kiến thức chiết xuất",
+          "status": "Đã có bản thảo",
+          "title": "Cold Brew là gì? Phân biệt cà phê ủ lạnh với cà phê đá",
+          "angle": "Dựa vào lần đầu nước gặp bột để phân biệt Cold Brew, cold drip và cà phê pha nóng rót lên đá.",
+          "primary": "D08.04",
+          "subjects": {
+            "D08.04": [
+              "Cold brew"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Thực hành",
+          "planId": "56",
+          "cluster": "cold-brew-pha-thu-cong",
+          "path": "/bai-viet/cach-pha-cold-brew-tai-nha/",
+          "review": "Chờ rà soát thực nghiệm pha lạnh",
+          "status": "Đã có bản thảo",
+          "title": "Cách pha Cold Brew tại nhà với 50 g cà phê",
+          "angle": "Dùng cùng lượng bột để phân biệt mẻ cốt và mẻ uống thẳng. Ghi thời gian và nhiệt độ trong bối cảnh pha tại nhà.",
+          "primary": "D08.04",
+          "subjects": {
+            "D07.04": [
+              "Nhiệt",
+              "Thời gian"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "French press, AeroPress, Clever và siphon giữ rồi tách bã thế nào?",
+          "angle": "Vẽ đường đi của nước và đánh dấu lúc tách bã ở từng dụng cụ. Phân biệt pha ngâm với kiểu pha kết hợp.",
+          "primary": "D08.04",
+          "subjects": {
+            "D08.04": [
+              "French press",
+              "AeroPress",
+              "Siphon",
+              "Clever"
+            ],
+            "D07.05": [
+              "Ngâm",
+              "Pha kết hợp"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Giải thích",
+          "status": "Đề xuất",
+          "title": "Nitro Cold Brew khác ly Cold Brew thường ở đâu?",
+          "angle": "So hai cách phục vụ theo lớp bọt, kết cấu và cảm nhận khi uống. Phần sản phẩm đóng lon nằm ở tuyến công nghiệp.",
+          "primary": "D08.04",
+          "subjects": {
+            "D08.04": [
+              "Nitro"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "05.5",
+      "stage": "05",
+      "title": "Đọc dòng nước khi pha lọc thủ công",
+      "reader": "Người tập pha lọc",
+      "question": "Hình dáng phễu, vật liệu lọc và cách rót thay đổi đường đi của nước thế nào?",
+      "ref": [
+        "05B"
+      ],
+      "next": "06.1",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Nước đi qua lớp bột trong phễu lọc như thế nào?",
+          "angle": "Dùng một mặt cắt phễu để giải thích sức cản, độ sâu lớp bột và giới hạn của mô hình dòng chảy qua vật liệu xốp.",
+          "primary": "D07.05",
+          "subjects": {
+            "D07.05": [
+              "Dòng qua bed",
+              "Darcy",
+              "Bed geometry"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Lọc giấy và lưới kim loại cho hai ly khác nhau thế nào?",
+          "angle": "Đối chiếu độ trong, cặn và cảm giác sánh khi giữ cùng loại cà phê. Ghi rõ nếu hai bộ lọc phải dùng phễu khác nhau.",
+          "primary": "D08.03",
+          "subjects": {
+            "D08.03": [
+              "Filter giấy/kim loại"
+            ],
+            "D07.05": [
+              "Bộ lọc"
+            ],
+            "D07.07": [
+              "Độ trong",
+              "Độ sánh"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Thực hành",
+          "planId": "42",
+          "cluster": "cold-brew-pha-thu-cong",
+          "condition": "V60 và Moka Pot không chung URL trong mẫu. Tách thành hai hướng dẫn khi có thiết bị thử riêng. Không gắn cả hai làm bài con của Cold Brew.",
+          "status": "Chờ W4",
+          "title": "Pha V60 lần đầu, ghi lại lượng nước và từng lần rót ra sao?",
+          "angle": "Dùng một bộ phễu, giấy và ấm có thông tin rõ ràng. Chờ thử trên thiết bị thật, giữ hướng dẫn riêng cho V60.",
+          "primary": "D08.03",
+          "subjects": {
+            "D08.03": [
+              "V60",
+              "Pour pattern"
+            ],
+            "D08.07": [
+              "Ấm"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Đổi từ V60 sang Kalita, Chemex hoặc Melitta, cần xem lại điều gì?",
+          "angle": "Đối chiếu hình dáng, lỗ thoát và giấy tương thích của từng mẫu phễu. Dẫn lại bài V60 khi cần các bước pha.",
+          "primary": "D08.03",
+          "subjects": {
+            "D08.03": [
+              "Kalita",
+              "Chemex",
+              "Melitta"
+            ],
+            "D08.07": [
+              "Dụng cụ lọc"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Hai lần pha lọc kết thúc cùng lúc, vì sao vị vẫn khác?",
+          "angle": "So nhật ký lưu lượng rót, mức khuấy và độ đồng đều của lớp bột. Nêu rõ dữ liệu nào còn thiếu khi chỉ biết tổng thời gian.",
+          "primary": "D07.04",
+          "subjects": {
+            "D07.04": [
+              "Lưu lượng",
+              "Khuấy",
+              "Độ đồng đều"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "05.6",
+      "stage": "05",
+      "title": "Đọc và chỉnh một ly espresso",
+      "reader": "Người dùng máy espresso",
+      "question": "Từ khối lượng bột và dịch trong ly, cần quan sát thêm gì để hiểu một lần chiết xuất?",
+      "ref": [
+        "05C"
+      ],
+      "next": "05.7",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "17",
+          "cluster": "espresso-thiet-bi",
+          "path": "/bai-viet/espresso-la-gi-va-nguyen-ly-chiet-xuat/",
+          "review": "Chờ rà soát thực nghiệm chiết xuất espresso",
+          "status": "Đã có bản thảo",
+          "title": "Espresso là gì? Nguyên lý chiết xuất, tỷ lệ và lớp crema",
+          "angle": "Làm rõ tỷ lệ giữa bột và dịch, vai trò của áp suất và giới hạn của việc nhìn lớp crema.",
+          "primary": "D08.02",
+          "subjects": {
+            "D08.02": [
+              "Recipe"
+            ],
+            "D07.04": [
+              "Áp suất"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Espresso chảy lệch, kiểm tra bánh bột trước hay chỉnh cỡ xay?",
+          "angle": "Ghi liều bột, cách phân bố, nén và tình trạng đầu pha. Phân biệt dấu hiệu nước đi theo rãnh với bằng chứng cần có để chỉnh máy xay.",
+          "primary": "D08.02",
+          "subjects": {
+            "D08.02": [
+              "Dial-in"
+            ],
+            "D08.01": [
+              "Dosing",
+              "Distribution",
+              "Tamp",
+              "Flushing"
+            ],
+            "D07.05": [
+              "Channeling"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Ristretto và lungo khác nhau ở lượng dịch hay cách máy đưa nước qua bột?",
+          "angle": "Đọc công thức cạnh biểu đồ áp suất và lưu lượng, đánh dấu giai đoạn làm ướt ban đầu. Tách tên món khỏi cách cài máy.",
+          "primary": "D08.02",
+          "subjects": {
+            "D08.02": [
+              "Preinfusion",
+              "Pressure/flow profile",
+              "Ristretto/lungo"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "So sánh",
+          "planId": "18",
+          "cluster": "espresso-thiet-bi",
+          "condition": "Kết quả thiên về mua máy. Chỉ làm khi có thử nghiệm hoặc bảng chi phí sở hữu có căn cứ. Máy gia đình và quán nhỏ có bài toán công suất khác nhau.",
+          "status": "Chờ W4",
+          "title": "Chọn máy espresso gia đình theo số ly, thời gian chờ và chi phí sở hữu",
+          "angle": "Chỉ so những máy có dữ liệu thử hoặc bảng chi phí kiểm được. Tách nhu cầu gia đình khỏi công suất phục vụ quán.",
+          "primary": "D08.07",
+          "subjects": {
+            "D08.07": [
+              "Máy espresso",
+              "Bảo trì an toàn"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Tình huống",
+          "planId": "40",
+          "cluster": "espresso-thiet-bi",
+          "condition": "Cần bảng thử có máy, hạt, cách so sánh. Khi chưa đủ dữ liệu, dùng như ví dụ có giới hạn trong bài espresso.",
+          "status": "Chờ W4",
+          "title": "Thử turbo shot với Fine Robusta, cần so với ly espresso nào?",
+          "angle": "Giữ ở mức đề tài chờ có dữ liệu máy, hạt và mẫu đối chiếu. Chỉ kết luận trong phạm vi các lần thử đã ghi lại.",
+          "primary": "D08.02",
+          "subjects": {
+            "D08.02": [
+              "Turbo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "05.7",
+      "stage": "05",
+      "title": "Giữ chất lượng đồ uống qua từng ca làm",
+      "reader": "Trưởng ca và barista",
+      "question": "Khi đổi người đứng quầy, những thông tin nào giúp ca sau làm lại đúng ly khách đã gọi?",
+      "ref": [
+        "05C",
+        "05D"
+      ],
+      "next": "06.5",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Một phiếu công thức cần ghi gì để ca sau pha lại được?",
+          "angle": "Ghép định lượng, thứ tự thao tác, điểm kiểm tra đầu ca và mẫu nếm bàn giao trên một phiếu cho đúng một món.",
+          "primary": "D08.08",
+          "subjects": {
+            "D08.08": [
+              "Recipe card",
+              "QC theo ca"
+            ],
+            "D08.01": [
+              "Workflow"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Khách bảo ly quá đậm, barista nên hỏi thêm điều gì?",
+          "angle": "Tách độ đậm, mùi, vị đắng và cảm giác chát trước khi dùng sơ đồ chẩn đoán. Đối chiếu mô tả của khách với ly mẫu.",
+          "primary": "D07.07",
+          "subjects": {
+            "D07.07": [
+              "Chiết xuất dưới/mức",
+              "Cường độ",
+              "Chua đắng chát",
+              "Không gian hương",
+              "Cân bằng cảm quan"
+            ],
+            "D08.08": [
+              "Coffee compass"
+            ],
+            "D08.01": [
+              "Giao tiếp khách"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Giờ cao điểm, quầy đang mất thời gian và hao cà phê ở đâu?",
+          "angle": "Đối chiếu thời gian chờ, số lần pha lại và bột bỏ theo từng khâu. Chuyển phần quy đổi thành tiền sang tuyến kinh tế.",
+          "primary": "D08.08",
+          "subjects": {
+            "D08.08": [
+              "Kiểm soát hao hụt",
+              "Tốc độ"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Bàn giao cuối ca, việc nào thuộc vệ sinh quầy và việc nào cần bảo trì máy?",
+          "angle": "Tách phiếu vệ sinh, theo dõi an toàn đồ uống và lịch bảo trì theo tài liệu từng thiết bị. Ghi người kiểm tra lại và việc còn tồn.",
+          "primary": "D08.08",
+          "subjects": {
+            "D08.08": [
+              "An toàn đồ uống",
+              "SOP"
+            ],
+            "D08.01": [
+              "Vệ sinh và kiểm tra"
+            ],
+            "D08.02": [
+              "Vệ sinh",
+              "Bảo trì"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "05.8",
+      "stage": "05",
+      "title": "Từ dịch chiết công nghiệp đến gói hòa tan và chai uống liền",
+      "reader": "Người mua hàng và người phát triển sản phẩm",
+      "question": "Một gói hòa tan và một chai cà phê uống liền đi qua những công đoạn nào khác nhau?",
+      "ref": [
+        "05D"
+      ],
+      "next": "03.1",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Từ hạt rang đến cà phê hòa tan và cà phê uống liền",
+          "angle": "Vẽ hai hướng sản phẩm từ dịch chiết và giải thích vai trò của cô đặc. Khử caffeine là câu hỏi riêng ở chặng 03.",
+          "primary": "D08.09",
+          "subjects": {
+            "D08.09": [
+              "Chiết xuất công nghiệp",
+              "Cô đặc"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Cà phê hòa tan sấy phun và sấy đông khô khác nhau ở đâu?",
+          "angle": "So công đoạn tạo sản phẩm khô qua sơ đồ và thông tin nhà sản xuất. Tách tên công nghệ khỏi đánh giá chất lượng trong ly.",
+          "primary": "D08.09",
+          "subjects": {
+            "D08.09": [
+              "Hòa tan sấy phun/sấy đông khô"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Cà phê đóng chai nào uống liền, loại nào cần pha loãng?",
+          "angle": "Đọc hai nhãn để phân biệt thành phẩm uống liền (RTD) với cốt cần pha thêm. Dùng Cold Brew đóng chai làm ví dụ, không lặp cách ủ tại nhà.",
+          "primary": "D08.09",
+          "subjects": {
+            "D08.09": [
+              "Cà phê đóng chai RTD",
+              "Đồ uống pha sẵn"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Dựa vào đâu để kiểm tra hạn dùng của một chai cà phê?",
+          "angle": "Đối chiếu hồ sơ xử lý nhiệt, bao bì, theo dõi hương và kết quả kiểm soát sản phẩm. Nêu giới hạn của dữ liệu từng lô, tránh suy hạn dùng từ một công thức pha.",
+          "primary": "D08.09",
+          "subjects": {
+            "D08.09": [
+              "Xử lý nhiệt và đóng gói",
+              "Ổn định hương và hạn dùng",
+              "Kiểm soát sản phẩm"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "06.1",
+      "stage": "06",
+      "title": "Gọi tên điều mình nếm thấy",
+      "reader": "Người mới tập thử nếm",
+      "question": "Làm sao diễn tả một tách cà phê để người khác hiểu và nếm lại được?",
+      "ref": [
+        "06A"
+      ],
+      "next": "06.2",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "12",
+          "cluster": "cupping-cam-quan",
+          "path": "/bai-viet/cupping-va-ban-do-huong-vi-ca-phe/",
+          "review": "Chờ rà soát cảm quan",
+          "status": "Đã có bản thảo",
+          "title": "Cupping cà phê là gì? Tập nếm hai mẫu và ghi lại khác biệt",
+          "angle": "Dùng bài tập hai mẫu làm điểm bắt đầu. Khi rà bài, kiểm tra cách ghi mức rang mẫu và điều kiện pha cạnh từng mã cốc.",
+          "primary": "D09.03",
+          "subjects": {
+            "D09.03": [
+              "Sample roast",
+              "Xay",
+              "Nước",
+              "Tỷ lệ",
+              "Nhiệt",
+              "Timing"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Giải thích",
+          "status": "Đề xuất",
+          "title": "Ngửi thấy cam, uống thấy chua, nên ghi vào đâu?",
+          "angle": "Theo một ngụm cà phê từ lúc ngửi đến khi nuốt để tách mùi, vị và hương cảm nhận qua đường mũi sau.",
+          "primary": "D09.01",
+          "subjects": {
+            "D09.01": [
+              "Khứu giác",
+              "Vị giác",
+              "Retronasal"
+            ],
+            "D09.02": [
+              "Hương",
+              "Vị",
+              "Acidity",
+              "Sweetness"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Đậm, sánh hay chát? Tập mô tả cảm giác trong miệng",
+          "angle": "Lập ba dòng ghi nhận về độ đầy miệng, cảm giác se và dư vị. Để riêng nhận xét về mức yêu thích.",
+          "primary": "D09.01",
+          "subjects": {
+            "D09.01": [
+              "Trigeminal",
+              "Texture"
+            ],
+            "D09.02": [
+              "Body",
+              "Aftertaste",
+              "Astringency"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Cùng một cốc mà hai lần nếm lại thấy khác nhau?",
+          "angle": "Đối chiếu ghi chép khi cốc nguội với thứ tự nếm và thời gian nghỉ để nhận ra yếu tố chưa kiểm soát.",
+          "primary": "D09.01",
+          "subjects": {
+            "D09.01": [
+              "Nhiệt độ",
+              "Adaptation"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Từ chữ “trái cây” đến một mô tả cụ thể trên bánh xe hương",
+          "angle": "Đặt hai ghi chú cạnh từ điển cảm quan và mẫu tham chiếu. Chỉ thu hẹp tên hương đến mức cả nhóm nhận ra.",
+          "primary": "D09.02",
+          "subjects": {
+            "D09.02": [
+              "Lexicon",
+              "Bánh xe hương"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "06.2",
+      "stage": "06",
+      "title": "Kiểm tra kết quả nếm và phản hồi cho nhà vườn",
+      "reader": "Nhà rang và người phụ trách chất lượng",
+      "question": "Trước khi phản hồi về một lô, cần kiểm tra điều gì trên phiếu và trong lần nếm lại?",
+      "ref": [
+        "06A"
+      ],
+      "next": "02.1",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "44",
+          "cluster": "cupping-cam-quan",
+          "path": "/bai-viet/doc-phieu-cva-va-cqi-robusta/",
+          "review": "Chờ rà soát chuyên môn từ chuyên gia Q / R Grader về cập nhật quy trình 2025",
+          "status": "Đã có bản thảo",
+          "title": "Đọc phiếu SCA CVA 2024 và CQI Fine Robusta: khác nhau ở đâu?",
+          "angle": "Dùng bài đối chiếu hai hệ phiếu để nhận diện phiên bản, tách mô tả, đánh giá chất lượng và thông tin ngoài cốc.",
+          "primary": "D09.04",
+          "subjects": {
+            "D09.04": [
+              "CVA descriptive",
+              "CVA affective",
+              "Physical assessment",
+              "Quy định phiên bản"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Tình huống",
+          "planId": "45",
+          "cluster": "cupping-cam-quan",
+          "path": "/bai-viet/chan-doan-loi-vi-ca-phe-cupping/",
+          "review": "Chờ rà soát cảm quan và chẩn đoán lỗi mẫu",
+          "status": "Đã có bản thảo",
+          "title": "Các lỗi hương vị cà phê khi cupping và cách kiểm tra chéo",
+          "angle": "Quay lại bảng lỗi và các bước kiểm tra chéo khi chỉ một bát có mùi lạ. Ghi rõ giả thuyết nào còn thiếu bằng chứng.",
+          "primary": "D09.05",
+          "subjects": {
+            "D09.05": [
+              "Phenolic",
+              "Musty",
+              "Earthy",
+              "Medicinal",
+              "Ferment",
+              "Quaker",
+              "Roast taint",
+              "Water taint"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Hai người nếm cùng lô nhưng chấm khác nhau, bắt đầu kiểm tra từ đâu?",
+          "angle": "Tách phần tập thống nhất cách dùng từ khỏi lần nếm giấu tên mẫu. Xem lại thứ tự đưa mẫu và thông tin người nếm đã biết.",
+          "primary": "D09.03",
+          "subjects": {
+            "D09.03": [
+              "Blind cupping",
+              "Calibration"
+            ],
+            "D09.06": [
+              "Random hóa",
+              "Panel",
+              "Thiên kiến"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Khi nào nên thử tam giác, khi nào nên so hai mẫu?",
+          "angle": "Chọn phép thử theo câu hỏi về khả năng nhận ra khác biệt hay một thuộc tính cụ thể. Diễn giải số câu trả lời đúng và giới hạn của số lần lặp.",
+          "primary": "D09.06",
+          "subjects": {
+            "D09.06": [
+              "Tam giác",
+              "Pair comparison",
+              "Độ lặp lại",
+              "Thống kê",
+              "Giới hạn"
+            ]
+          }
+        },
+        {
+          "pos": 5,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Ba lần cupping, ba kết quả khác nhau, có thể gộp chung không?",
+          "angle": "Lần theo mã lô, mã mẫu và mẫu đối chứng trong sổ nếm. Chỉ ra những dòng chưa đủ điều kiện để so xu hướng.",
+          "primary": "D09.07",
+          "subjects": {
+            "D09.07": [
+              "Sổ cupping",
+              "Lô mẫu",
+              "So sánh đối chứng",
+              "Phân tích xu hướng"
+            ]
+          }
+        },
+        {
+          "pos": 6,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Viết phản hồi cho nhà vườn sau buổi nếm như thế nào?",
+          "angle": "Chuyển một nhận xét chung thành bản ghi có mã mẫu, điều quan sát được, sở thích của bên mua và câu hỏi cần xác minh.",
+          "primary": "D09.07",
+          "subjects": {
+            "D09.07": [
+              "Feedback farm-roaster",
+              "Không đồng nhất thích và chất lượng"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "06.3",
+      "stage": "06",
+      "title": "Lần theo một lô cà phê và đọc báo giá",
+      "reader": "Người thu mua và nhà rang",
+      "question": "Hai bên đang báo giá cho cùng loại hàng, ở cùng điểm giao và cùng thời điểm chưa?",
+      "ref": [
+        "06B"
+      ],
+      "next": "03.5",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Một lô cà phê đổi tay thế nào từ vườn đến quán?",
+          "angle": "Vẽ đường đi của một lô minh họa qua các bên giao nhận. Đánh dấu chỗ đổi mã, tách lô hoặc phối trộn làm mất dấu nguồn gốc.",
+          "primary": "D10.01",
+          "subjects": {
+            "D10.01": [
+              "Farm",
+              "Milling",
+              "Exporter",
+              "Importer",
+              "Roaster",
+              "Cafe",
+              "Consumer",
+              "Traceability"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Bản tin giá cà phê đang nói đến loại hàng nào?",
+          "angle": "Đọc tên thị trường tham chiếu, kỳ báo cáo, đơn vị và dữ liệu cung cầu. Phân biệt giá tham chiếu với chào bán của một lô.",
+          "primary": "D10.02",
+          "subjects": {
+            "D10.02": [
+              "Cung cầu",
+              "Arabica/Robusta benchmark",
+              "Thống kê"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Cùng ghi Robusta, vì sao hai chào giá chưa thể so ngay?",
+          "angle": "Đặt hai báo giá minh họa cạnh phiếu phân hạng, kiểm tra phẩm cấp, khoản chênh và mốc quy đổi tiền tệ.",
+          "primary": "D10.02",
+          "subjects": {
+            "D10.02": [
+              "Giá chênh lệch",
+              "Grade",
+              "Tỷ giá"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Hồ sơ",
+          "status": "Đề xuất",
+          "title": "Giá chào đã tính đến đâu trên đường giao hàng?",
+          "angle": "Đánh dấu điểm giao, phiên bản điều kiện thương mại và các khoản chi phí còn bỏ trống trong mẫu hợp đồng đã ẩn thông tin.",
+          "primary": "D10.02",
+          "subjects": {
+            "D10.02": [
+              "Hợp đồng",
+              "Incoterms"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "06.4",
+      "stage": "06",
+      "title": "Tính giá vốn từ quả tươi đến túi rang",
+      "reader": "Chủ xưởng sơ chế và xưởng rang",
+      "question": "Chi phí nào làm thay đổi giá vốn của một kilôgam cà phê bán được?",
+      "ref": [
+        "06B"
+      ],
+      "next": "06.5",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "46",
+          "cluster": "kinh-te-chuoi",
+          "path": "/bai-viet/chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi/",
+          "review": "Chờ rà soát thực địa với sổ chi phí xưởng sơ chế theo niên vụ",
+          "status": "Đã có bản thảo",
+          "title": "Chi phí sản xuất Fine Robusta và bài toán tỷ lệ thu hồi tươi – nhân",
+          "angle": "Bắt đầu từ lượng nhân đạt chuẩn thu được trong một vụ. Giữ các khoản chi ở vườn và xưởng sơ chế riêng với chi phí rang.",
+          "primary": "D10.03",
+          "subjects": {
+            "D10.03": [
+              "Giá vốn",
+              "Tỷ lệ thu hồi",
+              "Năng suất",
+              "Chi phí chế biến"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Thực hành",
+          "status": "Đề xuất",
+          "title": "Từ phiếu mẻ rang đến giá vốn một túi cà phê",
+          "angle": "Nối khối lượng nhân đầu vào với lượng rang thực đóng túi, chi phí vận hành mẻ và bao bì. Để riêng phần hao hụt ở quầy pha.",
+          "primary": "D10.03",
+          "subjects": {
+            "D10.03": [
+              "Chi phí rang"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Hàng còn trong kho ảnh hưởng thế nào đến kết quả bán một lô rang?",
+          "angle": "Đối chiếu sổ nhập xuất với số túi đã bán, hàng mẫu và hàng còn lại. Tách giá vốn hàng đã bán khỏi tiền đã chi mua nhân.",
+          "primary": "D10.03",
+          "subjects": {
+            "D10.03": [
+              "Tồn kho",
+              "Biên lợi nhuận"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "06.5",
+      "stage": "06",
+      "title": "Đọc chi phí và doanh số của quán",
+      "reader": "Chủ quán và quản lý ca",
+      "question": "Từ một ly pha thử đến cuối ca bán, khoản chênh xuất hiện ở đâu?",
+      "ref": [
+        "06B"
+      ],
+      "next": "05.7",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "planId": "48",
+          "cluster": "kinh-te-chuoi",
+          "condition": "Chọn bài toán tính chi phí một ly để đi cùng máy tính. Thiết kế menu là nhu cầu khác. Đưa cả hai ra khỏi nhóm cupping.",
+          "status": "Chờ W4",
+          "title": "Tính giá vốn một ly cà phê sữa đá từ phiếu định lượng",
+          "angle": "Chờ đối soát giá mua, lượng dùng và hao hụt thực tế của một món. Tách chi phí nguyên liệu mỗi ly khỏi chi phí chung của quán.",
+          "primary": "D10.04",
+          "subjects": {
+            "D10.04": [
+              "COGS"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Tình huống",
+          "status": "Đề xuất",
+          "title": "Cuối ca hụt sữa và cốt cà phê, nên đối chiếu sổ nào?",
+          "angle": "So số ly bán, ly làm lại và lượng nguyên liệu bàn giao giữa hai ca. Tách lỗi ghi nhận khỏi vấn đề thiết bị hoặc phân công phục vụ. Dùng chung phiếu định lượng đã đối soát của bài mở tuyến.",
+          "primary": "D10.04",
+          "subjects": {
+            "D10.04": [
+              "Thiết bị",
+              "Nhân sự",
+              "SOP",
+              "Dịch vụ"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Món bán chạy có nên giữ trên thực đơn?",
+          "angle": "Đọc số ly bán cùng chi phí nguyên liệu và dữ liệu khuyến mãi theo từng món. Nêu dữ liệu còn thiếu trước khi đổi thực đơn. Dùng chung phiếu định lượng đã đối soát của bài mở tuyến.",
+          "primary": "D10.04",
+          "subjects": {
+            "D10.04": [
+              "Menu",
+              "Marketing dựa dữ liệu"
+            ]
+          }
+        }
+      ],
+      "tool": "54"
+    },
+    {
+      "id": "06.6",
+      "stage": "06",
+      "title": "Kiểm chứng lời giới thiệu về cà phê bền vững",
+      "reader": "Hợp tác xã và người mua cà phê",
+      "question": "Cần xem hồ sơ nào trước khi tin một tuyên bố về môi trường hoặc thu nhập?",
+      "ref": [
+        "06B"
+      ],
+      "next": "06.3",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Một chứng nhận cà phê cho biết gì về lô đang mua?",
+          "angle": "Đọc chủ thể, thời hạn và phạm vi chứng nhận. Phân biệt hồ sơ của đơn vị với chứng cứ đi kèm từng lô hàng.",
+          "primary": "D10.05",
+          "subjects": {
+            "D10.05": [
+              "Chứng nhận"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Hai báo cáo về nước và phát thải có đang tính cùng một đơn vị?",
+          "angle": "Đối chiếu sản lượng làm mẫu số và công đoạn được tính. Kiểm tra cách báo cáo ghi nhận cây trồng xen và việc tận dụng phụ phẩm.",
+          "primary": "D10.05",
+          "subjects": {
+            "D10.05": [
+              "Carbon/LCA",
+              "Nước",
+              "Nông lâm kết hợp",
+              "Kinh tế tuần hoàn"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "Đọc dữ liệu",
+          "status": "Đề xuất",
+          "title": "Giá mua tăng có đủ để kết luận thu nhập nhà vườn tăng?",
+          "angle": "So khoản tiền nhận được với sản lượng bán và công lao động trong cùng niên vụ. Đánh dấu phần chi phí gia đình chưa ghi nhận.",
+          "primary": "D10.05",
+          "subjects": {
+            "D10.05": [
+              "Lao động",
+              "Thu nhập"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Hồ sơ",
+          "planId": "47",
+          "cluster": "kinh-te-chuoi",
+          "condition": "Tách khỏi cupping. Chỉ làm khi có người theo dõi văn bản gốc, ngày hiệu lực và lịch rà soát. Không suy ra nghĩa vụ pháp lý từ bài tổng hợp cũ.",
+          "status": "Chờ W4",
+          "title": "EUDR và truy xuất cà phê, cần kiểm tra phiên bản văn bản nào?",
+          "angle": "Giữ bài chờ người theo dõi nguồn pháp lý gốc, mốc hiệu lực và lịch rà lại. Tách hồ sơ quy định khỏi bài giải thích đường đi của lô.",
+          "primary": "D10.05",
+          "subjects": {
+            "D10.05": [
+              "Quy định theo thời điểm"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "06.7",
+      "stage": "06",
+      "title": "Tìm dấu vết văn hóa qua cách uống cà phê",
+      "reader": "Người yêu cà phê và người kể chuyện ở quán",
+      "question": "Một món uống kể được gì về nơi chốn và thời kỳ nó xuất hiện?",
+      "ref": [
+        "06B"
+      ],
+      "next": "05.1",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Đề xuất",
+          "title": "Người Việt uống cà phê phin thế nào qua ảnh và thực đơn cũ?",
+          "angle": "Đọc ảnh, quảng cáo và thực đơn có mốc thời gian để tìm dấu vết thói quen uống. Dẫn sang tuyến pha chế khi cần công thức.",
+          "primary": "D10.06",
+          "subjects": {
+            "D10.06": [
+              "Việt Nam",
+              "Phin trong văn hóa"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Hồ sơ",
+          "status": "Đề xuất",
+          "title": "Cà phê sữa, cà phê trứng, cà phê muối đi vào thực đơn từ khi nào?",
+          "angle": "Lập dòng thời gian riêng cho từng món, phân biệt lời kể của quán với tư liệu có ngày tháng và những điểm còn tranh luận.",
+          "primary": "D10.06",
+          "subjects": {
+            "D10.06": [
+              "Cà phê sữa/trứng/muối"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "So sánh",
+          "status": "Đề xuất",
+          "title": "Một lần uống cà phê ở Việt Nam, Ý và Ethiopia có gì khác?",
+          "angle": "So ba trường hợp có bối cảnh cụ thể qua người pha, cách mời và không gian gặp gỡ. Nêu giới hạn khi kể về cả một nền văn hóa.",
+          "primary": "D10.06",
+          "subjects": {
+            "D10.06": [
+              "Italy",
+              "Ethiopia",
+              "Thế giới",
+              "Văn hóa quán"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "06.8",
+      "stage": "06",
+      "title": "Đọc nghiên cứu về cà phê, dinh dưỡng và sức khỏe",
+      "reader": "Người uống muốn kiểm tra thông tin sức khỏe",
+      "question": "Một nghiên cứu thực sự đo điều gì và kết quả có thể áp dụng cho ai?",
+      "ref": [
+        "06B"
+      ],
+      "next": "03.1",
+      "articles": [
+        {
+          "pos": 1,
+          "role": "Mở tuyến",
+          "status": "Chờ y khoa",
+          "title": "Một “tách cà phê” trong nghiên cứu được tính thế nào?",
+          "angle": "Chờ nguồn y khoa và người duyệt chuyên môn. Kiểm tra thể tích, thành phần đồ uống và cách xác định lượng caffeine trong từng nghiên cứu.",
+          "primary": "D10.08",
+          "subjects": {
+            "D10.08": [
+              "Thành phần đồ uống",
+              "Định lượng caffeine"
+            ],
+            "D10.07": [
+              "Sức khỏe (chỉ dựa nguồn y khoa)"
+            ]
+          }
+        },
+        {
+          "pos": 2,
+          "role": "Giải thích",
+          "status": "Chờ y khoa",
+          "title": "Nghiên cứu phân biệt chuyển hóa caffeine với cảm nhận của người uống ra sao?",
+          "angle": "Chờ rà soát y khoa. Tách chỉ số được đo khỏi cảm giác tự báo cáo và nêu giới hạn khi so sánh giữa các cá nhân.",
+          "primary": "D10.08",
+          "subjects": {
+            "D10.08": [
+              "Caffeine và chuyển hóa",
+              "Độ nhạy cá nhân"
+            ]
+          }
+        },
+        {
+          "pos": 3,
+          "role": "So sánh",
+          "status": "Chờ y khoa",
+          "title": "Nghiên cứu về caffeine và giấc ngủ đã quan sát hay thử nghiệm điều gì?",
+          "angle": "Chờ thẩm định hai nghiên cứu gốc. Đối chiếu cách chọn nhóm, thời điểm ghi nhận và cách đo giấc ngủ trước khi bàn về quan hệ nhân quả.",
+          "primary": "D10.08",
+          "subjects": {
+            "D10.08": [
+              "Giấc ngủ",
+              "Phân biệt quan sát và thử nghiệm"
+            ]
+          }
+        },
+        {
+          "pos": 4,
+          "role": "Đọc dữ liệu",
+          "status": "Chờ y khoa",
+          "title": "Tổng quan về cà phê và sức khỏe có bao gồm nhóm người mình quan tâm?",
+          "angle": "Chờ chuyên gia y khoa kiểm tra tiêu chí chọn nghiên cứu, nhóm bị loại và mức chắc chắn của bằng chứng. Không suy ra khuyến nghị cá nhân.",
+          "primary": "D10.08",
+          "subjects": {
+            "D10.08": [
+              "Tổng quan bằng chứng về sức khỏe",
+              "Nhóm đặc biệt"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

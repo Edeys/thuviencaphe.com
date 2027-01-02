@@ -5,7 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import CommandSearch from "@/components/ui/CommandSearch";
 import JsonLd from "@/components/seo/JsonLd";
-import { getAllArticles } from "@/lib/articles";
+import { RSS_ALTERNATE_TYPES } from "@/lib/metadata";
 import {
   buildOrganizationSchema,
   buildWebsiteSchema,
@@ -48,13 +48,13 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   alternates: {
-    canonical: "/",
-    types: {
-      "application/rss+xml": `${SITE_URL}/rss.xml`,
-    },
+    types: RSS_ALTERNATE_TYPES,
   },
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
@@ -101,14 +101,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const articles = getAllArticles().map((a) => ({
-    slug: a.slug,
-    title: a.title,
-    category: a.category,
-    excerpt: a.excerpt,
-    stage: a.stage,
-  }));
-
   const orgSchema = buildOrganizationSchema();
   const websiteSchema = buildWebsiteSchema();
 
@@ -130,7 +122,7 @@ export default function RootLayout({
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
-        <CommandSearch articles={articles} />
+        <CommandSearch />
         <GoogleAnalytics />
       </body>
     </html>

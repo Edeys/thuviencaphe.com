@@ -16,30 +16,32 @@ methods: []
 excerpt: "Cỡ sàng, số hạt lỗi và lỗi quy đổi trả lời ba câu hỏi khác nhau. Thử đọc một phiếu Robusta mẫu trước khi nhận hàng hoặc gửi rang thử."
 quickAnswer: "Cà phê nhân xanh là hạt cà phê đã qua sơ chế và xát vỏ bảo vệ, chưa rang. Để đọc phiếu lỗi, kiểm tra mã mẫu, khối lượng và hệ phân loại trước. Đọc riêng cỡ sàng, số hạt bất thường, tổng lỗi quy đổi và kết quả thử nếm."
 date: "2026-12-31"
-updatedAt: "2026-12-31"
-readTime: "5 phút đọc"
-coverImage: "/images/nhan-xanh.webp"
-coverAlt: "Minh họa bằng AI, khay men trắng đựng hạt cà phê chưa rang trên bàn gỗ."
-author: "Ban biên tập Thư Viện Cà Phê"
+updatedAt: "2027-01-02"
+readTime: "7 phút đọc"
+coverImage: "/images/coffee-sample-tins.webp"
+coverAlt: "Minh họa biên tập bằng AI: Ba túi mẫu màu bạc, xiên lấy mẫu, thẻ giấy và khay trắng trên bàn gỗ."
+author: "Xuân Lợi"
+authorId: "xuan-loi"
 reviewer: "Chờ rà soát phân loại nhân xanh"
 featured: false
 relatedSlugs: ["fine-robusta-la-gi","giai-phau-qua-ca-phe-va-co-che-so-che","cupping-va-ban-do-huong-vi-ca-phe"]
 takeaways:
-  - "Một tỷ lệ lọt sàng và một số lỗi quy đổi không cùng đơn vị."
-  - "Khi phiếu thiếu khối lượng mẫu hoặc tên quy trình, hãy xin bổ sung trước khi so lô."
+  - "Cỡ sàng mô tả kích thước, còn tỷ lệ giữ lại tính theo khối lượng mẫu."
+  - "Ghi cả số hạt nhặt được và cách quy đổi từng loại lỗi để người nhận hàng kiểm lại."
+  - "Giới hạn CQI năm 2019 gắn với khối lượng mẫu riêng cho nhân xanh và hạt rang."
 faq:
-  - q: "Sàng 18 có nghĩa là hạt không lỗi?"
-    a: "Không. Sàng phân cỡ theo lỗ sàng. Một hạt đủ lớn vẫn có thể bị vỡ hoặc đổi màu."
+  - q: "Sàng 18 có bảo đảm hạt không lỗi không?"
+    a: "Sàng 18 cho biết cỡ lỗ sàng dùng để phân loại hạt. Một hạt đủ lớn vẫn có thể bị sâu hoặc đổi màu. Muốn kiểm tra lỗi, hãy xem kết quả phân loại từng nhóm khuyết tật trên cùng mã mẫu."
   - q: "Sáu hạt có khuyết tật có phải sáu lỗi toàn phần?"
-    a: "Còn tùy loại khuyết tật và bảng quy đổi dùng trong giao dịch. Hãy yêu cầu cả số đếm gốc lẫn phép quy đổi."
+    a: "Sáu hạt có thể cho kết quả khác nhau tùy loại khuyết tật và bảng quy đổi đang dùng. Hãy xin số hạt từng nhóm, tên tài liệu và phép tính trước khi so với giới hạn của hạng mua bán."
   - q: "Có thể lấy kết quả của một mẫu để chứng nhận cả lô không?"
-    a: "Cần xem mẫu được lấy như thế nào, lô có đồng nhất không và quy định của chương trình đánh giá. Bảng minh họa dưới đây không cấp hạng cho lô hàng."
+    a: "Cần xem cách lấy mẫu có đại diện cho các bao trong lô và có đáp ứng quy trình đánh giá hay không. Một túi mẫu đã nhặt tay để trưng bày chỉ cho biết đặc điểm của phần hạt được chọn."
 references:
   - title: "TCVN 4193:2014 – Cà phê nhân, phạm vi và tài liệu viện dẫn"
     source: "Viện Tiêu chuẩn Chất lượng Việt Nam"
     url: "https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+4193%3A2014"
-  - title: "Fine Robusta Standards and Protocols, phần phân hạng nhân xanh"
-    source: "CQI (2019), tr. 10–11, tài liệu lịch sử do SCITH lưu"
+  - title: "Fine Robusta Standards and Protocols, phần phân hạng nhân xanh và mẫu rang"
+    source: "CQI (2019), tr. 8–11, tài liệu lịch sử do SCITH lưu"
     url: "https://www.scith.coffee/wp-content/uploads/2021/03/Fine-Robusta-Standards-Protocols.pdf#page=11"
   - title: "ISO 10470:2004, Green coffee — Defect reference chart"
     source: "ISO, phạm vi của bảng tham chiếu khuyết tật nhân xanh"
@@ -53,11 +55,27 @@ Bạn nhận một phiếu ghi “Robusta, sàng 18, bốn lỗi”. Con số b�
 
 ## Xác định mẫu đang nằm trên bàn
 
-Sau [sơ chế](/bai-viet/giai-phau-qua-ca-phe-va-co-che-so-che/), cà phê khô có thể còn nguyên vỏ quả hoặc còn vỏ trấu bao quanh hạt. Khi đã xát bỏ lớp bảo vệ đó, phần hạt chưa rang là **nhân xanh**. Từ “xanh” ở đây nói về trạng thái trước rang, khác với quả xanh chưa chín vào [ngày thu hoạch](/bai-viet/thu-hoach-ca-phe-do-chin-va-brix/).
+Cà phê nhân xanh là phần hạt đã tách vỏ quả và vỏ trấu, chưa rang. Màu xanh trong tên hàng chỉ trạng thái trước rang. Còn quả xanh lúc thu hoạch là quả chưa chín. Trên phiếu, hãy tìm thông tin mẫu được lấy ở công đoạn nào của [dây chuyền xay xát cà phê nhân](/bai-viet/quy-trinh-dry-mill-xay-xat-ca-phe-nhan/). Mẫu lấy trước máy tách màu và mẫu lấy ở cửa đóng bao có thể mang cùng mã đợt xát nhưng khác tỷ lệ hạt đổi màu.
 
 Ghi lại mã mẫu, mã lô, niên vụ, ngày lấy và khối lượng mẫu. Nếu bên bán gửi một túi đã nhặt tay để trưng bày, hãy hỏi thêm họ lấy mẫu từ những bao nào. Một phiếu rất chi tiết vẫn có thể mô tả một phần hàng khác với phần bạn sắp nhận.
 
-## Đọc riêng từng cột
+<GreenGradingSieveDiagram />
+
+Giả sử người bán chào một lô gồm hai mươi bao. Túi mẫu chỉ ghi tên trạm và ngày gửi. Cần hỏi phần nhân ấy lấy từ một bao vừa mở hay được gộp từ nhiều bao theo cách lấy mẫu hai bên đã thống nhất. Nếu một số bao thuộc đợt xát khác, ghi riêng mã từng đợt trước khi quyết định có thể gộp chúng hay không. Bài [phân biệt mẫu chào, mẫu giao và mẫu lưu](/bai-viet/mau-chao-hang-mau-giao-va-mau-luu/) giải thích mỗi loại mẫu còn giúp kiểm tra được điều gì sau khi hàng đã rời kho.
+
+## Sàng 18 cho biết điều gì về một lô hàng?
+
+<Term id="sang-18">Sàng 18</Term> theo hệ đánh số lỗ tròn có đường kính danh nghĩa 18/64 inch, xấp xỉ 7,14 mm. Kết quả quan trọng trên phiếu là tỷ lệ khối lượng được giữ lại. Nếu người bán chỉ ghi tên sàng, bạn chưa biết họ đang báo cỡ hàng theo hợp đồng hay kết quả sàng thực tế.
+
+Ví dụ minh họa, cân 300 g nhân để thử riêng trên một sàng. Sau khi sàng, phần giữ lại cân được 270 g, phần lọt cân được 30 g. Hai phần cộng lại đủ 300 g. Tỷ lệ giữ lại bằng 270 chia 300 rồi nhân 100, tức 90%. Kết quả này không có nghĩa 90% số hạt trên khay đạt cỡ. Những hạt lớn có thể đóng góp nhiều khối lượng hơn dù ít hơn về số lượng.
+
+Nếu dùng cả chồng sàng, hãy xem phiếu ghi lượng nằm riêng trên mỗi tầng hay lượng giữ lại cộng dồn. Chẳng hạn, 10% nằm ở sàng lớn hơn và 80% nằm riêng trên sàng 18 thì tổng phần từ sàng 18 trở lên là 90%. Cộng thêm 10% lần nữa vào cột đã cộng dồn sẽ làm sai kết quả.
+
+Hình dạng cũng ảnh hưởng cách hạt đi qua lỗ. Với [cà phê culi](/bai-viet/ca-phe-culi-la-gi/), cần xem hình dạng lỗ sàng mà hai bên thỏa thuận. Một hạt tròn lọt qua sàng của dòng hạt dẹt vẫn có thể là nhân nguyên vẹn. Sàng tách cỡ, còn máy tách theo tỷ trọng xử lý một đặc tính khác.
+
+## Đọc TCVN 4193:2014 và bảng khuyết tật ra sao?
+
+TCVN 4193:2014 áp dụng cho cà phê chè và cà phê vối. Hãy xác định đúng loại cà phê, hạng yêu cầu và phép thử trước khi so với giới hạn. Trong danh mục viện dẫn, TCVN 4807:2013 hướng dẫn phân tích cỡ hạt bằng sàng, còn TCVN 4808:2007 đề cập kiểm tra ngoại quan, xác định tạp chất lạ và khuyết tật. Một dòng kết quả sàng chỉ trả lời được phần đầu.
 
 <div className="table-wrap">
   <table>
@@ -73,7 +91,7 @@ Ghi lại mã mẫu, mã lô, niên vụ, ngày lấy và khối lượng mẫu.
   </table>
 </div>
 
-Ở Việt Nam, **TCVN 4193:2014** có phạm vi áp dụng cho cả cà phê chè và cà phê vối. Ngay trong danh mục tài liệu viện dẫn, bạn sẽ thấy hai phép kiểm tra riêng. TCVN 4807:2013 nói về phân tích cỡ hạt bằng sàng. TCVN 4808:2007 nói về ngoại quan, tạp chất lạ và khuyết tật. Hãy xem người bán đang dẫn kết quả của phép nào và đối chiếu đúng phiên bản được thỏa thuận.
+Một ví dụ về đơn vị đo là dòng “hạt vỡ 2% theo khối lượng”. Với phần thử 300 g, nhóm hạt vỡ cân được 6 g sẽ cho kết quả ấy. Nếu nhặt được sáu mảnh nhưng chưa cân, bạn không biết chúng chiếm bao nhiêu phần trăm khối lượng. Cũng chưa thể ghi sáu lỗi toàn phần vào phiếu của một hệ khác.
 
 ISO 10470:2004 cung cấp bảng tham chiếu khuyết tật của nhân xanh. Muốn kết luận đạt một hạng mua bán, cần biết hợp đồng viện dẫn tiêu chí nào. Không lấy cột đếm từ một hệ rồi áp giới hạn của hệ khác.
 
@@ -100,6 +118,18 @@ Giả sử nhận ba phiếu sau. Số trong hai cột cuối **đã được qu
 - **B** có tổng nhỏ hơn A nhưng vướng điều kiện nhóm 1. Cộng hai cột lại sẽ che mất điều này.
 - **C** cần bổ sung khối lượng mẫu. Đừng tự nhân đôi số lỗi của một mẫu nhỏ rồi coi như đã kiểm tra 350 g.
 
-## Trước khi ký nhận
+Theo chính tài liệu CQI năm 2019, người phân loại chỉ ghi số lỗi toàn phần nguyên sau khi tính theo từng loại. Nếu kết quả quy đổi của một dòng còn phần lẻ, bỏ phần lẻ theo hướng dẫn của hệ này và giữ số hạt ban đầu để tra lại. Đừng tự cộng các mảnh lẻ của những loại khuyết tật khác nhau cho tròn một lỗi.
 
-Xin bản có mã lô thống nhất, khối lượng, số đếm từng loại và cách quy đổi, kèm kết quả đo [độ ẩm cà phê nhân và hoạt độ nước](/bai-viet/do-am-ca-phe-nhan/) nếu lô chuẩn bị lưu kho dài ngày. Giữ một phần mẫu đối chiếu nếu hai bên đã thỏa thuận việc đó. Cuối cùng, đặt kết quả vật lý cạnh [ghi chú thử nếm](/bai-viet/cupping-va-ban-do-huong-vi-ca-phe/). Phiếu lỗi giúp trả lời điều gì đã được quan sát trên mẫu hạt. Câu hỏi lô ấy có phù hợp với cách pha của bạn cần một lần nếm riêng.
+Mẫu rang có phép đếm riêng. Tài liệu trên cho phép tối đa ba <Term id="quaker">hạt quaker</Term> trong mẫu rang 100 g ở hạng Fine. Hãy ghi khối lượng mẫu rang ngay cạnh kết quả đó. Nếu phiếu ghi “ba hạt nhạt màu” trong khay 50 g, chưa thể khẳng định đạt giới hạn nói trên. Cần đánh giá đúng phần thử theo tài liệu. Các con số này thuộc bộ quy trình lịch sử của CQI, không dùng để điền cột phân hạng theo TCVN.
+
+## Trước khi ký nhận, xử lý thế nào nếu phiếu và hàng khác nhau?
+
+Khi thấy chênh lệch, hãy kiểm tra mã và phương pháp trước khi kết luận hàng sai hạng. Đặt <Term id="coa">COA</Term> của bên bán cạnh phiếu nhận tại kho. Ở mỗi dòng, đánh dấu đâu là yêu cầu, đâu là số đo và ai thực hiện. Hướng dẫn [đọc phiếu phân tích nhân xanh](/bai-viet/cach-doc-phieu-phan-tich-coa-nhan-xanh/) giúp đối chiếu đơn vị và cách ghi giới hạn.
+
+Giả sử bên bán báo 90% trên sàng 18, kho nhận ghi 84%. Nếu bên bán cộng cả phần nằm trên sàng lớn hơn mà kho chỉ cân riêng tầng 18, hãy lấy bảng cân từng tầng để tính lại. Khi cách tính giống nhau mà chênh lệch vẫn còn, so tiếp loại sàng, tình trạng sàng, cách chia phần thử và mã các bao được lấy mẫu.
+
+Nếu hai bên cùng kiểm lại, giữ riêng phần nhân đã nhặt lỗi, chụp ảnh từng nhóm cạnh mã mẫu và ghi rõ ai phân loại. Với một hạt gây tranh luận, đối chiếu tiêu chí mô tả và hình mẫu của đúng bộ tài liệu rồi mới sửa số đếm. Lưu cả phiếu ban đầu và phiếu đã thống nhất để lần giao kế tiếp có căn cứ so sánh.
+
+Cuối cùng, ghi kết luận theo từng phép thử. Có thể xác nhận tỷ lệ giữ trên sàng đã khớp, đồng thời để mở kết quả lỗi nhóm 2 vì thiếu số đếm gốc. Cách ghi này cho người nhận ca biết chính xác phải kiểm lại dòng nào trước khi đưa lô vào rang.
+
+Để nối liền mạch kiến thức liên quan trong chuỗi giá trị cà phê, bạn đọc có thể đối chiếu thêm [mặt cắt quả cà phê và cơ chế các phương pháp sơ chế](/bai-viet/giai-phau-qua-ca-phe-va-co-che-so-che/), [tiêu chí thu hoạch quả chín và đọc độ Brix](/bai-viet/thu-hoach-ca-phe-do-chin-va-brix/) và [quy trình cupping và bản đồ hương vị cà phê](/bai-viet/cupping-va-ban-do-huong-vi-ca-phe/).

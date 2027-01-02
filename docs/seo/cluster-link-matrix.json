@@ -1,0 +1,2344 @@
+{
+  "generatedAt": "2027-01-02",
+  "totalArticles": 168,
+  "edges": 824,
+  "minInbound": 2,
+  "nodes": [
+    {
+      "slug": "arabica-cau-dat",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "atlas-vung-trong",
+      "role": "spoke",
+      "out": [
+        "ho-so-vung-trong-ca-phe-can-thong-tin-gi",
+        "ten-khoa-hoc-cay-ca-phe-coffea-liberica",
+        "vung-ca-phe-dak-nong",
+        "ca-phe-son-la-va-tay-bac",
+        "so-sanh-arabica-va-robusta",
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen"
+      ],
+      "inCount": 6
+    },
+    {
+      "slug": "ban-do-theo-doi-sau-benh-vuon-ca-phe",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "spoke",
+      "out": [
+        "ten-vung-va-trang-trai-ca-phe-brazil",
+        "nang-suat-va-so-cong-thu-hai-ca-phe",
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "di-tham-vuon-ca-phe-ghi-gi-la-qua-re"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "ban-giao-cuoi-ca-ve-sinh-va-bao-tri-may",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "espresso-thiet-bi",
+      "role": "spoke",
+      "out": [
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "cach-pha-cold-brew-tai-nha",
+        "quy-trinh-ca-phe-hoa-tan-va-uong-lien-rtd",
+        "gio-cao-diem-quay-hao-ca-phe-o-dau"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "ban-tin-gia-ca-phe-dang-noi-loai-hang-nao",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "kinh-te-chuoi",
+      "role": "spoke",
+      "out": [
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "so-sanh-hai-chao-gia-robusta-khac-nhau",
+        "lo-ca-phe-doi-tay-tu-vuon-den-quan",
+        "hang-ton-kho-anh-huong-gia-von-lo-rang"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "bang-chung-nghien-cuu-men-tren-robusta",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "khoa-hoc-len-men-vi-sinh",
+      "role": "spoke",
+      "out": [
+        "len-men-yem-khi-siaf-va-carbonic-maceration",
+        "len-men-ca-phe-ph-brix-nhiet-do",
+        "doc-nghien-cuu-huong-vi-sau-so-che",
+        "chan-doan-loi-vi-ca-phe-cupping"
+      ],
+      "inCount": 9
+    },
+    {
+      "slug": "bang-phan-tich-duong-nhan-xanh-va-vi-ngot",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "spoke",
+      "out": [
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "quy-trinh-dry-mill-xay-xat-ca-phe-nhan",
+        "nhan-dien-loi-nhan-xanh-tren-cung-bo-mau",
+        "so-sanh-thanh-phan-nhan-xanh-theo-so-che",
+        "theo-doi-tuoi-nhan-xanh-trong-kho"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "bon-lan-cho-ca-phe",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "spoke",
+      "out": [
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "giong-ca-phe-tr4-tr9-trs1-wasi",
+        "ky-thuat-trong-ca-phe-da-than-tha-dot"
+      ],
+      "inCount": 6
+    },
+    {
+      "slug": "ca-phe-culi-la-gi",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "spoke",
+      "out": [
+        "so-sanh-arabica-va-robusta",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "hoa-hoc-va-cau-truc-nhan-xanh-ca-phe",
+        "ca-phe-moc-va-cach-phan-biet"
+      ],
+      "inCount": 4
+    },
+    {
+      "slug": "ca-phe-dong-chai-uong-lien-va-pha-loang",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "espresso-thiet-bi",
+      "role": "spoke",
+      "out": [
+        "cold-brew-la-gi",
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "so-sanh-ristretto-va-lungo-espresso",
+        "ca-phe-hoa-tan-say-phun-va-say-dong-kho",
+        "kiem-tra-han-dung-mot-chai-ca-phe-rtd"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "ca-phe-hoa-tan-say-phun-va-say-dong-kho",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "espresso-thiet-bi",
+      "role": "spoke",
+      "out": [
+        "quy-trinh-ca-phe-hoa-tan-va-uong-lien-rtd",
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "chinh-co-xay-ca-phe",
+        "ca-phe-dong-chai-uong-lien-va-pha-loang",
+        "espresso-chay-lech-kiem-banh-bot-hay-co-xay"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "ca-phe-honey-la-gi-quy-trinh-so-che",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "so-che-natural-honey-washed",
+      "role": "spoke",
+      "out": [
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "len-men-ca-phe-ph-brix-nhiet-do",
+        "do-am-ca-phe-nhan",
+        "quy-trinh-dry-mill-xay-xat-ca-phe-nhan",
+        "bang-chung-nghien-cuu-men-tren-robusta"
+      ],
+      "inCount": 6
+    },
+    {
+      "slug": "ca-phe-hut-am-lai-sau-dem-co-suong",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "phoi-say-bao-quan-ota",
+      "role": "spoke",
+      "out": [
+        "hai-gian-phoi-ca-phe-lech-so-can",
+        "hai-mot-luot-hay-nhieu-dot-ca-phe",
+        "so-sanh-gian-phoi-va-may-say-ca-phe",
+        "do-am-ca-phe-nhan"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "ca-phe-moc-va-cach-phan-biet",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "ca-phe-moc-nguyen-chat",
+      "role": "hub",
+      "out": [
+        "ca-phe-culi-la-gi",
+        "hoa-hoc-va-cau-truc-nhan-xanh-ca-phe",
+        "degas-va-bao-quan-ca-phe-sau-rang",
+        "chung-nhan-ca-phe-ben-vung-cho-biet-gi",
+        "doc-nhan-tui-ca-phe-hat",
+        "cac-muc-do-rang-ca-phe-light-medium-dark",
+        "fine-robusta-la-gi",
+        "hoa-hoc-rang-ca-phe-maillard-va-first-crack",
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le"
+      ],
+      "inCount": 9
+    },
+    {
+      "slug": "ca-phe-nhan-ve-khac-mau-chao-kiem-tu-dau",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "spoke",
+      "out": [
+        "cach-doc-phieu-phan-tich-coa-nhan-xanh",
+        "hai-lo-cung-co-sang-khac-nhau-chi-tieu-nao",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "ca-phe-moc-va-cach-phan-biet"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "ca-phe-son-la-va-tay-bac",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "atlas-vung-trong",
+      "role": "spoke",
+      "out": [
+        "cach-tra-vung-ca-phe-tren-ban-do-the-gioi",
+        "ho-so-vung-trong-ca-phe-can-thong-tin-gi",
+        "so-che-washed-che-bien-uot-ca-phe",
+        "arabica-cau-dat",
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen"
+      ],
+      "inCount": 4
+    },
+    {
+      "slug": "ca-phe-sua-trung-muoi-vao-thuc-don-khi-nao",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "cupping-cam-quan",
+      "role": "spoke",
+      "out": [
+        "uong-ca-phe-o-viet-nam-y-va-ethiopia",
+        "lich-su-nguoi-viet-uong-ca-phe-phin",
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "chan-doan-loi-vi-ca-phe-cupping"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "ca-phe-trung-ha-noi-va-van-hoa-ca-phe-viet",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "ca-phe-phin-do-uong-viet",
+      "role": "spoke",
+      "out": [
+        "ty-le-pha-ca-phe-sua-da",
+        "lich-su-nguoi-viet-uong-ca-phe-phin",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+        "doi-sua-va-them-kem-lam-khac-ly-ca-phe",
+        "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le",
+        "cach-pha-ca-phe-muoi"
+      ],
+      "inCount": 4
+    },
+    {
+      "slug": "cac-muc-do-rang-ca-phe-light-medium-dark",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "hoa-hoc-muc-do-rang",
+      "role": "spoke",
+      "out": [
+        "ca-phe-moc-va-cach-phan-biet",
+        "hoa-hoc-rang-ca-phe-maillard-va-first-crack",
+        "nguyen-ly-may-rang-ca-phe",
+        "cach-doc-bieu-do-va-ho-so-rang-ca-phe",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+        "degas-va-bao-quan-ca-phe-sau-rang"
+      ],
+      "inCount": 8
+    },
+    {
+      "slug": "cach-doc-bieu-do-va-ho-so-rang-ca-phe",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "ky-thuat-loi-rang",
+      "role": "hub",
+      "out": [
+        "nguyen-ly-may-rang-ca-phe",
+        "hoa-hoc-rang-ca-phe-maillard-va-first-crack",
+        "cac-muc-do-rang-ca-phe-light-medium-dark",
+        "loi-rang-fine-robusta"
+      ],
+      "inCount": 10
+    },
+    {
+      "slug": "cach-doc-phieu-phan-tich-coa-nhan-xanh",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "hub",
+      "out": [
+        "mau-chao-hang-mau-giao-va-mau-luu",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "fine-robusta-la-gi",
+        "do-am-ca-phe-nhan"
+      ],
+      "inCount": 7
+    },
+    {
+      "slug": "cach-pha-ca-phe-muoi",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "ca-phe-phin-do-uong-viet",
+      "role": "spoke",
+      "out": [
+        "doi-sua-va-them-kem-lam-khac-ly-ca-phe",
+        "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+        "ty-le-pha-ca-phe-sua-da",
+        "tinh-gia-von-do-uong",
+        "ca-phe-moc-va-cach-phan-biet"
+      ],
+      "inCount": 8
+    },
+    {
+      "slug": "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "ca-phe-phin-do-uong-viet",
+      "role": "spoke",
+      "out": [
+        "lich-su-nguoi-viet-uong-ca-phe-phin",
+        "ca-phe-moc-va-cach-phan-biet",
+        "cach-pha-ca-phe-muoi",
+        "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le",
+        "chinh-co-xay-ca-phe",
+        "phieu-cong-thuc-chuan-hoa-quay-barista"
+      ],
+      "inCount": 18
+    },
+    {
+      "slug": "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "ca-phe-phin-do-uong-viet",
+      "role": "hub",
+      "out": [
+        "cach-pha-cold-brew-tai-nha",
+        "cach-pha-v60",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+        "chinh-co-xay-ca-phe",
+        "doi-sua-va-them-kem-lam-khac-ly-ca-phe",
+        "phieu-cong-thuc-chuan-hoa-quay-barista",
+        "cach-pha-ca-phe-muoi",
+        "cold-brew-la-gi"
+      ],
+      "inCount": 13
+    },
+    {
+      "slug": "cach-pha-cold-brew-tai-nha",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "cold-brew-pha-thu-cong",
+      "role": "spoke",
+      "out": [
+        "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le",
+        "cold-brew-la-gi",
+        "co-che-hoa-tan-va-khuech-tan-chiet-xuat",
+        "cach-pha-v60",
+        "chinh-co-xay-ca-phe"
+      ],
+      "inCount": 4
+    },
+    {
+      "slug": "cach-pha-v60",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "cold-brew-pha-thu-cong",
+      "role": "hub",
+      "out": [
+        "nuoc-di-qua-lop-bot-trong-pheu-pha-loc",
+        "chinh-co-xay-ca-phe",
+        "nuoc-pha-ca-phe-tds-do-cung-do-kiem",
+        "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le"
+      ],
+      "inCount": 8
+    },
+    {
+      "slug": "cach-tra-vung-ca-phe-tren-ban-do-the-gioi",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "atlas-vung-trong",
+      "role": "hub",
+      "out": [
+        "ho-so-vung-trong-ca-phe-can-thong-tin-gi",
+        "so-sanh-arabica-va-robusta",
+        "arabica-cau-dat",
+        "ca-phe-son-la-va-tay-bac"
+      ],
+      "inCount": 5
+    },
+    {
+      "slug": "caffeine-va-axit-chlorogenic-nhan-xanh",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "spoke",
+      "out": [
+        "hoa-hoc-va-cau-truc-nhan-xanh-ca-phe",
+        "quy-trinh-dry-mill-xay-xat-ca-phe-nhan",
+        "so-sanh-thanh-phan-nhan-xanh-theo-so-che",
+        "cold-brew-la-gi",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "hub",
+      "out": [
+        "thu-hoach-ca-phe-do-chin-va-brix",
+        "bon-lan-cho-ca-phe",
+        "ky-thuat-trong-ca-phe-da-than-tha-dot",
+        "so-sanh-chenh-lech-nang-suat-hai-thua"
+      ],
+      "inCount": 18
+    },
+    {
+      "slug": "chan-doan-khach-bao-ly-ca-phe-qua-dam",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "espresso-thiet-bi",
+      "role": "spoke",
+      "out": [
+        "phieu-cong-thuc-chuan-hoa-quay-barista",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "kiem-tra-han-dung-mot-chai-ca-phe-rtd",
+        "gio-cao-diem-quay-hao-ca-phe-o-dau"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "chan-doan-loi-vi-ca-phe-cupping",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "cupping-cam-quan",
+      "role": "spoke",
+      "out": [
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "do-am-ca-phe-nhan",
+        "bang-chung-nghien-cuu-men-tren-robusta",
+        "loi-rang-fine-robusta",
+        "cac-muc-do-rang-ca-phe-light-medium-dark",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi"
+      ],
+      "inCount": 7
+    },
+    {
+      "slug": "chi-phi-nang-luong-moi-kg-nuoc-say-ca-phe",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "phoi-say-bao-quan-ota",
+      "role": "spoke",
+      "out": [
+        "so-sanh-gian-phoi-va-may-say-ca-phe",
+        "doc-so-can-va-duong-cong-lam-kho-ca-phe",
+        "mot-ro-qua-co-dai-dien-ca-xe-ca-phe",
+        "do-am-ca-phe-nhan"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "kinh-te-chuoi",
+      "role": "hub",
+      "out": [
+        "thu-hoach-ca-phe-do-chin-va-brix",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "lo-ca-phe-doi-tay-tu-vuon-den-quan",
+        "tinh-gia-von-do-uong",
+        "quy-dinh-eudr-va-truy-xuat-nguon-goc-ca-phe",
+        "chung-nhan-ca-phe-ben-vung-cho-biet-gi",
+        "fine-robusta-la-gi",
+        "vung-ca-phe-dak-nong"
+      ],
+      "inCount": 18
+    },
+    {
+      "slug": "chinh-co-xay-ca-phe",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "espresso-thiet-bi",
+      "role": "spoke",
+      "out": [
+        "chon-may-pha-ca-phe-gia-dinh",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+        "cach-pha-v60",
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "nuoc-di-qua-lop-bot-trong-pheu-pha-loc",
+        "hieu-suat-chiet-xuat-ca-phe",
+        "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le"
+      ],
+      "inCount": 11
+    },
+    {
+      "slug": "chon-may-pha-ca-phe-gia-dinh",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "espresso-thiet-bi",
+      "role": "spoke",
+      "out": [
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "turbo-shot-6-bar-tren-fine-robusta",
+        "chinh-co-xay-ca-phe",
+        "nuoc-pha-ca-phe-tds-do-cung-do-kiem"
+      ],
+      "inCount": 6
+    },
+    {
+      "slug": "chuan-bi-va-chon-cach-so-che-ca-phe",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "so-che-natural-honey-washed",
+      "role": "spoke",
+      "out": [
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "ca-phe-honey-la-gi-quy-trinh-so-che",
+        "so-sanh-wet-hulled-va-semi-washed",
+        "len-men-ca-phe-ph-brix-nhiet-do"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "chung-nhan-ca-phe-ben-vung-cho-biet-gi",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "kinh-te-chuoi",
+      "role": "hub",
+      "out": [
+        "quy-dinh-eudr-va-truy-xuat-nguon-goc-ca-phe",
+        "doc-nhan-tui-ca-phe-hat",
+        "lo-ca-phe-doi-tay-tu-vuon-den-quan",
+        "fine-robusta-la-gi"
+      ],
+      "inCount": 9
+    },
+    {
+      "slug": "co-che-hoa-tan-va-khuech-tan-chiet-xuat",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "nuoc-pha-chiet-xuat",
+      "role": "hub",
+      "out": [
+        "chinh-co-xay-ca-phe",
+        "cold-brew-la-gi",
+        "nuoc-pha-ca-phe-tds-do-cung-do-kiem",
+        "hieu-suat-chiet-xuat-ca-phe"
+      ],
+      "inCount": 8
+    },
+    {
+      "slug": "co-fermentation-va-infusion-tren-nhan",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "khoa-hoc-len-men-vi-sinh",
+      "role": "spoke",
+      "out": [
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "len-men-ca-phe-ph-brix-nhiet-do",
+        "mui-la-trong-lo-ca-phe-can-hoi-xuong-gi",
+        "doc-mo-ta-so-che-nhieu-giai-doan"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "cold-brew-la-gi",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "cold-brew-pha-thu-cong",
+      "role": "hub",
+      "out": [
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+        "co-che-hoa-tan-va-khuech-tan-chiet-xuat",
+        "quy-trinh-ca-phe-hoa-tan-va-uong-lien-rtd",
+        "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le",
+        "cach-pha-cold-brew-tai-nha"
+      ],
+      "inCount": 11
+    },
+    {
+      "slug": "conilon-robusta-va-canephora-khac-nhau",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "giong-ca-phe-vn",
+      "role": "spoke",
+      "out": [
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "lien-he-typica-bourbon-caturra-catuai",
+        "lich-su-cay-ca-phe-den-viet-nam",
+        "ca-phe-son-la-va-tay-bac"
+      ],
+      "inCount": 4
+    },
+    {
+      "slug": "cung-mot-coc-hai-lan-nem-vi-sao-khac",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "cupping-cam-quan",
+      "role": "spoke",
+      "out": [
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "ngui-thay-cam-uong-thay-chua-ghi-o-dau",
+        "dam-sanh-hay-chat-cam-giac-mieng-ca-phe",
+        "hai-nguoi-cupping-cham-khac-nhau-kiem-gi",
+        "dung-banh-xe-huong-vi-mo-ta-cu-the"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "cuoi-ca-hut-sua-va-cot-ca-phe-doi-chieu",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "kinh-te-chuoi",
+      "role": "spoke",
+      "out": [
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "mon-ban-chay-co-nen-giu-tren-thuc-don",
+        "hang-ton-kho-anh-huong-gia-von-lo-rang",
+        "gia-mua-tang-co-tang-thu-nhap-nha-vuon"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "cupping-va-ban-do-huong-vi-ca-phe",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "cupping-cam-quan",
+      "role": "hub",
+      "out": [
+        "doc-nghien-cuu-huong-vi-sau-so-che",
+        "hoa-hoc-rang-ca-phe-maillard-va-first-crack",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "fine-robusta-la-gi",
+        "chan-doan-loi-vi-ca-phe-cupping",
+        "doc-phieu-cva-va-cqi-robusta",
+        "giai-phau-qua-ca-phe-va-co-che-so-che"
+      ],
+      "inCount": 22
+    },
+    {
+      "slug": "dam-sanh-hay-chat-cam-giac-mieng-ca-phe",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "cupping-cam-quan",
+      "role": "spoke",
+      "out": [
+        "ngui-thay-cam-uong-thay-chua-ghi-o-dau",
+        "dung-banh-xe-huong-vi-mo-ta-cu-the",
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "cung-mot-coc-hai-lan-nem-vi-sao-khac"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "danh-gia-lo-nhan-moi-truoc-me-rang-thu",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "may-rang-ca-phe-moc",
+      "role": "hub",
+      "out": [
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "do-am-ca-phe-nhan",
+        "nguyen-ly-may-rang-ca-phe",
+        "cach-doc-bieu-do-va-ho-so-rang-ca-phe"
+      ],
+      "inCount": 7
+    },
+    {
+      "slug": "decaf-la-gi-quy-trinh-khu-caffeine",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "hub",
+      "out": [
+        "hoa-hoc-va-cau-truc-nhan-xanh-ca-phe",
+        "ca-phe-moc-va-cach-phan-biet",
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "quy-trinh-ca-phe-hoa-tan-va-uong-lien-rtd",
+        "so-sanh-arabica-va-robusta"
+      ],
+      "inCount": 4
+    },
+    {
+      "slug": "degas-va-bao-quan-ca-phe-sau-rang",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "hoa-hoc-muc-do-rang",
+      "role": "spoke",
+      "out": [
+        "hoa-hoc-rang-ca-phe-maillard-va-first-crack",
+        "cac-muc-do-rang-ca-phe-light-medium-dark",
+        "nguyen-ly-may-rang-ca-phe",
+        "cach-doc-bieu-do-va-ho-so-rang-ca-phe",
+        "danh-gia-lo-nhan-moi-truoc-me-rang-thu",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le"
+      ],
+      "inCount": 4
+    },
+    {
+      "slug": "di-tham-vuon-ca-phe-ghi-gi-la-qua-re",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "spoke",
+      "out": [
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "ban-do-theo-doi-sau-benh-vuon-ca-phe",
+        "du-bao-nang-suat-ca-phe-sau-han-mua-lon",
+        "so-sanh-robusta-uganda-va-an-do"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "do-am-ca-phe-nhan",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "phoi-say-bao-quan-ota",
+      "role": "hub",
+      "out": [
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "quy-trinh-dry-mill-xay-xat-ca-phe-nhan",
+        "cach-doc-phieu-phan-tich-coa-nhan-xanh",
+        "specialty-coffee-la-gi-chuan-sca",
+        "danh-gia-lo-nhan-moi-truoc-me-rang-thu",
+        "ca-phe-honey-la-gi-quy-trinh-so-che",
+        "chan-doan-loi-vi-ca-phe-cupping",
+        "giai-phau-qua-ca-phe-va-co-che-so-che"
+      ],
+      "inCount": 14
+    },
+    {
+      "slug": "do-tds-ca-phe-ra-hai-so-tin-so-nao",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "nuoc-pha-chiet-xuat",
+      "role": "spoke",
+      "out": [
+        "nuoc-pha-ca-phe-tds-do-cung-do-kiem",
+        "co-che-hoa-tan-va-khuech-tan-chiet-xuat",
+        "cach-pha-v60",
+        "hao-hut-bot-giu-trong-may-xay-ca-phe",
+        "hieu-suat-chiet-xuat-ca-phe"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "doc-ket-qua-khao-nghiem-giong-ca-phe",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "giong-ca-phe-vn",
+      "role": "spoke",
+      "out": [
+        "vung-ca-phe-dak-nong",
+        "giong-ca-phe-tr4-tr9-trs1-wasi",
+        "doi-chieu-nguon-giong-hai-lo-gesha",
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "doc-mau-rang-tren-hat-ca-phe-decaf",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "may-rang-ca-phe-moc",
+      "role": "spoke",
+      "out": [
+        "danh-gia-lo-nhan-moi-truoc-me-rang-thu",
+        "cach-doc-bieu-do-va-ho-so-rang-ca-phe",
+        "nguyen-ly-may-rang-ca-phe",
+        "phoi-tron-blend-rang-chung-hay-rang-rieng"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "doc-mo-ta-so-che-nhieu-giai-doan",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "khoa-hoc-len-men-vi-sinh",
+      "role": "spoke",
+      "out": [
+        "hai-lo-cung-thoi-gian-len-men-co-so-duoc",
+        "len-men-ca-phe-ph-brix-nhiet-do",
+        "co-fermentation-va-infusion-tren-nhan",
+        "do-am-ca-phe-nhan",
+        "mui-la-trong-lo-ca-phe-can-hoi-xuong-gi"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "doc-nghien-cuu-huong-vi-sau-so-che",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "khoa-hoc-len-men-vi-sinh",
+      "role": "hub",
+      "out": [
+        "len-men-ca-phe-ph-brix-nhiet-do",
+        "hoa-hoc-va-cau-truc-nhan-xanh-ca-phe",
+        "bang-chung-nghien-cuu-men-tren-robusta",
+        "cupping-va-ban-do-huong-vi-ca-phe"
+      ],
+      "inCount": 10
+    },
+    {
+      "slug": "doc-nhan-ca-phe-ethiopia-va-kenya",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "atlas-vung-trong",
+      "role": "spoke",
+      "out": [
+        "cach-tra-vung-ca-phe-tren-ban-do-the-gioi",
+        "ho-so-vung-trong-ca-phe-can-thong-tin-gi",
+        "so-sanh-robusta-uganda-va-an-do",
+        "lich-su-cay-ca-phe-den-viet-nam"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "doc-nhan-tui-ca-phe-hat",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "ca-phe-moc-nguyen-chat",
+      "role": "spoke",
+      "out": [
+        "ca-phe-moc-va-cach-phan-biet",
+        "ca-phe-culi-la-gi",
+        "degas-va-bao-quan-ca-phe-sau-rang",
+        "chung-nhan-ca-phe-ben-vung-cho-biet-gi",
+        "quy-dinh-eudr-va-truy-xuat-nguon-goc-ca-phe",
+        "cac-muc-do-rang-ca-phe-light-medium-dark",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le"
+      ],
+      "inCount": 4
+    },
+    {
+      "slug": "doc-nhan-vung-ca-phe-indonesia",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "atlas-vung-trong",
+      "role": "spoke",
+      "out": [
+        "ho-so-vung-trong-ca-phe-can-thong-tin-gi",
+        "arabica-cau-dat",
+        "lich-thu-hoach-ca-phe-colombia-trung-my",
+        "doi-chieu-nguon-giong-hai-lo-gesha"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "doc-phieu-cva-va-cqi-robusta",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "cupping-cam-quan",
+      "role": "spoke",
+      "out": [
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "fine-robusta-la-gi",
+        "specialty-coffee-la-gi-chuan-sca",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "chan-doan-loi-vi-ca-phe-cupping"
+      ],
+      "inCount": 5
+    },
+    {
+      "slug": "doc-phieu-xet-nghiem-dat-vuon-ca-phe",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "spoke",
+      "out": [
+        "la-ca-phe-vang-kiem-tra-gi-truoc",
+        "tuoi-bec-hay-nho-giot-cho-vuon-ca-phe",
+        "phieu-nhan-lo-cay-ghep-vuon-uom",
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "tu-chum-hoa-den-qua-ca-phe-chin"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "doc-so-can-va-duong-cong-lam-kho-ca-phe",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "phoi-say-bao-quan-ota",
+      "role": "spoke",
+      "out": [
+        "thu-hoach-ca-phe-do-chin-va-brix",
+        "hai-gian-phoi-ca-phe-lech-so-can",
+        "ca-phe-hut-am-lai-sau-dem-co-suong",
+        "do-am-ca-phe-nhan",
+        "chi-phi-nang-luong-moi-kg-nuoc-say-ca-phe"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "doi-bo-loc-nuoc-pha-ca-phe-so-sanh",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "nuoc-pha-chiet-xuat",
+      "role": "spoke",
+      "out": [
+        "nuoc-pha-ca-phe-tds-do-cung-do-kiem",
+        "chon-may-pha-ca-phe-gia-dinh",
+        "hao-hut-bot-giu-trong-may-xay-ca-phe",
+        "co-che-hoa-tan-va-khuech-tan-chiet-xuat",
+        "do-tds-ca-phe-ra-hai-so-tin-so-nao"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "doi-chieu-nguon-giong-hai-lo-gesha",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "giong-ca-phe-vn",
+      "role": "spoke",
+      "out": [
+        "ghi-catimor-tren-phieu-lo-da-du-chua",
+        "doc-ket-qua-khao-nghiem-giong-ca-phe",
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "giong-ca-phe-xanh-lun"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "doi-chieu-phieu-kiem-nghiem-lo-nhan-xanh",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "spoke",
+      "out": [
+        "cach-doc-phieu-phan-tich-coa-nhan-xanh",
+        "mau-chao-hang-mau-giao-va-mau-luu",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "theo-doi-tuoi-nhan-xanh-trong-kho"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "doi-sua-va-them-kem-lam-khac-ly-ca-phe",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "ca-phe-phin-do-uong-viet",
+      "role": "hub",
+      "out": [
+        "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le",
+        "ty-le-pha-ca-phe-sua-da",
+        "ca-phe-trung-ha-noi-va-van-hoa-ca-phe-viet",
+        "cach-pha-ca-phe-muoi"
+      ],
+      "inCount": 7
+    },
+    {
+      "slug": "doi-tu-phin-nho-sang-phin-lon",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "ca-phe-phin-do-uong-viet",
+      "role": "spoke",
+      "out": [
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+        "hieu-suat-chiet-xuat-ca-phe",
+        "ty-le-pha-ca-phe-sua-da",
+        "doi-sua-va-them-kem-lam-khac-ly-ca-phe"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "doi-tu-v60-sang-kalita-chemex-melitta",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "cold-brew-pha-thu-cong",
+      "role": "spoke",
+      "out": [
+        "cach-pha-v60",
+        "loc-giay-va-luoi-kim-loai-pha-ca-phe",
+        "hai-lan-pha-loc-cung-gio-vi-sao-khac-vi",
+        "french-press-aeropress-clever-va-siphon",
+        "cold-brew-la-gi",
+        "sua-thuc-vat-pha-ca-phe-so-vi-va-bot"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "du-bao-nang-suat-ca-phe-sau-han-mua-lon",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "spoke",
+      "out": [
+        "doc-nhan-ca-phe-ethiopia-va-kenya",
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "di-tham-vuon-ca-phe-ghi-gi-la-qua-re",
+        "vuon-ca-phe-trong-xen-va-trong-thuan",
+        "nang-suat-va-so-cong-thu-hai-ca-phe"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "dung-banh-xe-huong-vi-mo-ta-cu-the",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "cupping-cam-quan",
+      "role": "spoke",
+      "out": [
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "hai-nguoi-cupping-cham-khac-nhau-kiem-gi",
+        "cung-mot-coc-hai-lan-nem-vi-sao-khac",
+        "phep-thu-tam-giac-hay-so-hai-mau-ca-phe"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "duong-pectin-va-tien-chat-huong-ca-phe",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "khoa-hoc-len-men-vi-sinh",
+      "role": "spoke",
+      "out": [
+        "len-men-ca-phe-ph-brix-nhiet-do",
+        "so-che-natural-ca-phe-kho-nguyen-qua",
+        "ten-vi-sinh-vat-trong-bao-cao-so-che",
+        "hai-lo-cung-thoi-gian-len-men-co-so-duoc",
+        "nem-nam-coc-mot-me-co-tinh-nam-lan-thu"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "duong-ror-gay-khuc-khi-rang-ca-phe",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "ky-thuat-loi-rang",
+      "role": "spoke",
+      "out": [
+        "cach-doc-bieu-do-va-ho-so-rang-ca-phe",
+        "nhat-ky-van-hanh-lap-lai-me-rang",
+        "hoa-hoc-rang-ca-phe-maillard-va-first-crack",
+        "loi-rang-fine-robusta"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "espresso-chay-lech-kiem-banh-bot-hay-co-xay",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "espresso-thiet-bi",
+      "role": "spoke",
+      "out": [
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "so-sanh-ristretto-va-lungo-espresso",
+        "turbo-shot-6-bar-tren-fine-robusta",
+        "ca-phe-trung-ha-noi-va-van-hoa-ca-phe-viet",
+        "ca-phe-hoa-tan-say-phun-va-say-dong-kho"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "espresso-thiet-bi",
+      "role": "hub",
+      "out": [
+        "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le",
+        "turbo-shot-6-bar-tren-fine-robusta",
+        "chinh-co-xay-ca-phe",
+        "nuoc-pha-ca-phe-tds-do-cung-do-kiem",
+        "ty-le-pha-ca-phe-sua-da",
+        "chon-may-pha-ca-phe-gia-dinh",
+        "phieu-cong-thuc-chuan-hoa-quay-barista"
+      ],
+      "inCount": 16
+    },
+    {
+      "slug": "fine-robusta-la-gi",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "fine-robusta-specialty",
+      "role": "hub",
+      "out": [
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "doc-phieu-cva-va-cqi-robusta",
+        "lo-ca-phe-doi-tay-tu-vuon-den-quan",
+        "cach-doc-phieu-phan-tich-coa-nhan-xanh",
+        "mau-chao-hang-mau-giao-va-mau-luu",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "ca-phe-moc-va-cach-phan-biet",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+        "cupping-va-ban-do-huong-vi-ca-phe"
+      ],
+      "inCount": 17
+    },
+    {
+      "slug": "french-press-aeropress-clever-va-siphon",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "cold-brew-pha-thu-cong",
+      "role": "spoke",
+      "out": [
+        "cold-brew-la-gi",
+        "cach-pha-v60",
+        "nitro-cold-brew-khac-gi-cold-brew-thuong",
+        "hai-lan-pha-loc-cung-gio-vi-sao-khac-vi",
+        "doi-tu-phin-nho-sang-phin-lon"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "ghep-cai-tao-hay-trong-lai-vuon-ca-phe",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "spoke",
+      "out": [
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "bon-lan-cho-ca-phe",
+        "tu-chum-hoa-den-qua-ca-phe-chin",
+        "phieu-nhan-lo-cay-ghep-vuon-uom"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "ghi-catimor-tren-phieu-lo-da-du-chua",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "giong-ca-phe-vn",
+      "role": "spoke",
+      "out": [
+        "lien-he-typica-bourbon-caturra-catuai",
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "doi-chieu-nguon-giong-hai-lo-gesha",
+        "giong-ca-phe-tr4-tr9-trs1-wasi"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "ghi-nuoc-tuoi-mua-va-do-am-dat-ca-phe",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "spoke",
+      "out": [
+        "ho-so-vung-trong-ca-phe-can-thong-tin-gi",
+        "tuoi-bec-hay-nho-giot-cho-vuon-ca-phe",
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "la-ca-phe-vang-kiem-tra-gi-truoc"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "gia-chao-va-dieu-kien-giao-hang-incoterms",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "kinh-te-chuoi",
+      "role": "spoke",
+      "out": [
+        "so-sanh-hai-chao-gia-robusta-khac-nhau",
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "tu-phieu-me-rang-den-gia-von-tui-ca-phe",
+        "mon-ban-chay-co-nen-giu-tren-thuc-don"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "gia-mua-tang-co-tang-thu-nhap-nha-vuon",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "kinh-te-chuoi",
+      "role": "spoke",
+      "out": [
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "quy-dinh-eudr-va-truy-xuat-nguon-goc-ca-phe",
+        "so-sanh-bao-cao-nuoc-va-phat-thai-ca-phe",
+        "uong-ca-phe-o-viet-nam-y-va-ethiopia"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "giai-phau-qua-ca-phe-va-co-che-so-che",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "so-che-natural-honey-washed",
+      "role": "hub",
+      "out": [
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "so-che-natural-ca-phe-kho-nguyen-qua",
+        "ca-phe-honey-la-gi-quy-trinh-so-che",
+        "so-che-washed-che-bien-uot-ca-phe",
+        "quy-trinh-dry-mill-xay-xat-ca-phe-nhan",
+        "doc-nghien-cuu-huong-vi-sau-so-che",
+        "thu-hoach-ca-phe-do-chin-va-brix",
+        "hoa-hoc-rang-ca-phe-maillard-va-first-crack",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "fine-robusta-la-gi"
+      ],
+      "inCount": 18
+    },
+    {
+      "slug": "gio-cao-diem-quay-hao-ca-phe-o-dau",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "espresso-thiet-bi",
+      "role": "spoke",
+      "out": [
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "ban-giao-cuoi-ca-ve-sinh-va-bao-tri-may",
+        "chan-doan-khach-bao-ly-ca-phe-qua-dam",
+        "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "giong-ca-phe-vn",
+      "role": "hub",
+      "out": [
+        "ten-khoa-hoc-cay-ca-phe-coffea-liberica",
+        "giong-ca-phe-tr4-tr9-trs1-wasi",
+        "giong-ca-phe-xanh-lun",
+        "ky-thuat-trong-ca-phe-da-than-tha-dot",
+        "bon-lan-cho-ca-phe",
+        "vung-ca-phe-dak-nong",
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "thu-hoach-ca-phe-do-chin-va-brix",
+        "fine-robusta-la-gi",
+        "cupping-va-ban-do-huong-vi-ca-phe"
+      ],
+      "inCount": 20
+    },
+    {
+      "slug": "giong-ca-phe-tr4-tr9-trs1-wasi",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "giong-ca-phe-vn",
+      "role": "spoke",
+      "out": [
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "bon-lan-cho-ca-phe",
+        "giong-ca-phe-xanh-lun",
+        "ho-so-vung-trong-ca-phe-can-thong-tin-gi",
+        "vung-ca-phe-dak-nong"
+      ],
+      "inCount": 6
+    },
+    {
+      "slug": "giong-ca-phe-xanh-lun",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "giong-ca-phe-vn",
+      "role": "spoke",
+      "out": [
+        "giong-ca-phe-tr4-tr9-trs1-wasi",
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "ky-thuat-trong-ca-phe-da-than-tha-dot"
+      ],
+      "inCount": 4
+    },
+    {
+      "slug": "giu-dau-hai-chuyen-qua-ca-phe-nhap-chung",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "so-che-natural-honey-washed",
+      "role": "spoke",
+      "out": [
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "hai-mot-luot-hay-nhieu-dot-ca-phe",
+        "mot-ro-qua-co-dai-dien-ca-xe-ca-phe",
+        "qua-noi-trong-be-tuyen-ca-phe"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "gop-ket-qua-ba-lan-cupping-nhu-the-nao",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "cupping-cam-quan",
+      "role": "spoke",
+      "out": [
+        "lo-ca-phe-doi-tay-tu-vuon-den-quan",
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "phep-thu-tam-giac-hay-so-hai-mau-ca-phe",
+        "viet-phan-hoi-sau-cupping-cho-nha-vuon"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "hai-gian-phoi-ca-phe-lech-so-can",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "phoi-say-bao-quan-ota",
+      "role": "spoke",
+      "out": [
+        "doc-so-can-va-duong-cong-lam-kho-ca-phe",
+        "ca-phe-hut-am-lai-sau-dem-co-suong",
+        "do-am-ca-phe-nhan",
+        "bang-chung-nghien-cuu-men-tren-robusta"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "hai-lan-pha-loc-cung-gio-vi-sao-khac-vi",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "cold-brew-pha-thu-cong",
+      "role": "spoke",
+      "out": [
+        "cold-brew-la-gi",
+        "doi-tu-v60-sang-kalita-chemex-melitta",
+        "doi-bo-loc-nuoc-pha-ca-phe-so-sanh",
+        "cach-pha-cold-brew-tai-nha"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "hai-lo-cung-co-sang-khac-nhau-chi-tieu-nao",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "spoke",
+      "out": [
+        "nhan-dien-loi-nhan-xanh-tren-cung-bo-mau",
+        "ca-phe-nhan-ve-khac-mau-chao-kiem-tu-dau",
+        "decaf-la-gi-quy-trinh-khu-caffeine",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "nhan-dien-lo-ca-phe-cup-of-excellence"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "hai-lo-cung-thoi-gian-len-men-co-so-duoc",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "khoa-hoc-len-men-vi-sinh",
+      "role": "spoke",
+      "out": [
+        "doc-mo-ta-so-che-nhieu-giai-doan",
+        "ca-phe-honey-la-gi-quy-trinh-so-che",
+        "len-men-ca-phe-ph-brix-nhiet-do",
+        "bang-chung-nghien-cuu-men-tren-robusta",
+        "nem-nam-coc-mot-me-co-tinh-nam-lan-thu"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "hai-mot-luot-hay-nhieu-dot-ca-phe",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "so-che-natural-honey-washed",
+      "role": "spoke",
+      "out": [
+        "thu-hoach-ca-phe-do-chin-va-brix",
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "bang-chung-nghien-cuu-men-tren-robusta",
+        "giu-dau-hai-chuyen-qua-ca-phe-nhap-chung"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "hai-nguoi-cupping-cham-khac-nhau-kiem-gi",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "cupping-cam-quan",
+      "role": "spoke",
+      "out": [
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "dung-banh-xe-huong-vi-mo-ta-cu-the",
+        "phep-thu-tam-giac-hay-so-hai-mau-ca-phe",
+        "gop-ket-qua-ba-lan-cupping-nhu-the-nao"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "hang-ton-kho-anh-huong-gia-von-lo-rang",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "kinh-te-chuoi",
+      "role": "spoke",
+      "out": [
+        "cuoi-ca-hut-sua-va-cot-ca-phe-doi-chieu",
+        "tu-phieu-me-rang-den-gia-von-tui-ca-phe",
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "so-sanh-bao-cao-nuoc-va-phat-thai-ca-phe"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "hao-hut-bot-giu-trong-may-xay-ca-phe",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "nuoc-pha-chiet-xuat",
+      "role": "spoke",
+      "out": [
+        "co-che-hoa-tan-va-khuech-tan-chiet-xuat",
+        "turbo-shot-6-bar-tren-fine-robusta",
+        "nuoc-pha-ca-phe-tds-do-cung-do-kiem",
+        "doi-bo-loc-nuoc-pha-ca-phe-so-sanh",
+        "do-tds-ca-phe-ra-hai-so-tin-so-nao"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "hieu-suat-chiet-xuat-ca-phe",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "nuoc-pha-chiet-xuat",
+      "role": "spoke",
+      "out": [
+        "nuoc-pha-ca-phe-tds-do-cung-do-kiem",
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "co-che-hoa-tan-va-khuech-tan-chiet-xuat",
+        "quy-trinh-ca-phe-hoa-tan-va-uong-lien-rtd",
+        "turbo-shot-6-bar-tren-fine-robusta",
+        "chinh-co-xay-ca-phe"
+      ],
+      "inCount": 9
+    },
+    {
+      "slug": "ho-so-vung-trong-ca-phe-can-thong-tin-gi",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "atlas-vung-trong",
+      "role": "hub",
+      "out": [
+        "vung-ca-phe-dak-nong",
+        "cach-tra-vung-ca-phe-tren-ban-do-the-gioi",
+        "ca-phe-son-la-va-tay-bac",
+        "arabica-cau-dat"
+      ],
+      "inCount": 13
+    },
+    {
+      "slug": "hoa-hoc-rang-ca-phe-maillard-va-first-crack",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "hoa-hoc-muc-do-rang",
+      "role": "hub",
+      "out": [
+        "danh-gia-lo-nhan-moi-truoc-me-rang-thu",
+        "ca-phe-moc-va-cach-phan-biet",
+        "nguyen-ly-may-rang-ca-phe",
+        "cach-doc-bieu-do-va-ho-so-rang-ca-phe",
+        "cac-muc-do-rang-ca-phe-light-medium-dark",
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le"
+      ],
+      "inCount": 12
+    },
+    {
+      "slug": "hoa-hoc-va-cau-truc-nhan-xanh-ca-phe",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "hub",
+      "out": [
+        "so-sanh-arabica-va-robusta",
+        "do-am-ca-phe-nhan",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "hoa-hoc-rang-ca-phe-maillard-va-first-crack"
+      ],
+      "inCount": 6
+    },
+    {
+      "slug": "kiem-tra-han-dung-mot-chai-ca-phe-rtd",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "espresso-thiet-bi",
+      "role": "spoke",
+      "out": [
+        "ca-phe-dong-chai-uong-lien-va-pha-loang",
+        "ban-giao-cuoi-ca-ve-sinh-va-bao-tri-may",
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "chinh-co-xay-ca-phe",
+        "ty-le-pha-ca-phe-sua-da"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "ky-thuat-trong-ca-phe-da-than-tha-dot",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "spoke",
+      "out": [
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "giong-ca-phe-xanh-lun",
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "bon-lan-cho-ca-phe"
+      ],
+      "inCount": 6
+    },
+    {
+      "slug": "la-ca-phe-vang-kiem-tra-gi-truoc",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "spoke",
+      "out": [
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "ghi-nuoc-tuoi-mua-va-do-am-dat-ca-phe",
+        "doc-phieu-xet-nghiem-dat-vuon-ca-phe",
+        "ghep-cai-tao-hay-trong-lai-vuon-ca-phe"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "len-men-ca-phe-ph-brix-nhiet-do",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "khoa-hoc-len-men-vi-sinh",
+      "role": "hub",
+      "out": [
+        "thu-hoach-ca-phe-do-chin-va-brix",
+        "so-che-washed-che-bien-uot-ca-phe",
+        "bang-chung-nghien-cuu-men-tren-robusta",
+        "len-men-yem-khi-siaf-va-carbonic-maceration",
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "doc-nghien-cuu-huong-vi-sau-so-che",
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "ca-phe-honey-la-gi-quy-trinh-so-che"
+      ],
+      "inCount": 14
+    },
+    {
+      "slug": "len-men-yem-khi-siaf-va-carbonic-maceration",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "khoa-hoc-len-men-vi-sinh",
+      "role": "spoke",
+      "out": [
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "so-che-washed-che-bien-uot-ca-phe",
+        "so-che-natural-ca-phe-kho-nguyen-qua",
+        "len-men-ca-phe-ph-brix-nhiet-do",
+        "bang-chung-nghien-cuu-men-tren-robusta",
+        "doc-nghien-cuu-huong-vi-sau-so-che"
+      ],
+      "inCount": 6
+    },
+    {
+      "slug": "lich-su-cay-ca-phe-den-viet-nam",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "giong-ca-phe-vn",
+      "role": "spoke",
+      "out": [
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "conilon-robusta-va-canephora-khac-nhau",
+        "ten-khoa-hoc-cay-ca-phe-coffea-liberica",
+        "arabica-cau-dat"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "lich-su-nguoi-viet-uong-ca-phe-phin",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "cupping-cam-quan",
+      "role": "hub",
+      "out": [
+        "ca-phe-trung-ha-noi-va-van-hoa-ca-phe-viet",
+        "cach-pha-ca-phe-muoi",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+        "ty-le-pha-ca-phe-sua-da"
+      ],
+      "inCount": 6
+    },
+    {
+      "slug": "lich-thu-hoach-ca-phe-colombia-trung-my",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "atlas-vung-trong",
+      "role": "spoke",
+      "out": [
+        "ho-so-vung-trong-ca-phe-can-thong-tin-gi",
+        "doc-nhan-vung-ca-phe-indonesia",
+        "ten-vung-va-trang-trai-ca-phe-brazil",
+        "ghi-catimor-tren-phieu-lo-da-du-chua"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "lien-he-typica-bourbon-caturra-catuai",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "giong-ca-phe-vn",
+      "role": "spoke",
+      "out": [
+        "conilon-robusta-va-canephora-khac-nhau",
+        "ghi-catimor-tren-phieu-lo-da-du-chua",
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "vung-ca-phe-dak-nong"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "lo-ca-phe-doi-tay-tu-vuon-den-quan",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "kinh-te-chuoi",
+      "role": "hub",
+      "out": [
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "chung-nhan-ca-phe-ben-vung-cho-biet-gi",
+        "fine-robusta-la-gi",
+        "tinh-gia-von-do-uong"
+      ],
+      "inCount": 6
+    },
+    {
+      "slug": "loc-giay-va-luoi-kim-loai-pha-ca-phe",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "cold-brew-pha-thu-cong",
+      "role": "spoke",
+      "out": [
+        "cold-brew-la-gi",
+        "doi-tu-v60-sang-kalita-chemex-melitta",
+        "nuoc-di-qua-lop-bot-trong-pheu-pha-loc",
+        "vi-sao-bot-sua-noi-thanh-mang-khi-rot-latte",
+        "nitro-cold-brew-khac-gi-cold-brew-thuong"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "loi-rang-fine-robusta",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "ky-thuat-loi-rang",
+      "role": "spoke",
+      "out": [
+        "fine-robusta-la-gi",
+        "danh-gia-lo-nhan-moi-truoc-me-rang-thu",
+        "nguyen-ly-may-rang-ca-phe",
+        "chan-doan-loi-vi-ca-phe-cupping",
+        "cach-doc-bieu-do-va-ho-so-rang-ca-phe",
+        "hoa-hoc-rang-ca-phe-maillard-va-first-crack",
+        "doc-phieu-cva-va-cqi-robusta"
+      ],
+      "inCount": 6
+    },
+    {
+      "slug": "mau-chao-hang-mau-giao-va-mau-luu",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "spoke",
+      "out": [
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "cach-doc-phieu-phan-tich-coa-nhan-xanh",
+        "do-am-ca-phe-nhan",
+        "fine-robusta-la-gi"
+      ],
+      "inCount": 5
+    },
+    {
+      "slug": "mon-ban-chay-co-nen-giu-tren-thuc-don",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "kinh-te-chuoi",
+      "role": "spoke",
+      "out": [
+        "cuoi-ca-hut-sua-va-cot-ca-phe-doi-chieu",
+        "tinh-gia-von-do-uong",
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "lich-su-nguoi-viet-uong-ca-phe-phin",
+        "chung-nhan-ca-phe-ben-vung-cho-biet-gi"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "mot-ro-qua-co-dai-dien-ca-xe-ca-phe",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "so-che-natural-honey-washed",
+      "role": "spoke",
+      "out": [
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "qua-noi-trong-be-tuyen-ca-phe",
+        "giu-dau-hai-chuyen-qua-ca-phe-nhap-chung",
+        "so-sanh-wet-hulled-va-semi-washed"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "muc-tieu-rang-cho-phin-espresso-va-filter",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "may-rang-ca-phe-moc",
+      "role": "spoke",
+      "out": [
+        "nguyen-ly-may-rang-ca-phe",
+        "rang-mau-va-rang-ban-khac-nhau-diem-nao",
+        "vi-sao-hat-ca-phe-no-to-nhung-nhe-sau-rang",
+        "doc-mau-rang-tren-hat-ca-phe-decaf",
+        "phoi-tron-blend-rang-chung-hay-rang-rieng"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "mui-la-trong-lo-ca-phe-can-hoi-xuong-gi",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "khoa-hoc-len-men-vi-sinh",
+      "role": "spoke",
+      "out": [
+        "so-che-washed-che-bien-uot-ca-phe",
+        "co-fermentation-va-infusion-tren-nhan",
+        "len-men-ca-phe-ph-brix-nhiet-do",
+        "doc-nghien-cuu-huong-vi-sau-so-che"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "nang-suat-va-so-cong-thu-hai-ca-phe",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "spoke",
+      "out": [
+        "lich-thu-hoach-ca-phe-colombia-trung-my",
+        "ky-thuat-trong-ca-phe-da-than-tha-dot",
+        "ban-do-theo-doi-sau-benh-vuon-ca-phe",
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "nem-nam-coc-mot-me-co-tinh-nam-lan-thu",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "khoa-hoc-len-men-vi-sinh",
+      "role": "spoke",
+      "out": [
+        "len-men-ca-phe-ph-brix-nhiet-do",
+        "so-che-washed-che-bien-uot-ca-phe",
+        "ten-vi-sinh-vat-trong-bao-cao-so-che",
+        "len-men-yem-khi-siaf-va-carbonic-maceration",
+        "duong-pectin-va-tien-chat-huong-ca-phe"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "ngui-thay-cam-uong-thay-chua-ghi-o-dau",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "cupping-cam-quan",
+      "role": "spoke",
+      "out": [
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "dam-sanh-hay-chat-cam-giac-mieng-ca-phe",
+        "doc-phieu-cva-va-cqi-robusta",
+        "cung-mot-coc-hai-lan-nem-vi-sao-khac"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "nguyen-ly-may-rang-ca-phe",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "may-rang-ca-phe-moc",
+      "role": "hub",
+      "out": [
+        "hoa-hoc-rang-ca-phe-maillard-va-first-crack",
+        "cach-doc-bieu-do-va-ho-so-rang-ca-phe",
+        "danh-gia-lo-nhan-moi-truoc-me-rang-thu",
+        "loi-rang-fine-robusta",
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi"
+      ],
+      "inCount": 10
+    },
+    {
+      "slug": "nhan-dien-lo-ca-phe-cup-of-excellence",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "fine-robusta-specialty",
+      "role": "spoke",
+      "out": [
+        "specialty-coffee-la-gi-chuan-sca",
+        "theo-doi-tuoi-nhan-xanh-trong-kho",
+        "fine-robusta-la-gi",
+        "bang-phan-tich-duong-nhan-xanh-va-vi-ngot"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "nhan-dien-loi-nhan-xanh-tren-cung-bo-mau",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "spoke",
+      "out": [
+        "doc-nhan-tui-ca-phe-hat",
+        "hai-lo-cung-co-sang-khac-nhau-chi-tieu-nao",
+        "decaf-la-gi-quy-trinh-khu-caffeine",
+        "caffeine-va-axit-chlorogenic-nhan-xanh",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "nhat-ky-van-hanh-lap-lai-me-rang",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "ky-thuat-loi-rang",
+      "role": "spoke",
+      "out": [
+        "cach-doc-bieu-do-va-ho-so-rang-ca-phe",
+        "duong-ror-gay-khuc-khi-rang-ca-phe",
+        "rang-dam-co-nhieu-caffeine-hon-khong",
+        "loi-rang-fine-robusta"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "nitro-cold-brew-khac-gi-cold-brew-thuong",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "cold-brew-pha-thu-cong",
+      "role": "spoke",
+      "out": [
+        "cold-brew-la-gi",
+        "french-press-aeropress-clever-va-siphon",
+        "loc-giay-va-luoi-kim-loai-pha-ca-phe",
+        "doi-sua-va-them-kem-lam-khac-ly-ca-phe",
+        "nuoc-di-qua-lop-bot-trong-pheu-pha-loc"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "nuoc-di-qua-lop-bot-trong-pheu-pha-loc",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "cold-brew-pha-thu-cong",
+      "role": "hub",
+      "out": [
+        "chinh-co-xay-ca-phe",
+        "cach-pha-v60",
+        "hieu-suat-chiet-xuat-ca-phe",
+        "co-che-hoa-tan-va-khuech-tan-chiet-xuat"
+      ],
+      "inCount": 4
+    },
+    {
+      "slug": "nuoc-pha-ca-phe-tds-do-cung-do-kiem",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "nuoc-pha-chiet-xuat",
+      "role": "hub",
+      "out": [
+        "co-che-hoa-tan-va-khuech-tan-chiet-xuat",
+        "cach-pha-v60",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "chon-may-pha-ca-phe-gia-dinh",
+        "hieu-suat-chiet-xuat-ca-phe",
+        "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le"
+      ],
+      "inCount": 9
+    },
+    {
+      "slug": "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "hub",
+      "out": [
+        "quy-trinh-dry-mill-xay-xat-ca-phe-nhan",
+        "mau-chao-hang-mau-giao-va-mau-luu",
+        "ca-phe-culi-la-gi",
+        "fine-robusta-la-gi",
+        "cach-doc-phieu-phan-tich-coa-nhan-xanh",
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "thu-hoach-ca-phe-do-chin-va-brix",
+        "cupping-va-ban-do-huong-vi-ca-phe"
+      ],
+      "inCount": 24
+    },
+    {
+      "slug": "phep-thu-tam-giac-hay-so-hai-mau-ca-phe",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "cupping-cam-quan",
+      "role": "spoke",
+      "out": [
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "gop-ket-qua-ba-lan-cupping-nhu-the-nao",
+        "hai-nguoi-cupping-cham-khac-nhau-kiem-gi",
+        "viet-phan-hoi-sau-cupping-cho-nha-vuon"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "phieu-cong-thuc-chuan-hoa-quay-barista",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "espresso-thiet-bi",
+      "role": "hub",
+      "out": [
+        "ty-le-pha-ca-phe-sua-da",
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "hieu-suat-chiet-xuat-ca-phe",
+        "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le"
+      ],
+      "inCount": 5
+    },
+    {
+      "slug": "phieu-nhan-lo-cay-ghep-vuon-uom",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "spoke",
+      "out": [
+        "ghep-cai-tao-hay-trong-lai-vuon-ca-phe",
+        "bon-lan-cho-ca-phe",
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "ky-thuat-trong-ca-phe-da-than-tha-dot",
+        "vuon-ca-phe-trong-xen-va-trong-thuan"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "phoi-tron-blend-rang-chung-hay-rang-rieng",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "may-rang-ca-phe-moc",
+      "role": "spoke",
+      "out": [
+        "nguyen-ly-may-rang-ca-phe",
+        "rang-dam-co-nhieu-caffeine-hon-khong",
+        "doc-mau-rang-tren-hat-ca-phe-decaf",
+        "muc-tieu-rang-cho-phin-espresso-va-filter",
+        "rang-mau-va-rang-ban-khac-nhau-diem-nao"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "qua-noi-trong-be-tuyen-ca-phe",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "so-che-natural-honey-washed",
+      "role": "spoke",
+      "out": [
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "mot-ro-qua-co-dai-dien-ca-xe-ca-phe",
+        "chuan-bi-va-chon-cach-so-che-ca-phe",
+        "so-sanh-wet-hulled-va-semi-washed"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "quy-dinh-eudr-va-truy-xuat-nguon-goc-ca-phe",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "kinh-te-chuoi",
+      "role": "spoke",
+      "out": [
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "vung-ca-phe-dak-nong",
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "chung-nhan-ca-phe-ben-vung-cho-biet-gi"
+      ],
+      "inCount": 5
+    },
+    {
+      "slug": "quy-trinh-ca-phe-hoa-tan-va-uong-lien-rtd",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "espresso-thiet-bi",
+      "role": "hub",
+      "out": [
+        "decaf-la-gi-quy-trinh-khu-caffeine",
+        "hieu-suat-chiet-xuat-ca-phe",
+        "cold-brew-la-gi",
+        "doc-nhan-tui-ca-phe-hat"
+      ],
+      "inCount": 5
+    },
+    {
+      "slug": "quy-trinh-dry-mill-xay-xat-ca-phe-nhan",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "hub",
+      "out": [
+        "do-am-ca-phe-nhan",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "cach-doc-phieu-phan-tich-coa-nhan-xanh"
+      ],
+      "inCount": 8
+    },
+    {
+      "slug": "rang-dam-co-nhieu-caffeine-hon-khong",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "hoa-hoc-muc-do-rang",
+      "role": "spoke",
+      "out": [
+        "vi-sao-hat-ca-phe-no-to-nhung-nhe-sau-rang",
+        "cac-muc-do-rang-ca-phe-light-medium-dark",
+        "degas-va-bao-quan-ca-phe-sau-rang",
+        "hoa-hoc-rang-ca-phe-maillard-va-first-crack",
+        "nhat-ky-van-hanh-lap-lai-me-rang"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "rang-mau-va-rang-ban-khac-nhau-diem-nao",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "may-rang-ca-phe-moc",
+      "role": "spoke",
+      "out": [
+        "danh-gia-lo-nhan-moi-truoc-me-rang-thu",
+        "muc-tieu-rang-cho-phin-espresso-va-filter",
+        "nguyen-ly-may-rang-ca-phe",
+        "cach-doc-bieu-do-va-ho-so-rang-ca-phe"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "so-che-natural-ca-phe-kho-nguyen-qua",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "so-che-natural-honey-washed",
+      "role": "spoke",
+      "out": [
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "so-che-washed-che-bien-uot-ca-phe",
+        "len-men-yem-khi-siaf-va-carbonic-maceration",
+        "do-am-ca-phe-nhan",
+        "quy-trinh-dry-mill-xay-xat-ca-phe-nhan",
+        "doc-nghien-cuu-huong-vi-sau-so-che"
+      ],
+      "inCount": 4
+    },
+    {
+      "slug": "so-che-washed-che-bien-uot-ca-phe",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "so-che-natural-honey-washed",
+      "role": "spoke",
+      "out": [
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "len-men-ca-phe-ph-brix-nhiet-do",
+        "ca-phe-honey-la-gi-quy-trinh-so-che",
+        "doc-nghien-cuu-huong-vi-sau-so-che",
+        "bang-chung-nghien-cuu-men-tren-robusta",
+        "so-che-natural-ca-phe-kho-nguyen-qua",
+        "len-men-yem-khi-siaf-va-carbonic-maceration"
+      ],
+      "inCount": 7
+    },
+    {
+      "slug": "so-sanh-arabica-cau-dat-va-son-la",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "atlas-vung-trong",
+      "role": "spoke",
+      "out": [
+        "cach-tra-vung-ca-phe-tren-ban-do-the-gioi",
+        "ho-so-vung-trong-ca-phe-can-thong-tin-gi",
+        "ten-khoa-hoc-cay-ca-phe-coffea-liberica",
+        "doc-nhan-ca-phe-ethiopia-va-kenya"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "so-sanh-arabica-va-robusta",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "spoke",
+      "out": [
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "ten-khoa-hoc-cay-ca-phe-coffea-liberica",
+        "hoa-hoc-va-cau-truc-nhan-xanh-ca-phe",
+        "ca-phe-culi-la-gi",
+        "fine-robusta-la-gi",
+        "decaf-la-gi-quy-trinh-khu-caffeine",
+        "specialty-coffee-la-gi-chuan-sca"
+      ],
+      "inCount": 7
+    },
+    {
+      "slug": "so-sanh-bao-cao-nuoc-va-phat-thai-ca-phe",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "kinh-te-chuoi",
+      "role": "spoke",
+      "out": [
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "gia-mua-tang-co-tang-thu-nhap-nha-vuon",
+        "chung-nhan-ca-phe-ben-vung-cho-biet-gi",
+        "ca-phe-sua-trung-muoi-vao-thuc-don-khi-nao"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "so-sanh-chenh-lech-nang-suat-hai-thua",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "hub",
+      "out": [
+        "thu-hoach-ca-phe-do-chin-va-brix",
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc"
+      ],
+      "inCount": 5
+    },
+    {
+      "slug": "so-sanh-gian-phoi-va-may-say-ca-phe",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "phoi-say-bao-quan-ota",
+      "role": "spoke",
+      "out": [
+        "ca-phe-hut-am-lai-sau-dem-co-suong",
+        "do-am-ca-phe-nhan",
+        "giu-dau-hai-chuyen-qua-ca-phe-nhap-chung",
+        "chi-phi-nang-luong-moi-kg-nuoc-say-ca-phe"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "so-sanh-hai-chao-gia-robusta-khac-nhau",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "kinh-te-chuoi",
+      "role": "spoke",
+      "out": [
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "ban-tin-gia-ca-phe-dang-noi-loai-hang-nao",
+        "gia-chao-va-dieu-kien-giao-hang-incoterms",
+        "cuoi-ca-hut-sua-va-cot-ca-phe-doi-chieu"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "so-sanh-ristretto-va-lungo-espresso",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "espresso-thiet-bi",
+      "role": "spoke",
+      "out": [
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "phieu-cong-thuc-chuan-hoa-quay-barista",
+        "espresso-chay-lech-kiem-banh-bot-hay-co-xay",
+        "cach-pha-ca-phe-muoi",
+        "chan-doan-khach-bao-ly-ca-phe-qua-dam"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "so-sanh-robusta-uganda-va-an-do",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "atlas-vung-trong",
+      "role": "spoke",
+      "out": [
+        "ho-so-vung-trong-ca-phe-can-thong-tin-gi",
+        "ten-vung-va-trang-trai-ca-phe-brazil",
+        "doc-nhan-ca-phe-ethiopia-va-kenya",
+        "conilon-robusta-va-canephora-khac-nhau",
+        "so-sanh-arabica-cau-dat-va-son-la"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "so-sanh-thanh-phan-nhan-xanh-theo-so-che",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "spoke",
+      "out": [
+        "tach-co-sang-va-can-bang-khoi-luong-lo",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "bang-phan-tich-duong-nhan-xanh-va-vi-ngot",
+        "caffeine-va-axit-chlorogenic-nhan-xanh"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "so-sanh-wet-hulled-va-semi-washed",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "so-che-natural-honey-washed",
+      "role": "spoke",
+      "out": [
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "chuan-bi-va-chon-cach-so-che-ca-phe",
+        "qua-noi-trong-be-tuyen-ca-phe",
+        "doc-nghien-cuu-huong-vi-sau-so-che"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "specialty-coffee-la-gi-chuan-sca",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "fine-robusta-specialty",
+      "role": "hub",
+      "out": [
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "doc-phieu-cva-va-cqi-robusta",
+        "chung-nhan-ca-phe-ben-vung-cho-biet-gi",
+        "fine-robusta-la-gi",
+        "so-sanh-arabica-va-robusta"
+      ],
+      "inCount": 4
+    },
+    {
+      "slug": "sua-thuc-vat-pha-ca-phe-so-vi-va-bot",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "ca-phe-phin-do-uong-viet",
+      "role": "spoke",
+      "out": [
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+        "doi-tu-phin-nho-sang-phin-lon",
+        "vi-sao-bot-sua-noi-thanh-mang-khi-rot-latte",
+        "ty-le-pha-ca-phe-sua-da",
+        "ca-phe-trung-ha-noi-va-van-hoa-ca-phe-viet"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "tach-co-sang-va-can-bang-khoi-luong-lo",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "spoke",
+      "out": [
+        "quy-trinh-dry-mill-xay-xat-ca-phe-nhan",
+        "doi-chieu-phieu-kiem-nghiem-lo-nhan-xanh",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "theo-doi-tuoi-nhan-xanh-trong-kho",
+        "nhan-dien-lo-ca-phe-cup-of-excellence"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "ten-khoa-hoc-cay-ca-phe-coffea-liberica",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "giong-ca-phe-vn",
+      "role": "hub",
+      "out": [
+        "so-sanh-arabica-va-robusta",
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "giong-ca-phe-tr4-tr9-trs1-wasi",
+        "ho-so-vung-trong-ca-phe-can-thong-tin-gi"
+      ],
+      "inCount": 5
+    },
+    {
+      "slug": "ten-vi-sinh-vat-trong-bao-cao-so-che",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "khoa-hoc-len-men-vi-sinh",
+      "role": "spoke",
+      "out": [
+        "duong-pectin-va-tien-chat-huong-ca-phe",
+        "len-men-ca-phe-ph-brix-nhiet-do",
+        "len-men-yem-khi-siaf-va-carbonic-maceration",
+        "doc-nghien-cuu-huong-vi-sau-so-che"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "ten-vung-va-trang-trai-ca-phe-brazil",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "atlas-vung-trong",
+      "role": "spoke",
+      "out": [
+        "ho-so-vung-trong-ca-phe-can-thong-tin-gi",
+        "doc-nhan-vung-ca-phe-indonesia",
+        "conilon-robusta-va-canephora-khac-nhau",
+        "lien-he-typica-bourbon-caturra-catuai",
+        "so-sanh-robusta-uganda-va-an-do",
+        "lich-thu-hoach-ca-phe-colombia-trung-my"
+      ],
+      "inCount": 3
+    },
+    {
+      "slug": "theo-doi-tuoi-nhan-xanh-trong-kho",
+      "pillarSlug": "hat-va-fine-robusta",
+      "clusterId": "hat-nhan-xanh-decaf",
+      "role": "spoke",
+      "out": [
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi",
+        "doi-chieu-phieu-kiem-nghiem-lo-nhan-xanh",
+        "tach-co-sang-va-can-bang-khoi-luong-lo",
+        "mau-chao-hang-mau-giao-va-mau-luu",
+        "ca-phe-nhan-ve-khac-mau-chao-kiem-tu-dau"
+      ],
+      "inCount": 4
+    },
+    {
+      "slug": "thu-hoach-ca-phe-do-chin-va-brix",
+      "pillarSlug": "so-che-va-len-men",
+      "clusterId": "so-che-natural-honey-washed",
+      "role": "spoke",
+      "out": [
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "giai-phau-qua-ca-phe-va-co-che-so-che",
+        "so-sanh-chenh-lech-nang-suat-hai-thua",
+        "len-men-ca-phe-ph-brix-nhiet-do",
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "phan-loai-loi-nhan-xanh-tcvn-va-cqi"
+      ],
+      "inCount": 9
+    },
+    {
+      "slug": "tinh-gia-von-do-uong",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "kinh-te-chuoi",
+      "role": "hub",
+      "out": [
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "cach-pha-ca-phe-muoi",
+        "ty-le-pha-ca-phe-sua-da",
+        "lo-ca-phe-doi-tay-tu-vuon-den-quan",
+        "chon-may-pha-ca-phe-gia-dinh"
+      ],
+      "inCount": 5
+    },
+    {
+      "slug": "tu-chum-hoa-den-qua-ca-phe-chin",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "spoke",
+      "out": [
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "la-ca-phe-vang-kiem-tra-gi-truoc",
+        "doc-phieu-xet-nghiem-dat-vuon-ca-phe",
+        "doc-ket-qua-khao-nghiem-giong-ca-phe"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "tu-phieu-me-rang-den-gia-von-tui-ca-phe",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "kinh-te-chuoi",
+      "role": "spoke",
+      "out": [
+        "gia-chao-va-dieu-kien-giao-hang-incoterms",
+        "chung-nhan-ca-phe-ben-vung-cho-biet-gi",
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "hang-ton-kho-anh-huong-gia-von-lo-rang"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "tuoi-bec-hay-nho-giot-cho-vuon-ca-phe",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "spoke",
+      "out": [
+        "ghi-nuoc-tuoi-mua-va-do-am-dat-ca-phe",
+        "so-sanh-chenh-lech-nang-suat-hai-thua",
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "so-sanh-arabica-cau-dat-va-son-la"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "turbo-shot-6-bar-tren-fine-robusta",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "espresso-thiet-bi",
+      "role": "spoke",
+      "out": [
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "fine-robusta-la-gi",
+        "chon-may-pha-ca-phe-gia-dinh",
+        "hieu-suat-chiet-xuat-ca-phe"
+      ],
+      "inCount": 5
+    },
+    {
+      "slug": "ty-le-pha-ca-phe-sua-da",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "ca-phe-phin-do-uong-viet",
+      "role": "spoke",
+      "out": [
+        "lich-su-nguoi-viet-uong-ca-phe-phin",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
+        "espresso-la-gi-va-nguyen-ly-chiet-xuat",
+        "doi-sua-va-them-kem-lam-khac-ly-ca-phe",
+        "tinh-gia-von-do-uong",
+        "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le",
+        "cach-pha-ca-phe-muoi"
+      ],
+      "inCount": 10
+    },
+    {
+      "slug": "uong-ca-phe-o-viet-nam-y-va-ethiopia",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "cupping-cam-quan",
+      "role": "spoke",
+      "out": [
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "ca-phe-sua-trung-muoi-vao-thuc-don-khi-nao",
+        "chan-doan-loi-vi-ca-phe-cupping",
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "vi-sao-bot-sua-noi-thanh-mang-khi-rot-latte",
+      "pillarSlug": "pha-che-va-chiet-xuat",
+      "clusterId": "ca-phe-phin-do-uong-viet",
+      "role": "spoke",
+      "out": [
+        "doi-sua-va-them-kem-lam-khac-ly-ca-phe",
+        "nuoc-pha-ca-phe-tds-do-cung-do-kiem",
+        "sua-thuc-vat-pha-ca-phe-so-vi-va-bot",
+        "cach-pha-ca-phe-phin-ngon-chuan-ty-le"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "vi-sao-hat-ca-phe-no-to-nhung-nhe-sau-rang",
+      "pillarSlug": "khoa-hoc-rang",
+      "clusterId": "hoa-hoc-muc-do-rang",
+      "role": "spoke",
+      "out": [
+        "hoa-hoc-rang-ca-phe-maillard-va-first-crack",
+        "rang-dam-co-nhieu-caffeine-hon-khong",
+        "cac-muc-do-rang-ca-phe-light-medium-dark",
+        "loi-rang-fine-robusta",
+        "duong-ror-gay-khuc-khi-rang-ca-phe"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "viet-phan-hoi-sau-cupping-cho-nha-vuon",
+      "pillarSlug": "cam-quan-va-thi-truong",
+      "clusterId": "cupping-cam-quan",
+      "role": "spoke",
+      "out": [
+        "cupping-va-ban-do-huong-vi-ca-phe",
+        "lich-su-nguoi-viet-uong-ca-phe-phin",
+        "ban-tin-gia-ca-phe-dang-noi-loai-hang-nao",
+        "gop-ket-qua-ba-lan-cupping-nhu-the-nao"
+      ],
+      "inCount": 2
+    },
+    {
+      "slug": "vung-ca-phe-dak-nong",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "atlas-vung-trong",
+      "role": "spoke",
+      "out": [
+        "giong-ca-phe-robusta-va-vung-trong-tay-nguyen",
+        "ho-so-vung-trong-ca-phe-can-thong-tin-gi",
+        "quy-dinh-eudr-va-truy-xuat-nguon-goc-ca-phe",
+        "so-sanh-chenh-lech-nang-suat-hai-thua",
+        "fine-robusta-la-gi",
+        "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
+        "arabica-cau-dat"
+      ],
+      "inCount": 8
+    },
+    {
+      "slug": "vuon-ca-phe-trong-xen-va-trong-thuan",
+      "pillarSlug": "cay-va-vung-trong",
+      "clusterId": "canh-tac-tay-nguyen",
+      "role": "spoke",
+      "out": [
+        "so-sanh-chenh-lech-nang-suat-hai-thua",
+        "du-bao-nang-suat-ca-phe-sau-han-mua-lon",
+        "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
+        "cach-tra-vung-ca-phe-tren-ban-do-the-gioi"
+      ],
+      "inCount": 2
+    }
+  ]
+}

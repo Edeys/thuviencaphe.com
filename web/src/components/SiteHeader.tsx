@@ -7,16 +7,42 @@ import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 
 const NAV_ITEMS = [
-  { href: "/#chuoi-gia-tri", label: "Chuỗi giá trị", match: "" },
-  { href: "/kien-thuc/", label: "Chuyên mục", match: "/kien-thuc" },
+  { href: "/kien-thuc/", label: "Bài viết", key: "articles" },
+  { href: "/#chuoi-gia-tri", label: "Chuỗi 01–06", key: "chain" },
   {
     href: "/chuyen-muc/hat-va-fine-robusta/",
     label: "Fine Robusta",
-    match: "/chuyen-muc/hat-va-fine-robusta",
+    key: "robusta",
   },
-  { href: "/tu-dien/", label: "Từ điển", match: "/tu-dien" },
-  { href: "/tac-gia/", label: "Biên tập", match: "/tac-gia" },
-];
+  { href: "/tu-dien/", label: "Từ điển", key: "glossary" },
+  { href: "/tac-gia/", label: "Biên tập", key: "editorial" },
+] as const;
+
+function isNavExact(pathname: string, href: string) {
+  if (href.includes("#")) return false;
+  const norm = (s: string) => (s.endsWith("/") ? s : `${s}/`);
+  return norm(pathname) === norm(href);
+}
+
+function isNavActive(pathname: string, key: (typeof NAV_ITEMS)[number]["key"]) {
+  switch (key) {
+    case "articles":
+      return (
+        pathname.startsWith("/kien-thuc") || pathname.startsWith("/bai-viet/")
+      );
+    case "chain":
+      return (
+        pathname.startsWith("/chuyen-muc/") &&
+        !pathname.startsWith("/chuyen-muc/hat-va-fine-robusta")
+      );
+    case "robusta":
+      return pathname.startsWith("/chuyen-muc/hat-va-fine-robusta");
+    case "glossary":
+      return pathname.startsWith("/tu-dien");
+    case "editorial":
+      return pathname.startsWith("/tac-gia");
+  }
+}
 
 type ThemeChoice = "light" | "dark";
 
@@ -92,24 +118,30 @@ export default function SiteHeader() {
     }
   };
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   const openSearch = () => {
     setOpen(false);
     window.dispatchEvent(new Event("tvcp-open-search"));
   };
 
   return (
-    <header
-      className="sticky top-0 z-40 w-full border-b"
-      style={{ background: "var(--bg)", borderColor: "var(--line)" }}
-    >
-      <div className="mx-auto flex h-[60px] max-w-7xl items-center justify-between gap-4 px-4">
+    <header className="tvcp-site-header sticky top-0 z-40 w-full border-b">
+      <div className="mx-auto flex h-[60px] max-w-7xl items-center justify-between gap-3 px-4">
         <Link
           href="/"
-          className="flex min-w-0 shrink-0 items-center gap-2.5"
+          className="flex min-w-0 shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
         >
           <BrandLogo className="size-8 shrink-0" />
           <span
-            className="truncate font-display text-[15px] font-bold sm:text-[16px]"
+            className="truncate font-display text-[15px] font-bold tracking-[-0.01em] sm:text-[16px]"
             style={{ color: "var(--fg)" }}
           >
             Thư Viện Cà Phê
@@ -118,20 +150,18 @@ export default function SiteHeader() {
 
         <nav
           aria-label="Điều hướng chính"
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-0.5 lg:flex xl:gap-1"
         >
           {NAV_ITEMS.map((item) => {
-            const active =
-              Boolean(item.match) &&
-              (pathname.startsWith(item.match) ||
-                (item.match === "/kien-thuc" &&
-                  pathname.startsWith("/bai-viet/")));
+            const exact = isNavExact(pathname, item.href);
+            const active = isNavActive(pathname, item.key);
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={exact ? "page" : undefined}
                 data-active={active ? "true" : undefined}
-                className="site-nav-link flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-[15px] font-semibold transition-colors hover:bg-[var(--surface)]"
+                className="site-nav-link inline-flex h-[60px] items-center whitespace-nowrap px-2.5 text-[14.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-[var(--accent)] xl:px-3.5"
               >
                 {item.label}
               </Link>
@@ -142,10 +172,37 @@ export default function SiteHeader() {
         <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
+            onClick={openSearch}
+            className="hidden h-9 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border bg-[var(--surface)] px-3 text-[13.5px] text-[var(--muted)] transition-colors hover:border-[var(--fg)] hover:text-[var(--fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:inline-flex"
+            style={{ borderColor: "var(--line)" }}
+            aria-label="Tìm kiếm bài viết và thuật ngữ"
+          >
+            <Search className="size-3.5 shrink-0" />
+            <span>Tìm nhanh…</span>
+            <kbd
+              className="ml-0.5 inline-flex items-center rounded border bg-[var(--card)] px-1.5 py-0.5 font-sans text-[11px] font-medium leading-none text-[var(--muted)]"
+              style={{ borderColor: "var(--line)" }}
+            >
+              ⌘K
+            </kbd>
+          </button>
+
+          <button
+            type="button"
+            onClick={openSearch}
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border bg-[var(--surface)] transition-colors hover:border-[var(--fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:hidden"
+            style={{ borderColor: "var(--line)", color: "var(--fg)" }}
+            aria-label="Tìm kiếm bài viết và thuật ngữ"
+          >
+            <Search className="size-4" />
+          </button>
+
+          <button
+            type="button"
             onClick={toggleTheme}
             aria-label={dark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
             title={dark ? "Giao diện sáng" : "Giao diện tối"}
-            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-[var(--surface)]"
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border transition-colors hover:border-[var(--fg)] hover:bg-[var(--surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             style={{ borderColor: "var(--line)", color: "var(--fg)" }}
           >
             {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
@@ -153,31 +210,12 @@ export default function SiteHeader() {
 
           <button
             type="button"
-            onClick={openSearch}
-            className="hidden cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[var(--cta)] px-4 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[var(--cta-hover)] sm:inline-flex"
-            aria-label="Tìm kiếm bài viết và thuật ngữ"
-          >
-            <Search className="size-4" />
-            <span>Tìm kiếm</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={openSearch}
-            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border sm:hidden"
-            style={{ borderColor: "var(--line)", color: "var(--fg)" }}
-            aria-label="Tìm kiếm bài viết và thuật ngữ"
-          >
-            <Search className="size-4" />
-          </button>
-
-          <button
-            type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border lg:hidden"
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border transition-colors hover:border-[var(--fg)] hover:bg-[var(--surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] lg:hidden"
             style={{ borderColor: "var(--line)", color: "var(--fg)" }}
             aria-label={open ? "Đóng menu" : "Mở menu"}
             aria-expanded={open}
+            aria-controls="tvcp-mobile-nav"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -186,6 +224,7 @@ export default function SiteHeader() {
 
       {open && (
         <div
+          id="tvcp-mobile-nav"
           className="border-t px-4 pb-5 pt-2 lg:hidden"
           style={{ background: "var(--bg)", borderColor: "var(--line)" }}
         >
@@ -194,21 +233,35 @@ export default function SiteHeader() {
             style={{ borderColor: "var(--line)" }}
             aria-label="Menu di động"
           >
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="py-3 text-[15px] font-semibold"
-                style={{ color: "var(--fg)", borderColor: "var(--line)" }}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const exact = isNavExact(pathname, item.href);
+              const active = isNavActive(pathname, item.key);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={exact ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={
+                    active
+                      ? "border-l-2 py-3 pl-3 text-[15px] font-semibold"
+                      : "py-3 text-[15px] font-medium"
+                  }
+                  style={{
+                    color: active ? "var(--fg)" : "var(--muted)",
+                    borderTopColor: "var(--line)",
+                    borderBottomColor: "var(--line)",
+                    borderLeftColor: active ? "var(--accent)" : undefined,
+                  }}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
             <button
               type="button"
               onClick={openSearch}
-              className="flex items-center justify-between py-3 text-left text-[15px] font-semibold"
+              className="flex items-center justify-between py-3 text-left text-[15px] font-medium"
               style={{ color: "var(--accent)", borderColor: "var(--line)" }}
             >
               <span>Tìm kiếm bài viết &amp; từ điển</span>

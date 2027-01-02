@@ -137,3 +137,11 @@ Cổng `web/scripts/verify-site.mjs` kiểm tra tự động 3 lớp.
 5. Kiểm tra commit đã hợp nhất, sao lưu bản đang chạy và `.htaccess` ngoài thư mục công khai. Khi được duyệt, triển khai đúng nội dung `web/out/` đã kiểm định. Ưu tiên FTPS, tải tài nguyên trước HTML rồi thay `.htaccess` bằng `scripts/production.htaccess` cuối cùng. Giữ lại cấu hình riêng của hosting. Nếu có lỗi, khôi phục bản sao cùng cấu hình cũ.
 6. Làm mới cache CDN cho các URL đã thay đổi, đặc biệt `robots.txt`, `sitemap.xml`, `rss.xml` và `llms.txt`. Mở URL chính xác không kèm tham số. Kiểm tra HTTP 200, canonical, meta robots và header X-Robots-Tag trên từng trang trong sitemap. Kiểm tra cả chuyển hướng HTTPS, tên miền chính và mã 404 cho trang không tồn tại.
 7. Khi đã có quyền quản trị công cụ tìm kiếm, khai báo `https://thuviencaphe.com/sitemap.xml` trên Google Search Console và Bing Webmaster Tools.
+8. **IndexNow (Bing, Copilot, Yandex):** File khóa xác thực `web/public/a69466d88df59931614b24b7639dff50.txt` đã được tạo sẵn trong repo. Sau khi deploy bản production chứa file khóa này lên `https://thuviencaphe.com/a69466d88df59931614b24b7639dff50.txt`, chạy lệnh gửi toàn bộ URL trong sitemap:
+
+   ```powershell
+   Set-Location -LiteralPath 'F:\Thuviencaphe.com'
+   $env:INDEXNOW_KEY = "a69466d88df59931614b24b7639dff50"
+   node scripts/ping-indexnow.mjs
+   Remove-Item Env:INDEXNOW_KEY -ErrorAction SilentlyContinue
+   ```

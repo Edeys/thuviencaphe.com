@@ -18,6 +18,272 @@
       }
     ]
   },
+  "/images/ca-phe-trung.webp": {
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/ca-phe-trung-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/ca-phe-trung-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/ca-phe-trung-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/ca-phe-trung-1280w.webp"
+      }
+    ]
+  },
+  "/images/cau-dat-arabica.webp": {
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/cau-dat-arabica-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/cau-dat-arabica-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/cau-dat-arabica-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/cau-dat-arabica-1280w.webp"
+      }
+    ]
+  },
+  "/images/coffee-bag-label.webp": {
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/coffee-bag-label-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/coffee-bag-label-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/coffee-bag-label-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/coffee-bag-label-1280w.webp"
+      }
+    ]
+  },
+  "/images/coffee-drum-roaster.webp": {
+    "width": 1280,
+    "height": 720,
+    "defaultSrc": "/images/responsive/coffee-drum-roaster-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/coffee-drum-roaster-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/coffee-drum-roaster-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/coffee-drum-roaster-1280w.webp"
+      }
+    ]
+  },
+  "/images/coffee-eudr-aerial-farm.webp": {
+    "width": 1280,
+    "height": 720,
+    "defaultSrc": "/images/responsive/coffee-eudr-aerial-farm-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/coffee-eudr-aerial-farm-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/coffee-eudr-aerial-farm-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/coffee-eudr-aerial-farm-1280w.webp"
+      }
+    ]
+  },
+  "/images/coffee-grafting-nursery.webp": {
+    "width": 1280,
+    "height": 720,
+    "defaultSrc": "/images/responsive/coffee-grafting-nursery-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/coffee-grafting-nursery-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/coffee-grafting-nursery-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/coffee-grafting-nursery-1280w.webp"
+      }
+    ]
+  },
+  "/images/coffee-home-espresso.webp": {
+    "width": 1280,
+    "height": 720,
+    "defaultSrc": "/images/responsive/coffee-home-espresso-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/coffee-home-espresso-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/coffee-home-espresso-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/coffee-home-espresso-1280w.webp"
+      }
+    ]
+  },
+  "/images/coffee-instant-rtd.webp": {
+    "width": 1280,
+    "height": 720,
+    "defaultSrc": "/images/responsive/coffee-instant-rtd-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/coffee-instant-rtd-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/coffee-instant-rtd-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/coffee-instant-rtd-1280w.webp"
+      }
+    ]
+  },
+  "/images/coffee-milk-pitcher-pour.webp": {
+    "width": 1280,
+    "height": 720,
+    "defaultSrc": "/images/responsive/coffee-milk-pitcher-pour-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/coffee-milk-pitcher-pour-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/coffee-milk-pitcher-pour-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/coffee-milk-pitcher-pour-1280w.webp"
+      }
+    ]
+  },
+  "/images/coffee-roast-curve-desk.webp": {
+    "width": 1280,
+    "height": 720,
+    "defaultSrc": "/images/responsive/coffee-roast-curve-desk-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/coffee-roast-curve-desk-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/coffee-roast-curve-desk-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/coffee-roast-curve-desk-1280w.webp"
+      }
+    ]
+  },
+  "/images/coffee-sample-tins.webp": {
+    "width": 1280,
+    "height": 720,
+    "defaultSrc": "/images/responsive/coffee-sample-tins-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/coffee-sample-tins-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/coffee-sample-tins-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/coffee-sample-tins-1280w.webp"
+      }
+    ]
+  },
+  "/images/coffee-species-branch.webp": {
+    "width": 1280,
+    "height": 720,
+    "defaultSrc": "/images/responsive/coffee-species-branch-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/coffee-species-branch-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/coffee-species-branch-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/coffee-species-branch-1280w.webp"
+      }
+    ]
+  },
+  "/images/coffee-v60-pourover.webp": {
+    "width": 1280,
+    "height": 720,
+    "defaultSrc": "/images/responsive/coffee-v60-pourover-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/coffee-v60-pourover-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/coffee-v60-pourover-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/coffee-v60-pourover-1280w.webp"
+      }
+    ]
+  },
+  "/images/coffee-vietnam-phin-vintage.webp": {
+    "width": 1280,
+    "height": 720,
+    "defaultSrc": "/images/responsive/coffee-vietnam-phin-vintage-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/coffee-vietnam-phin-vintage-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/coffee-vietnam-phin-vintage-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/coffee-vietnam-phin-vintage-1280w.webp"
+      }
+    ]
+  },
   "/images/cold-brew.webp": {
     "width": 1672,
     "height": 941,
@@ -34,6 +300,44 @@
       {
         "width": 1280,
         "src": "/images/responsive/cold-brew-1280w.webp"
+      }
+    ]
+  },
+  "/images/dak-nong-farm.webp": {
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/dak-nong-farm-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/dak-nong-farm-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/dak-nong-farm-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/dak-nong-farm-1280w.webp"
+      }
+    ]
+  },
+  "/images/grind-extraction.webp": {
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/grind-extraction-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/grind-extraction-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/grind-extraction-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/grind-extraction-1280w.webp"
       }
     ]
   },
@@ -57,17 +361,21 @@
     ]
   },
   "/images/hill.webp": {
-    "width": 745,
-    "height": 497,
-    "defaultSrc": "/images/responsive/hill-745w.webp",
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/hill-1280w.webp",
     "variants": [
       {
         "width": 480,
         "src": "/images/responsive/hill-480w.webp"
       },
       {
-        "width": 745,
-        "src": "/images/responsive/hill-745w.webp"
+        "width": 960,
+        "src": "/images/responsive/hill-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/hill-1280w.webp"
       }
     ]
   },
@@ -110,9 +418,9 @@
     ]
   },
   "/images/plate.webp": {
-    "width": 1122,
-    "height": 1402,
-    "defaultSrc": "/images/responsive/plate-1122w.webp",
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/plate-1280w.webp",
     "variants": [
       {
         "width": 480,
@@ -123,23 +431,27 @@
         "src": "/images/responsive/plate-960w.webp"
       },
       {
-        "width": 1122,
-        "src": "/images/responsive/plate-1122w.webp"
+        "width": 1280,
+        "src": "/images/responsive/plate-1280w.webp"
       }
     ]
   },
   "/images/roast.webp": {
-    "width": 745,
-    "height": 497,
-    "defaultSrc": "/images/responsive/roast-745w.webp",
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/roast-1280w.webp",
     "variants": [
       {
         "width": 480,
         "src": "/images/responsive/roast-480w.webp"
       },
       {
-        "width": 745,
-        "src": "/images/responsive/roast-745w.webp"
+        "width": 960,
+        "src": "/images/responsive/roast-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/roast-1280w.webp"
       }
     ]
   },
@@ -163,32 +475,59 @@
     ]
   },
   "/images/taste.webp": {
-    "width": 745,
-    "height": 497,
-    "defaultSrc": "/images/responsive/taste-745w.webp",
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/taste-1280w.webp",
     "variants": [
       {
         "width": 480,
         "src": "/images/responsive/taste-480w.webp"
       },
       {
-        "width": 745,
-        "src": "/images/responsive/taste-745w.webp"
+        "width": 960,
+        "src": "/images/responsive/taste-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/taste-1280w.webp"
+      }
+    ]
+  },
+  "/images/washed-process.webp": {
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/washed-process-1280w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/responsive/washed-process-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/responsive/washed-process-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/washed-process-1280w.webp"
       }
     ]
   },
   "/images/water.webp": {
-    "width": 745,
-    "height": 497,
-    "defaultSrc": "/images/responsive/water-745w.webp",
+    "width": 1344,
+    "height": 756,
+    "defaultSrc": "/images/responsive/water-1280w.webp",
     "variants": [
       {
         "width": 480,
         "src": "/images/responsive/water-480w.webp"
       },
       {
-        "width": 745,
-        "src": "/images/responsive/water-745w.webp"
+        "width": 960,
+        "src": "/images/responsive/water-960w.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/responsive/water-1280w.webp"
       }
     ]
   }

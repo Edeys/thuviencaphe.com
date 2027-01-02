@@ -11,6 +11,31 @@ const MANIFEST_PATH = path.join(WEB_ROOT, "src", "data", "image-manifest.json");
 
 const TARGET_WIDTHS = [480, 960, 1280];
 
+function buildIcoFromPngs(frames) {
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0); // reserved
+  header.writeUInt16LE(1, 2); // type = ICO
+  header.writeUInt16LE(frames.length, 4);
+
+  const entries = [];
+  let offset = 6 + frames.length * 16;
+  for (const frame of frames) {
+    const entry = Buffer.alloc(16);
+    entry.writeUInt8(frame.size >= 256 ? 0 : frame.size, 0);
+    entry.writeUInt8(frame.size >= 256 ? 0 : frame.size, 1);
+    entry.writeUInt8(0, 2); // colorCount
+    entry.writeUInt8(0, 3); // reserved
+    entry.writeUInt16LE(1, 4); // planes
+    entry.writeUInt16LE(32, 6); // bitCount
+    entry.writeUInt32LE(frame.data.length, 8);
+    entry.writeUInt32LE(offset, 12);
+    entries.push(entry);
+    offset += frame.data.length;
+  }
+
+  return Buffer.concat([header, ...entries, ...frames.map((f) => f.data)]);
+}
+
 async function generateIcons() {
   const svgBuffer = fs.readFileSync(ICON_SVG);
 
@@ -24,7 +49,19 @@ async function generateIcons() {
     .png({ compressionLevel: 9 })
     .toFile(path.join(PUBLIC_DIR, "apple-touch-icon.png"));
 
-  console.log("Generated public/logo.png (512x512) and public/apple-touch-icon.png (180x180)");
+  const icoFrames = [];
+  for (const size of [16, 32, 48]) {
+    const data = await sharp(svgBuffer, { density: 384 })
+      .resize(size, size)
+      .png({ compressionLevel: 9 })
+      .toBuffer();
+    icoFrames.push({ size, data });
+  }
+  fs.writeFileSync(path.join(PUBLIC_DIR, "favicon.ico"), buildIcoFromPngs(icoFrames));
+
+  console.log(
+    "Generated public/logo.png (512x512), public/apple-touch-icon.png (180x180), and public/favicon.ico (16/32/48)"
+  );
 }
 
 async function generateDefaultOgImage() {

@@ -37,19 +37,22 @@
    - **Tương phản Dark Mode (`:root[data-theme="dark"]`, nền `#121110`):** Khi viết chữ hoặc viền mảnh màu xanh lá trên nền `--bg`/`--surface`, **LUÔN dùng `var(--forest-ink)`** (`#16382b` ở Light / `#74cf9f` ở Dark), KHÔNG dùng `var(--forest)`.
    - **CẤM:** Xanh dương bất động sản (`#005ce6`, `#0d4599`), nâu bùn cũ (`#5c3a21`), hoặc hardcode hex màu tùy tiện trong JSX (ngoại trừ màu trắng `#ffffff` trên nền `--forest`/`--cta`).
 
-4. **Quy tắc Layout Variant B — Tạp chí Tri thức Mở (đã chốt)**
+4. **Quy tắc Layout Phương án A — Tạp chí Tối Giản (đã chốt cứng 02/01/2027)**
    - **Mọi trang** đều mở đầu bằng **Airy White Editorial Masthead** trên nền `var(--bg)` có đường kẻ mảnh `border-b` (`var(--line)`), container `max-w-6xl`.
    - Điều hướng ngang 6 chặng `01 → 06` dùng thống nhất component **`<ValueChainStepper />`** (`web/src/components/ValueChainStepper.tsx`).
    - Nhịp thị giác dựa trên **hairline `1px` (`border-t`/`border-b`/`divide-y`)** và khoảng thở rộng — **KHÔNG** bọc card bóng dày quanh từng bài hay từng mục từ điển.
+   - **Tối giản chữ phụ & ảnh thừa:** Trang chủ chỉ dùng **1 ảnh tiêu điểm lớn** + 5 dòng cốt lõi thuần chữ + mục lục 6 chặng kiểu mục lục sách; trang `/kien-thuc/` và `/chuyen-muc/[slug]/` hiển thị **mục lục 1 dòng thuần chữ** (bỏ thumbnail card, bỏ đoạn `excerpt` lặp lại).
+   - **Tìm kiếm `CommandSearch` (`⌘K`):** BẮT BUỘC tải lười từ file tĩnh `public/search-index.json` (tạo lúc build bởi `web/scripts/generate-search-index.mjs`), **CẤM** nhúng full-text search index vào `RootLayout` để giữ HTML gọn khi mở rộng lên 300–600 bài.
    - **Dải `.brand-banner` (nền xanh rừng):** **CHỈ được đặt ở đáy trang** để neo thị giác (như ở `/` và `/tac-gia/`). **CẤM** đặt `.brand-banner` ở đầu bất kỳ trang nào!
    - **Trang bài viết (`/bai-viet/[slug]/`):**
-     - Lưới 2 cột trên `>= 1280px` (`xl:grid-cols-[minmax(0,740px)_250px] xl:justify-between`) với mục lục sticky không khung bên phải (`<EditorialSidebarTOC />`).
+     - Lưới 2 cột trên `>= 1280px` (`xl:grid-cols-[minmax(0,660px)_256px] xl:justify-between`) với mục lục sticky không khung bên phải (`<EditorialSidebarTOC />`, giữ đủ tương phản WCAG AA).
      - Trên `< 1280px` hiển thị `<CompactMobileTOC />`.
-     - **CẤM** xếp chồng 3 hộp xám (quote + InlineTOC + Quick Answer) trước đoạn 1. Chỉ được có **1 dải `Tóm tắt 30 giây`** duy nhất dưới ảnh hero.
+     - **CẤM** xếp chồng 3 hộp xám (quote + InlineTOC + Quick Answer) trước đoạn 1. Chỉ được có **1 dải `Tóm tắt 30 giây` thu gọn (`<details>`)** duy nhất dưới ảnh hero.
+     - Ngay sau thân bài là **`#mach-doc-lien-quan` (`<RelatedDiscovery />`)**: lộ trình chuyên đề đánh số tối đa 6 bài + 3 bài liên quan có ảnh gọn (đã loại trùng, chỉ Ảnh + Tiêu đề + số phút đọc) + Prev/Next; FAQ & Nguồn đối chiếu thu gọn bên dưới.
 
-5. **Đóng băng cấu trúc 6 chặng chuỗi giá trị (`web/src/data/pillars.ts`)**
-   - Không đổi `slug`, `stage`, hay mẫu URL `/chuyen-muc/<slug>/`, `/bai-viet/<slug>/`, `/kien-thuc/`, `/tu-dien/`, `/tac-gia/`.
-   - Giữ neo `id="chuoi-gia-tri"` ở Tầng 4 trang chủ để liên kết `/#chuoi-gia-tri` từ `SiteHeader` và `Footer` hoạt động chính xác.
+5. **Đóng băng cấu trúc URL 2 tầng (`web/src/data/pillars.ts`)**
+   - Giữ cứng 2 tầng URL lập chỉ mục: `/chuyen-muc/<slug>/` (6 chặng) và `/bai-viet/<slug>/` (bài Hub & Spoke), cùng `/kien-thuc/`, `/tu-dien/`, `/tac-gia/`, `/chinh-sach/`. **KHÔNG** tạo URL nhánh `/chu-de/<id>/` lập chỉ mục khi nhánh chưa đủ 10–15+ bài độc lập.
+   - Giữ neo `id="chuoi-gia-tri"` ở trang chủ để liên kết `/#chuoi-gia-tri` từ `SiteHeader` và `Footer` hoạt động chính xác.
 
 6. **Chuẩn soạn bài MDX & Chống AI Slop**
    - Toàn bộ bài viết nằm tại `web/src/content/articles/<slug>.mdx`.
@@ -92,13 +95,13 @@ Xem chi tiết wireframe, breakpoint, tokens và sơ đồ SVG tại [DESIGN-SYS
 
 | Loại trang | Route | File chính | Masthead / Layout | JSON-LD |
 | :--- | :--- | :--- | :--- | :--- |
-| Trang chủ | `/` | `web/src/app/page.tsx` | Masthead trắng + Stepper + 12-col Front Page (5 bài) + Bản đồ `01→06` (`#chuoi-gia-tri`) + Spotlight 50/50 + Từ điển hairline + Dải neo đáy `.brand-banner` | `Organization`, `WebSite` (từ `layout.tsx`) |
-| Bài viết chi tiết | `/bai-viet/[slug]/` | `web/src/app/bai-viet/[slug]/page.tsx` | Header gọn + `quickAnswer` + lưới `740px + 250px` sticky rail + 1 strip `Tóm tắt 30 giây` + FAQ/Sources/E-E-A-T/PrevNext hairline + 3 bài liên quan | `Article`, `BreadcrumbList`, `FAQPage` |
-| Chuyên mục chặng | `/chuyen-muc/[slug]/` | `web/src/app/chuyen-muc/[slug]/page.tsx` | Masthead trắng 12-col kèm ảnh chặng + Stepper highlight + lưới 3 cột frameless + Prev/Next chặng hairline | `CollectionPage`, `BreadcrumbList` |
-| Toàn bộ kiến thức | `/kien-thuc/` | `web/src/app/kien-thuc/page.tsx` | Masthead trắng kèm ô tìm kiếm + Stepper + lưới 3 cột frameless | `CollectionPage`, `BreadcrumbList` |
+| Trang chủ | `/` | `web/src/app/page.tsx` | Masthead thoáng + Stepper + Tâm điểm 50/50 (1 ảnh lớn + 5 dòng thuần chữ) + Mục lục 6 chặng (`#chuoi-gia-tri`) + Dải Từ điển nhanh + Dải neo đáy `.brand-banner` | `Organization`, `WebSite` (từ `layout.tsx`) |
+| Bài viết chi tiết | `/bai-viet/[slug]/` | `web/src/app/bai-viet/[slug]/page.tsx` | Header gọn + `quickAnswer` + byline tác giả & `updatedAt` + lưới `660px + 256px` sticky rail + `<details>` `Tóm tắt 30 giây` + `#mach-doc-lien-quan` (lộ trình ≤ 6 bài + 3 ảnh gọn không trùng + Prev/Next) + FAQ/Nguồn thu gọn | `Article`, `BreadcrumbList`, `FAQPage` |
+| Chuyên mục chặng | `/chuyen-muc/[slug]/` | `web/src/app/chuyen-muc/[slug]/page.tsx` | Masthead 12-col kèm 1 ảnh chặng + Stepper highlight + lọc nhánh URL-sync + mục lục 1 dòng theo nhánh (`id={cluster.id}`, mô tả SSR, xem thêm > 15 bài) + Prev/Next | `CollectionPage`, `BreadcrumbList` |
+| Toàn bộ kiến thức | `/kien-thuc/` | `web/src/app/kien-thuc/page.tsx` | Masthead gọn + Stepper (ẩn self-link) + bộ lọc chặng/cấp độ/từ khóa + mục lục 1 dòng thuần chữ theo `01 → 06` | `CollectionPage`, `BreadcrumbList` |
 | Từ điển thuật ngữ | `/tu-dien/` | `web/src/app/tu-dien/page.tsx` | Masthead trắng + bộ lọc không dấu hỗ trợ `?q=` + danh sách hàng hairline 12 cột | `DefinedTermSet`, `BreadcrumbList` |
-| Nguyên tắc biên tập | `/tac-gia/` | `web/src/app/tac-gia/page.tsx` | Masthead trắng + cột đọc `max-w-3xl` + dải neo đáy `.brand-banner` | `AboutPage`, `Person`, `BreadcrumbList` |
-| Chính sách & Liên hệ | `/chinh-sach/` | `web/src/app/chinh-sach/page.tsx` | Masthead trắng + cột đọc `max-w-3xl` + liên kết hairline | `BreadcrumbList` |
+| Nguyên tắc biên tập | `/tac-gia/` | `web/src/app/tac-gia/page.tsx` | Masthead trắng + hồ sơ người sáng lập & ban biên tập + cột đọc `max-w-[68ch]` + dải neo đáy `.brand-banner` | `AboutPage`, `Person`, `BreadcrumbList` |
+| Chính sách & Liên hệ | `/chinh-sach/` | `web/src/app/chinh-sach/page.tsx` | Masthead trắng + cột đọc `max-w-[68ch]` + liên kết hairline | `ContactPage`, `BreadcrumbList` |
 | Kênh RSS | `/rss.xml` | `web/src/app/rss.xml/route.ts` | Static RSS 2.0 feed tự động tổng hợp từ bài viết MDX | N/A (XML feed) |
 
 ---

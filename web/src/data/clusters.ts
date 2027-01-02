@@ -45,13 +45,13 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     id: "canh-tac-tay-nguyen",
     pillarSlug: "cay-va-vung-trong",
     stage: "01",
-    domains: ["D02"],
+    domains: ["D01", "D02"],
     name: "Canh tác Tây Nguyên thực chiến",
     description:
       "Kỹ thuật bón phân theo mùa, trồng đa thân thả đọt, tưới tiết kiệm, quản lý tán và sâu bệnh IPM.",
     role: "hybrid",
     primaryKeyword: "kỹ thuật trồng cà phê",
-
+    hubSlug: "cay-ca-phe-nuoi-canh-la-va-qua-cung-luc",
     minArticlesForSubHub: 5,
   },
   {
@@ -64,7 +64,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "Hồ sơ thổ nhưỡng bazan, độ cao và khí hậu của Tây Nguyên (Đắk Lắk, Đắk Nông, Lâm Đồng), Cầu Đất và Sơn La.",
     role: "traffic",
     primaryKeyword: "vùng trồng cà phê Việt Nam",
-
+    hubSlug: "ho-so-vung-trong-ca-phe-can-thong-tin-gi",
     minArticlesForSubHub: 5,
   },
 
@@ -100,7 +100,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     id: "phoi-say-bao-quan-ota",
     pillarSlug: "so-che-va-len-men",
     stage: "02",
-    domains: ["D05"],
+    domains: ["D04", "D05"],
     name: "Phơi sấy, Dry Mill & An toàn OTA",
     description:
       "Kiểm soát độ ẩm, hoạt độ nước (aw), giàn phơi, bảo quản bao cản ẩm và phòng ngừa độc tố nấm mốc OTA.",
@@ -115,7 +115,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     id: "ca-phe-moc-nguyen-chat",
     pillarSlug: "hat-va-fine-robusta",
     stage: "03",
-    domains: ["D06", "D10"],
+    domains: ["D05", "D06", "D10"],
     name: "Cà phê mộc & Minh bạch nguyên chất",
     description:
       "Phân biệt hạt rang mộc và tẩm phụ gia bằng cơ sở vật lý – hóa học, cách đọc nhãn và chọn mua nguyên hạt.",
@@ -143,7 +143,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     id: "hat-nhan-xanh-decaf",
     pillarSlug: "hat-va-fine-robusta",
     stage: "03",
-    domains: ["D01", "D05"],
+    domains: ["D01", "D05", "D09"],
     name: "Hạt nhân xanh, Lỗi hạt & Decaf",
     description:
       "Phân loại lỗi nhân xanh TCVN/CQI, quy trình khử caffeine (Decaf), phân biệt Culi, Arabica, Robusta và Moka.",
@@ -178,7 +178,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "Đọc đường cong RoR, Development Time, màu Agtron, xử lý scorching/baked/tipping và profile rang Robusta.",
     role: "authority",
     primaryKeyword: "kỹ thuật rang cà phê",
-
+    hubSlug: "cach-doc-bieu-do-va-ho-so-rang-ca-phe",
     minArticlesForSubHub: 5,
   },
   {
@@ -191,7 +191,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
       "Nguyên lý trống rang drum, khí nóng fluid bed, lựa chọn máy rang mini/xưởng và quy trình sample roasting.",
     role: "hybrid",
     primaryKeyword: "máy rang cà phê",
-
+    hubSlug: "nguyen-ly-may-rang-ca-phe",
     minArticlesForSubHub: 5,
   },
 
@@ -206,14 +206,14 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     role: "traffic",
     primaryKeyword: "cách pha cà phê phin",
 
-    hubSlug: "cach-pha-ca-phe-phin-va-cold-brew-chuan-ty-le",
+    hubSlug: "cach-pha-ca-phe-phin-ngon-chuan-ty-le",
     minArticlesForSubHub: 5,
   },
   {
     id: "cold-brew-pha-thu-cong",
     pillarSlug: "pha-che-va-chiet-xuat",
     stage: "05",
-    domains: ["D08"],
+    domains: ["D07", "D08"],
     name: "Cold Brew & Pha lọc thủ công",
     description:
       "Công thức ủ lạnh Cold Brew (đậm đặc & uống thẳng), Pour-over V60, French Press, Moka Pot và AeroPress.",
@@ -241,7 +241,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     id: "nuoc-pha-chiet-xuat",
     pillarSlug: "pha-che-va-chiet-xuat",
     stage: "05",
-    domains: ["D07"],
+    domains: ["D07", "D08"],
     name: "Khoa học Nước pha & Chiết xuất",
     description:
       "TDS, Extraction Yield (EY%), độ cứng GH, độ kiềm KH (bicarbonate) và chẩn đoán chiết xuất thiếu/quá mức.",
@@ -256,7 +256,7 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     id: "cupping-cam-quan",
     pillarSlug: "cam-quan-va-thi-truong",
     stage: "06",
-    domains: ["D09"],
+    domains: ["D09", "D10"],
     name: "Cupping và cảm quan",
     description:
       "Cách so sánh các mẫu, mô tả hương vị và kiểm tra giả thuyết về nguyên nhân khi thấy một cốc có vị lạ.",
@@ -269,12 +269,13 @@ export const SEO_CLUSTERS: SeoTopicCluster[] = [
     id: "kinh-te-chuoi",
     pillarSlug: "cam-quan-va-thi-truong",
     stage: "06",
-    domains: ["D10"],
+    domains: ["D05", "D09", "D10"],
     name: "Chi phí và thị trường",
     description:
       "Tính giá thành từ vườn đến quầy, đối chiếu tỷ lệ thu hồi và tìm hiểu hồ sơ truy xuất nguồn gốc.",
     role: "hybrid",
     primaryKeyword: "chi phí sản xuất fine robusta",
+    hubSlug: "chi-phi-san-xuat-fine-robusta-va-ty-le-thu-hoi",
     minArticlesForSubHub: 5,
   },
 ];
