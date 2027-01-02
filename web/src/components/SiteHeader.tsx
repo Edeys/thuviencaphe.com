@@ -7,15 +7,15 @@ import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 
 const NAV_ITEMS = [
-  { href: "/kien-thuc/", label: "Bài viết", key: "articles" },
-  { href: "/#chuoi-gia-tri", label: "Chuỗi 01–06", key: "chain" },
+  { href: "/kien-thuc/", label: "Khám phá", key: "explore" },
+  { href: "/#chuoi-gia-tri", label: "Chủ đề", key: "topics" },
   {
     href: "/chuyen-muc/hat-va-fine-robusta/",
     label: "Fine Robusta",
     key: "robusta",
   },
   { href: "/tu-dien/", label: "Từ điển", key: "glossary" },
-  { href: "/tac-gia/", label: "Biên tập", key: "editorial" },
+  { href: "/tac-gia/", label: "Về dự án", key: "about" },
 ] as const;
 
 function isNavExact(pathname: string, href: string) {
@@ -26,11 +26,11 @@ function isNavExact(pathname: string, href: string) {
 
 function isNavActive(pathname: string, key: (typeof NAV_ITEMS)[number]["key"]) {
   switch (key) {
-    case "articles":
+    case "explore":
       return (
         pathname.startsWith("/kien-thuc") || pathname.startsWith("/bai-viet/")
       );
-    case "chain":
+    case "topics":
       return (
         pathname.startsWith("/chuyen-muc/") &&
         !pathname.startsWith("/chuyen-muc/hat-va-fine-robusta")
@@ -39,7 +39,7 @@ function isNavActive(pathname: string, key: (typeof NAV_ITEMS)[number]["key"]) {
       return pathname.startsWith("/chuyen-muc/hat-va-fine-robusta");
     case "glossary":
       return pathname.startsWith("/tu-dien");
-    case "editorial":
+    case "about":
       return pathname.startsWith("/tac-gia");
   }
 }

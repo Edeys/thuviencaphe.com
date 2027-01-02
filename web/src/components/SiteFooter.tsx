@@ -25,13 +25,13 @@ export default function SiteFooter() {
               Thư Viện Cà Phê
             </Link>
             <p className="mt-3.5 max-w-xs text-[14px] leading-relaxed text-[var(--muted)]">
-              Chuyên trang tri thức cà phê tiếng Việt xuyên suốt chuỗi giá trị từ cây trồng đến tách cà phê — giải nghĩa chuẩn xác, có số liệu và nguồn đối chiếu.
+              Tạp chí tri thức cà phê tiếng Việt — khám phá mọi câu chuyện từ vườn cây Tây Nguyên, sơ chế, rang mộc đến pha chế và cảm quan, luôn có số liệu và nguồn đối chiếu.
             </p>
             <p
               className="mt-4 inline-block border-t pt-3 font-heading text-[11.5px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]"
               style={{ borderColor: "var(--line)" }}
             >
-              Chuyên khảo thuần chữ · 6 chặng · Dẫn nguồn mở
+              Tạp chí tri thức cà phê · Dẫn nguồn mở
             </p>
           </div>
 
@@ -40,24 +40,16 @@ export default function SiteFooter() {
               className="border-t pt-3 font-heading text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]"
               style={{ borderColor: "var(--line)" }}
             >
-              Chuỗi giá trị (01–06)
+              Chủ đề nổi bật
             </h3>
             <ul className="mt-3.5 space-y-2.5 text-[14px]">
               {PILLARS.map((pillar) => (
                 <li key={pillar.slug}>
                   <Link
                     href={`/chuyen-muc/${pillar.slug}/`}
-                    className="group inline-flex items-baseline gap-2 transition-colors hover:text-[var(--accent)]"
+                    className="underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline"
                   >
-                    <span
-                      className="text-[12px] font-semibold tabular-nums"
-                      style={{ color: "var(--forest-ink)" }}
-                    >
-                      {pillar.stage}
-                    </span>
-                    <span className="underline-offset-4 group-hover:underline">
-                      {pillar.name}
-                    </span>
+                    {pillar.name}
                   </Link>
                 </li>
               ))}
@@ -69,7 +61,7 @@ export default function SiteFooter() {
               className="border-t pt-3 font-heading text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]"
               style={{ borderColor: "var(--line)" }}
             >
-              Bài đọc nền tảng
+              Đọc nhiều nhất
             </h3>
             <ul className="mt-3.5 space-y-2.5 text-[14px]">
               <li>
@@ -112,7 +104,7 @@ export default function SiteFooter() {
               className="border-t pt-3 font-heading text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]"
               style={{ borderColor: "var(--line)" }}
             >
-              Tài nguyên
+              Khám phá
             </h3>
             <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-2.5 text-[14px] md:grid-cols-1">
               <li>
@@ -120,7 +112,7 @@ export default function SiteFooter() {
                   href="/kien-thuc/"
                   className="underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline"
                 >
-                  Tất cả bài viết
+                  Khám phá bài viết
                 </Link>
               </li>
               <li>
@@ -136,7 +128,7 @@ export default function SiteFooter() {
                   href="/tac-gia/"
                   className="underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline"
                 >
-                  Nguyên tắc biên tập
+                  Về dự án &amp; Biên tập
                 </Link>
               </li>
               <li>

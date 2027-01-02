@@ -69,11 +69,9 @@ export function EditorialSidebarTOC({
 }) {
   const h2s = headings.filter((h) => h.level === 2);
   const [active, setActive] = useState(h2s[0]?.id ?? "");
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const sections = h2s.map(({ id }) => document.getElementById(id));
-    const article = document.querySelector("article");
     const nativeScrollspy = Boolean(
       window.CSS?.supports?.("scroll-target-group", "auto")
     );
@@ -81,13 +79,6 @@ export function EditorialSidebarTOC({
 
     function measure() {
       frame = 0;
-      const end = article
-        ? article.getBoundingClientRect().bottom + window.scrollY
-        : document.documentElement.scrollHeight;
-      const distance = Math.max(1, end - window.innerHeight);
-      setProgress(
-        Math.round(100 * Math.min(1, Math.max(0, window.scrollY / distance)))
-      );
 
       if (nativeScrollspy) {
         const targetCurrent = document.querySelector<HTMLAnchorElement>(
@@ -126,20 +117,15 @@ export function EditorialSidebarTOC({
 
   return (
     <aside
-      aria-label="Mục lục & mạch bài liên quan"
+      aria-label="Mục lục & gợi ý đọc tiếp"
       className="tvcp-quiet-rail sticky top-20 max-h-[calc(100dvh-6rem)] space-y-6 overflow-y-auto border-l pl-5 pr-1"
       style={{ borderColor: "var(--line)" }}
     >
-      {/* Block 1: Live section TOC */}
+      {/* Block 1: Clean section TOC (no course-completion percentage) */}
       <div>
-        <div className="flex items-baseline justify-between gap-2">
-          <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-            Trong bài này
-          </p>
-          <span className="text-[11.5px] font-medium tabular-nums text-[var(--muted)]">
-            {progress}%
-          </span>
-        </div>
+        <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+          Trong bài này
+        </p>
 
         <nav className="tvcp-toc-nav mt-2.5 space-y-1.5" aria-label="Các mục chính">
           {h2s.map((item) => {
@@ -158,11 +144,11 @@ export function EditorialSidebarTOC({
         </nav>
       </div>
 
-      {/* Block 2: Clean title-only next reads */}
+      {/* Block 2: Magazine next-read suggestions */}
       {topRelated.length > 0 && (
         <div className="border-t pt-4" style={{ borderColor: "var(--line)" }}>
           <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-            Đọc tiếp cùng mạch
+            Có thể bạn sẽ thích
           </p>
 
           <ul className="mt-2.5 space-y-2.5">

@@ -29,10 +29,9 @@ export async function generateMetadata({
   const pillar = getPillarBySlug(slug);
   if (!pillar) return {};
   const path = `/chuyen-muc/${pillar.slug}/`;
-  const title = `Chặng ${pillar.stage}: ${pillar.name}`;
 
   return buildPageMetadata({
-    title,
+    title: pillar.name,
     description: pillar.description,
     path,
     image: pillar.coverImage,
@@ -59,10 +58,14 @@ export default async function PillarPage({
   const browserArticles: PillarArticleRow[] = articles.map((a) => ({
     slug: a.slug,
     title: a.title,
+    excerpt: a.excerpt,
+    coverImage: a.coverImage,
+    coverAlt: a.coverAlt,
     clusterId: a.clusterId,
     clusterName: getClusterById(a.clusterId)?.name ?? a.category,
     articleRole: a.articleRole,
-    level: a.level,
+    featured: a.featured,
+    searchIntent: a.searchIntent,
     date: a.date,
     readTime: a.readTime,
   }));
@@ -77,12 +80,12 @@ export default async function PillarPage({
 
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Trang chủ", path: "/" },
-    { name: "Kiến thức", path: "/kien-thuc/" },
-    { name: `Chặng ${pillar.stage}: ${pillar.name}`, path },
+    { name: "Khám phá", path: "/kien-thuc/" },
+    { name: pillar.name, path },
   ]);
 
   const collectionSchema = buildCollectionSchema({
-    name: `Chặng ${pillar.stage}: ${pillar.name}`,
+    name: pillar.name,
     description: pillar.description,
     path,
     items: articles.map((a) => ({ title: a.title, slug: a.slug })),
@@ -93,14 +96,14 @@ export default async function PillarPage({
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={collectionSchema} />
 
-      {/* Quiet Airy White Editorial Masthead */}
+      {/* Airy White Editorial Masthead */}
       <section className="border-b" style={{ borderColor: "var(--line)" }}>
         <div className="mx-auto max-w-6xl px-4 pb-7 pt-6 md:pb-8 md:pt-8">
           <EditorialBreadcrumb
             items={[
               { label: "Trang chủ", href: "/" },
-              { label: "Kiến thức", href: "/kien-thuc/" },
-              { label: `Chặng ${pillar.stage}: ${pillar.name}`, href: path },
+              { label: "Khám phá", href: "/kien-thuc/" },
+              { label: pillar.name, href: path },
             ]}
           />
 
@@ -108,10 +111,10 @@ export default async function PillarPage({
             <div className="lg:col-span-7">
               <p className="t-meta tabular-nums">
                 <span
-                  className="font-heading font-semibold"
+                  className="font-heading font-semibold uppercase tracking-[0.14em]"
                   style={{ color: "var(--forest-ink)" }}
                 >
-                  Chặng {pillar.stage} / 06
+                  Chủ đề
                 </span>
                 <span aria-hidden="true"> · </span>
                 <span>{articles.length} bài viết</span>
@@ -142,18 +145,19 @@ export default async function PillarPage({
         </div>
       </section>
 
-      {/* Shared Horizontal Stepper with Current Stage Highlighted */}
+      {/* Unnumbered Magazine Topic Bar */}
       <ValueChainStepper activeSlug={pillar.slug} />
 
       <div className="mx-auto w-full max-w-6xl px-4 py-8 pb-16">
         <PillarArticleBrowser
           articles={browserArticles}
           clusters={browserClusters}
+          mastheadCoverImage={pillar.coverImage}
         />
 
-        {/* Hairline Prev / Next Stage Navigation */}
+        {/* Hairline Prev / Next Topic Navigation */}
         <nav
-          aria-label="Chặng trước và sau"
+          aria-label="Chủ đề trước và sau"
           className="mt-14 grid gap-6 border-t pt-7 sm:grid-cols-2"
           style={{ borderColor: "var(--line)" }}
         >
@@ -161,7 +165,7 @@ export default async function PillarPage({
             <Link href={`/chuyen-muc/${prev.slug}/`} className="group block">
               <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--muted)]">
                 <ArrowLeft className="size-3.5" aria-hidden="true" />
-                Chặng {prev.stage}
+                Chủ đề trước
               </span>
               <span className="mt-1 block font-display text-[17px] font-semibold text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
                 {prev.name}
@@ -177,7 +181,7 @@ export default async function PillarPage({
               className="group block sm:text-right"
             >
               <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--muted)]">
-                Chặng {next.stage}
+                Chủ đề tiếp theo
                 <ArrowRight className="size-3.5" aria-hidden="true" />
               </span>
               <span className="mt-1 block font-display text-[17px] font-semibold text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
